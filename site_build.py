@@ -410,7 +410,8 @@ function run(){
   $('summary').textContent='Trade '+p.contracts+' '+x.instrument+' with a '+x.stop+'-point stop, risking about '+m(p.risk)+' per trade. Stop for the day after losing '+m(p.dayStop)+
    (p.profitCap!==null?', and stop adding trades once you are up '+m(p.profitCap)+' on the day to protect the consistency rule':'')+
    '. Take at most '+x.tradesPerDay+' trades a day. At a '+Math.round(x.winRate*100)+'% win rate and '+x.rr+':1 reward to risk, '+Math.round(s.passRate*100)+
-   '% of 5,000 simulated evaluations passed within 60 trading days'+(s.medianDays?' (median '+s.medianDays+' days)':'')+', '+Math.round(s.failRate*100)+'% hit the drawdown, and the rest ran out of time. This is a '+tl+' plan.';
+   '% of 5,000 simulated evaluations passed within 60 trading days'+(s.medianDays?' (median '+s.medianDays+' days)':'')+', '+Math.round(s.failRate*100)+'% hit the drawdown, and the rest ran out of time. This is a '+tl+' plan.'+
+   (function(){var ev=x.winRate*x.rr-(1-x.winRate);return ' These odds assume your stated stats: an average of '+(ev>=0?'+':'')+ev.toFixed(2)+'R per trade before fees. '+(ev<=0?'With zero or negative expectancy, no sizing plan can make passing likely.':'Use win rate and reward:risk from your own real trade history; if they are lower, your odds fall sharply.')})();
  },20);
  var q={};ids.forEach(function(i){q[i]=$(i).value});q.lock=$('lock').checked?1:0;
  var h='#'+new URLSearchParams(q).toString();history.replaceState(null,'',h);$('share').href=location.href;
