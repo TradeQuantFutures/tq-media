@@ -61,3 +61,10 @@ The daily run reads this and biases topic choice toward winners. Report only; ne
 - The first 2 seconds must show the hook text on screen. Keep Shorts at 15–35 s. One idea per Short.
 - Series naming for binge-watching: "Prop Math #N", "Prop Pass Experiment Ep N".
 - In the Sunday analytics, report YouTube views and average view duration per Short, and recommend which hooks to repeat.
+
+## Instagram design standard (from the 2026-12-01 "real risk budget" carousel)
+- Instagram feed carousels: 1080×1350 (4:5), 5 slides. Use engine/ig_carousel_example.py as the reference layout and code (ink background, ivory Cormorant headline, small gold Jost kicker, thin rules, slide counter, one-line footer disclaimer).
+- Slide 1: a contrarian hook of 12 words or fewer, plus a "Swipe" arrow. Slides 2–4: one big number or a simple chart per slide, computed in Python. Slide 5: CTA to a specific free tool on tradequantfutures.com (Planner, calculators, firm pages), with the URL in a gold outlined box.
+- Draw glyphs as shapes (the fonts lack ✦ and →).
+- Caption: hook line, 3–4 arrow lines of value, the tool CTA with "Link in bio", "Save this before your next eval.", the disclaimer, and 8 hashtags.
+- Every post should point to a free tool or firm page on the site, and to a paid product at most 1 in 4 posts.
