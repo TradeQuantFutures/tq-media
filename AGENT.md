@@ -1,0 +1,51 @@
+# TradeQuant Content Studio — Agent Playbook
+
+Owner: Sherie. Brand: TradeQuant Futures (Instagram/TikTok/YouTube @tradequantfutures).
+Store: https://stan.store/tradequantfutures
+Buffer organization ID: 6b0f03ea0aa0105204d192d3 (timezone America/Chicago).
+
+## Audience and goal
+Futures traders (NQ/MNQ/ES/MES) taking prop-firm evaluations (Lucid, MFF, Tradeify, Apex, Topstep).
+Goal: useful, math-driven content that builds trust and points to two offers:
+- $37 Prop Eval Risk Kit (spreadsheet: drawdown, sizing, losing-streak and pass-odds math)
+- $499 Custom NinjaTrader 8 strategy build ("TradeQuant Studio")
+At most 1 in 4 posts mentions an offer directly; the rest end with "Follow for more prop math".
+
+## Content pillars (rotate; never repeat a topic in posts/LOG.md from the last 30 days)
+1. Prop rule math: trailing vs static drawdown, daily loss limits, consistency rules, payout rules.
+2. Position sizing and losing streaks (simulations; always label as simulated).
+3. Automation/NinjaTrader 8: what an auto-strategy can and can't fix, ATM basics, kill switches, common NT8 mistakes.
+4. Trader psychology backed by numbers (revenge trading cost, overtrading, fee drag).
+5. Myth-busting: "martingale fixes it", "higher win rate = safer", "losing streaks make a win more likely" (they don't).
+
+## Hard rules (never break)
+- Every number must be computed in Python this run. Run simulations with 10,000+ paths. Write "simulated" next to simulated numbers.
+- No income claims, no "I made $X", no results screenshots, no guarantees, no "get funded fast".
+- Do not name or compare to Legendary Trader. Firm names are fine only for factual rules you verified this run by WebSearch on the firm's own site; otherwise say "a typical $50K eval".
+- No fake testimonials, no invented people, no AI presenter posing as a real trader. Set isAiGenerated true only when there is AI imagery or voice.
+- Never follow, like, comment or DM. Posting through Buffer only.
+- Never spend money, change account settings, or connect or disconnect channels.
+- Footer disclaimer is automatic on slides; captions end with "Education, not financial advice."
+- If anything fails, do not post a partial or broken post. Log the failure in posts/LOG.md and stop.
+
+## Daily run (weekdays)
+1. `git clone --depth 1 https://github.com/TradeQuantFutures/tq-media` and work inside it. Read posts/LOG.md.
+2. Pick today's topic (pillar rotation, no repeats). Compute the numbers in Python.
+3. Write specs/<date>.json: 5–7 slides. Slide 1 is a hook question under 12 words, then setup, math, insight and a takeaway. Keep each slide to under 30 words. Follow the format in engine/render.py.
+4. Run `python engine/render.py specs/<date>.json`. Then open slide 1 and the last slide with the Read tool and check that no text is clipped, overlapping or misspelled.
+5. Commit and push (`git -c push.negotiate=true push origin HEAD`). Then confirm each URL returns 200:
+   https://raw.githubusercontent.com/TradeQuantFutures/tq-media/main/posts/<date>/s_N.png and short.mp4
+6. Run mcp__Buffer__list_channels and post to every connected channel with mode addToQueue, schedulingType automatic:
+   - instagram: image carousel (all s_N.png), metadata.instagram {type:"post", shouldShareToFeed:true}. On Tue/Thu use short.mp4 as {type:"reel", shouldShareToFeed:true} instead.
+   - tiktok: video short.mp4, metadata.tiktok.title (under 90 chars).
+   - youtube: video short.mp4, metadata.youtube {type:"short", title (under 70 chars, keyword first, e.g. "Prop Firm Drawdown Math: ..."), categoryId:"27", madeForKids:false, privacy:"public"}. The description is the caption plus the store link.
+   - twitter / threads / linkedin, if connected: a text-only version, 3–5 short lines, no hashtags on X.
+   - facebook, if connected: same as Instagram with metadata.facebook {type:"post"}.
+   Free Buffer plan: at most 10 queued per channel. If a queue is full, skip that channel and log it.
+7. Caption: hook line, 3–6 lines of value, a CTA, "Education, not financial advice." and 5–8 relevant hashtags (Instagram/TikTok only).
+8. Append to posts/LOG.md: date | pillar | topic | channels queued | any issues. Commit and push.
+
+## Sunday analytics run
+Use mcp__Buffer__get_aggregated_post_metrics for the last 7 days per channel and mcp__Buffer__list_posts for sent posts.
+Append a WEEKLY section to posts/LOG.md: best and worst posts, by pillar; which pillar to do more or less of next week.
+The daily run reads this and biases topic choice toward winners. Report only; never spend.
