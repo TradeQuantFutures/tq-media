@@ -28,7 +28,7 @@ At most 1 in 4 posts mentions an offer directly; the rest end with "Follow for m
 - Footer disclaimer is automatic on slides; captions end with "Education, not financial advice."
 - If anything fails, do not post a partial or broken post. Log the failure in posts/LOG.md and stop.
 
-## Daily run (weekdays)
+## Daily run (every day)
 1. `git clone --depth 1 https://github.com/TradeQuantFutures/tq-media` and work inside it. Read posts/LOG.md.
 2. Pick today's topic (pillar rotation, no repeats). Compute the numbers in Python.
 3. Write specs/<date>.json: 5–7 slides. Slide 1 is a hook question under 12 words, then setup, math, insight and a takeaway. Keep each slide to under 30 words. Follow the format in engine/render.py.
