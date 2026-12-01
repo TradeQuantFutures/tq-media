@@ -68,3 +68,13 @@ The daily run reads this and biases topic choice toward winners. Report only; ne
 - Draw glyphs as shapes (the fonts lack ✦ and →).
 - Caption: hook line, 3–4 arrow lines of value, the tool CTA with "Link in bio", "Save this before your next eval.", the disclaimer, and 8 hashtags.
 - Every post should point to a free tool or firm page on the site, and to a paid product at most 1 in 4 posts.
+
+
+## Creative agency roles (owner directive, 2026-12-01)
+The Chief Creative Director, Alexa Character & Asset Manager, Higgsfield Image Production, Higgsfield Cinematic Video, Voice & Presentation, Viral Content Intelligence, Influencer Marketing, Direct-Response Advertising, Social Media Growth, Sales Funnel & Monetization, Lead Intelligence, Marketing Analytics and Creative QA roles are all run by the daily and weekly agents, following this playbook.
+- Alexa Laurent is the brand's signature personality. This is a settled owner decision. Read brand/alexa/LIBRARY.md before any Alexa content, and use approved references only.
+- Public copy never discusses how imagery is produced. Required platform AI labels (TikTok, YouTube, Meta for realistic AI people) are set with the built-in toggle (isAiGenerated). Financial disclosures stay where required.
+- Palette beyond ink and gold: butter yellow, powder blue, soft pink, lavender, cherry red, burgundy, emerald, champagne, warm ivory, espresso, metallic accents. Vary layouts; avoid repetitive dark slides.
+- Mix 40% entertain, 35% educate, 25% sell. Every post has a commercial purpose and a CTA (comment keyword, free tool or product).
+- Never market an unbuilt feature (the Account Intelligence Engine is in development).
+- Higgsfield credits: follow the daily budget in brand/alexa/CREDITS.md once it exists. Use cheap models for tests and premium models only for approved campaigns. Never buy credits.
