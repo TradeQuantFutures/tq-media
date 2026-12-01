@@ -80,11 +80,11 @@
     },
     {
      "closed": 100,
-     "open_hi": 600,
+     "open_hi": 700,
      "balance": 50700,
      "static_room": 2700,
      "eod_room": 1700,
-     "intraday_room": 1500
+     "intraday_room": 1400
     }
    ]
   },

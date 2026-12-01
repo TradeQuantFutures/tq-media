@@ -104,8 +104,8 @@ def drawdown_examples():
                "intraday_floor": start + peak_open - mll,
                "static_room": end - (start - mll), "eod_room": end - (start - mll),
                "intraday_room": end - (start + peak_open - mll)}
-    # B: three days: +1,000 closed, -400 closed, +600 open at the high that day but closes +100.
-    days = [(1000, 1000), (-400, 0), (100, 600)]  # (closed pnl, max open profit above the day's start balance)
+    # B: three days: +1,000 closed, -400 closed, +700 open at the high that day but closes +100.
+    days = [(1000, 1000), (-400, 0), (100, 700)]  # (closed pnl, max open profit above the day's start balance)
     bal, eod_hi, intra_hi = start, start, start
     rows = []
     for closed, open_hi in days:

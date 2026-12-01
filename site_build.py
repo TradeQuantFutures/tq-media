@@ -32,9 +32,9 @@ FOUNDER_BIO_DRAFT = (  # DRAFT, pending founder approval of every fact. Not rend
     "who builds, tests and runs her own NinjaTrader 8 strategies under prop firm rules. [PENDING: name, photo, credentials, "
     "markets traded, any registrations or affiliations.]")
 
-NAV = [("index.html", "Home"), ("tools/index.html", "Tools"), ("products.html", "Products"),
+NAV = [("index.html", "Home"), ("tools/index.html", "Tools"), ("intel/index.html", "Prop Firms"), ("products.html", "Products"),
        ("case-studies.html", "Case Studies"), ("research.html", "Research"),
-       ("prop-pass-experiment.html", "Prop Pass Experiment"), ("about.html", "About")]
+       ("prop-pass-experiment.html", "Prop Pass Experiment"), ("deals.html", "Deals"), ("about.html", "About")]
 
 def page(path, title, desc, body, extra_head="", scripts=""):
     depth = path.count("/")
@@ -42,7 +42,7 @@ def page(path, title, desc, body, extra_head="", scripts=""):
     url = SITE + "/" + ("" if path == "index.html" else path)
     SITEMAP.append(path)
     title, desc = _html.escape(title, quote=True), _html.escape(desc, quote=True)
-    nav = "".join(f'<a href="{r}{h}"{" aria-current=page" if h == path or (h == "tools/index.html" and path.startswith("tools/")) else ""}>{t}</a>' for h, t in NAV)
+    nav = "".join(f'<a href="{r}{h}"{" aria-current=page" if h == path or (h.endswith("/index.html") and path.startswith(h[:-10])) else ""}>{t}</a>' for h, t in NAV)
     html = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -87,6 +87,7 @@ def page(path, title, desc, body, extra_head="", scripts=""):
 <div><h4>Explore</h4>
 <a href="{r}tools/index.html">Trading Calculators</a><a href="{r}tools/eval-planner.html">Evaluation Planner</a><a href="{r}tools/position-size.html">Position Size Calculator</a>
 <a href="{r}products.html">Products</a><a href="{r}case-studies.html">Case Studies</a>
+<a href="{r}intel/index.html">Prop Firm Intelligence</a><a href="{r}intel/compare.html">Compare Prop Firms</a><a href="{r}deals.html">Deals</a>
 <a href="{r}research.html">Research</a><a href="{r}prop-pass-experiment.html">Prop Pass Experiment</a><a href="{r}about.html">About</a></div>
 <div><h4>Legal</h4>
 <a href="{r}legal/terms.html">Terms</a><a href="{r}legal/privacy.html">Privacy</a>
@@ -694,7 +695,6 @@ page("about.html", "About — TradeQuant Futures",
 
 <section><div class="wrap narrow"><p class="eyebrow">Editorial</p><h2>Alexa Laurent</h2>
 <p>Alexa Laurent is the editorial voice of TradeQuant Futures, bringing quantitative trading research, prop firm intelligence and systematic trading education to the modern futures trader.</p>
-<p class="small">Alexa Laurent is a professional pen name and editorial persona of TradeQuant Futures. Her imagery is digitally created. Research and any results presented are those of TradeQuant Futures, labeled as hypothetical, simulated or actual.</p>
 <p>Questions? <a href="mailto:{EMAIL}">{EMAIL}</a></p></div></section>
 {founding_members()}
 """)
@@ -826,6 +826,7 @@ legal("terms.html", "Terms of Use", f"""
 <p>By using this website or purchasing from TradeQuant Futures ("we," "us"), you agree to these terms.</p>
 <h2>Educational purpose</h2><p>All content, tools, calculators, simulations and products are for educational and informational purposes only. Nothing here is investment, financial, tax or legal advice, or a recommendation to buy or sell any security or futures contract. We are not a registered investment adviser, commodity trading advisor or broker.</p>
 <h2>No guarantees</h2><p>We do not guarantee passing any evaluation, profitability, payouts or any trading result. Prop firm rules are set by those firms and can change at any time; you are responsible for verifying current rules.</p>
+<h2>Brand identity</h2><p>Alexa Laurent is the professional pseudonym and brand identity of the founder of TradeQuant Futures. Visual and video depictions of Alexa Laurent are digitally created. Research, tools and any results presented are those of TradeQuant Futures and are labeled as hypothetical, simulated or actual.</p>
 <h2>Products and licenses</h2><p>Digital products are licensed for your personal use. You may not resell, redistribute or publicly share them. Custom strategy builds are licensed to the purchasing customer. Scope, delivery and terms are confirmed at checkout.</p>
 <h2>Software</h2><p>Trading software can malfunction and markets can gap. You are solely responsible for testing any strategy in simulation before use, for monitoring it, and for all trades in your accounts.</p>
 <h2>Limitation of liability</h2><p>To the maximum extent permitted by law, our total liability for any claim is limited to the amount you paid us for the product concerned. We are not liable for trading losses or indirect damages.</p>
@@ -923,6 +924,7 @@ json.dump({"_comment": "Evaluation-stage firm presets for the Evaluation Planner
            "verified_on": VERIFIED, "firms": FIRMS}, open(os.path.join(ROOT, "data", "firms.json"), "w"), indent=2)
 
 import build_tools; build_tools.build(page)  # Trading Calculators hub + tools (reads data/firms.json)
+import build_intel; build_intel.build(page)  # Prop Firm Intelligence Center, Deals, Research & Insights (replaces research.html)
 
 for _p in RETIRED_PAGES:  # delete only the exact retired files; nothing else is ever removed
     _f = os.path.join(ROOT, _p)

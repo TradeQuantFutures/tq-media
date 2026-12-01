@@ -1,0 +1,36 @@
+# TradeQuant Futures
+
+> Quantitative planning, risk and NinjaTrader 8 automation tools and research for futures prop firm traders. Prop firm rules are verified on each firm's own website, dated, and linked to sources; unconfirmed values are labeled "Not verified". Firms are listed alphabetically and never ordered by commission. Education only, not financial advice.
+
+Rules last verified: 2026-12-01.
+
+## Prop Firm Intelligence Center
+- [Prop Firm Intelligence Center: Verified Futures Prop Firm Rules (Dec 2026)](https://www.tradequantfutures.com/intel/index.html): Verified rules for 7 futures prop firms: drawdown, daily loss limits, consistency, payouts, costs, automation policy and NinjaTrader 8 support, with sources.
+- [Alpha Futures Rules: Zero, Standard & Advanced, Automation Ban, Platforms (Dec 2026)](https://www.tradequantfutures.com/intel/alpha-futures.html): Verified Alpha Futures rules for Zero, Standard and Advanced: prices, drawdown, consistency, payouts, scaling, the automation ban and NinjaTrader status.
+- [Apex Trader Funding Rules: What We Could and Couldn't Verify (Dec 2026)](https://www.tradequantfutures.com/intel/apex-trader-funding.html): Apex Trader Funding rules verified on its own site (automation ban, hedging, copying) and the plan numbers we could not verify, plus a pre-purchase checklist.
+- [Lucid Trading Rules: LucidFlex & LucidDirect, Automation, NinjaTrader (Dec 2026)](https://www.tradequantfutures.com/intel/lucid-trading.html): Verified Lucid Trading rules for LucidFlex evaluations and LucidDirect funded accounts: drawdown, consistency, payouts, automation, NinjaTrader, household account limits.
+- [My Funded Futures (MFF) Rules: Builder, Rapid & Pro, Automation, NT8 (Dec 2026)](https://www.tradequantfutures.com/intel/my-funded-futures.html): Verified My Funded Futures rules for Builder, Rapid and Pro plans: drawdown, daily loss limit, consistency, payouts, automation policy, NinjaTrader 8 and copier rules.
+- [Take Profit Trader Rules: Classic Plan, PRO & PRO+, Bot Ban, Copiers (Dec 2026)](https://www.tradequantfutures.com/intel/take-profit-trader.html): Verified Take Profit Trader Classic rules: prices, drawdown in Test, PRO and PRO+, consistency, day-one payouts, the bot ban and approved copiers.
+- [Topstep Rules: Trading Combine, Funded Account, Automation & NinjaTrader (Dec 2026)](https://www.tradequantfutures.com/intel/topstep.html): Verified Topstep Combine and funded account rules: drawdown, optional daily limit, 55% consistency, payouts, automation, and NinjaTrader 8 status.
+- [Tradeify Rules: Select Plan, Bot Conditions, NinjaTrader 8 & Payouts (Dec 2026)](https://www.tradequantfutures.com/intel/tradeify.html): Verified Tradeify Select rules: prices, EOD drawdown, 40% consistency, Daily vs Flex funded paths, the conditional bot policy, NinjaTrader 8 support and account limits.
+- [Futures Prop Firm Comparison: Automation, NT8, Drawdown & Rules (Dec 2026)](https://www.tradequantfutures.com/intel/compare.html): Sortable comparison of 7 futures prop firms: automation policy, NinjaTrader 8, drawdown type, daily loss limit, consistency, max funded accounts and price.
+- [MFF vs Lucid Trading: Rules, Automation & Payouts Compared (Dec 2026)](https://www.tradequantfutures.com/intel/mff-vs-lucid.html): My Funded Futures vs Lucid Trading, rule by rule: drawdown, consistency, daily limits, payouts, NinjaTrader, automation, hedging and account limits. Verified Dec 2026.
+- [Topstep vs My Funded Futures: NT8, Rules & Costs Compared (Dec 2026)](https://www.tradequantfutures.com/intel/topstep-vs-mff.html): Topstep vs My Funded Futures, rule by rule: NinjaTrader 8 access, automation, drawdown, consistency, pricing, activation fees and payouts. Verified Dec 2026.
+- [Best Prop Firms for NinjaTrader 8 Automation (Dec 2026, Verified)](https://www.tradequantfutures.com/intel/best-prop-firms-ninjatrader-8-automation.html): Which futures prop firms allow automated NinjaTrader 8 strategies in Dec 2026: firm policies quoted, NT8 support verified, and five compliance checks before going live.
+
+## Research
+- [Trailing vs EOD Drawdown: How Much Risk You Really Have | TradeQuant](https://www.tradequantfutures.com/research/trailing-vs-eod-drawdown.html): Trailing vs end-of-day vs static drawdown in prop firm evaluations: worked examples and a 10,000-path simulation of how much risk room each rule really leaves.
+- [Prop Firm Consistency Rules Explained With the Math | TradeQuant](https://www.tradequantfutures.com/research/consistency-rules-math.html): Prop firm consistency rules explained with formulas: minimum days, daily profit caps, what a big day costs at 20–50%, and a 10,000-path simulation of pass rates.
+- [Can You Automate a Prop Firm Evaluation? Firm-by-Firm Rules (Dec 2026)](https://www.tradequantfutures.com/research/automate-prop-firm-evaluation.html): Can you use a bot on a futures prop firm evaluation? Verified Dec 2026 automation policies for 7 firms, NinjaTrader 8 support, HFT and news limits, and a checklist.
+- [Research & Insights: Prop Firm Rules, Risk Math & NinjaTrader 8 | TradeQuant](https://www.tradequantfutures.com/research.html): Original, sourced research for futures prop traders: drawdown and consistency math, firm-by-firm automation rules, NinjaTrader 8 guides and simulations.
+
+## Tools
+- [Evaluation Planner](https://www.tradequantfutures.com/tools/eval-planner.html): free planner with verified firm presets; sizing, daily stops, consistency cap and a Monte Carlo of pass odds.
+- [Trading calculators](https://www.tradequantfutures.com/tools/index.html): position size, trailing drawdown, daily loss lockout, consistency rule, payout eligibility.
+- [Firm presets (JSON)](https://www.tradequantfutures.com/data/firms.json): evaluation-stage rules with source_url and verified_on per preset.
+
+## Other
+- [Deals](https://www.tradequantfutures.com/deals.html): verified discount codes only (currently none).
+- [Products](https://www.tradequantfutures.com/products.html)
+- [Affiliate disclosure](https://www.tradequantfutures.com/legal/affiliate-disclosure.html)
+- [Risk disclosure](https://www.tradequantfutures.com/legal/risk-disclosure.html)

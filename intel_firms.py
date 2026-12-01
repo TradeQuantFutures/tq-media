@@ -10,6 +10,7 @@ VERIFIED = "2026-12-01"
 VERIFIED_HUMAN = "December 1, 2026"
 UNV = "Not verified — check the firm's site"
 UNVH = f'<span class="unv">{UNV}</span>'
+UNVT = f'<span class="unv" title="{UNV}">Not verified</span>'  # compact form inside tables; a legend gives the full phrase
 QUOTES = []  # (page, words) for the test suite
 
 
@@ -121,35 +122,35 @@ FIRMS.append(dict(
             ("Evaluation consistency", "Builder: none. Rapid and Pro: 50%"),
             ("Max active accounts", "10 evaluations; 5 sim-funded (3 if you hold a 100K or 150K)"),
             ("Inactivity", "Sim-funded accounts close after 7 calendar days without a trade")],
-    funded=[("Builder 50K", "EOD trailing $2,000. After the first payout the floor resets to $100 (MFF pages describe the lock point differently)",
-             "$1,000, soft pause", "50% of cycle profits", "2 qualifying days per cycle; first request 48 hours after the first trade; $500 net above the $2,100 buffer",
+    funded=[("Builder 50K", "EOD trailing $2,000; floor resets to $100 after the 1st payout",
+             "$1,000, soft pause", "50% of cycle profits", "2 qualifying days per cycle; $500 above the $2,100 buffer",
              "80/20", "$2,000 per cycle; 5 sim payouts, then Live", "$0"),
             ("Rapid 50K", "Intraday trailing from the equity high; locks at a $100 balance", "None", "None",
              "24 hours after the first trade; $2,100 buffer", "90/10", f"{UNVH}; minimum request $500", "$0"),
-            ("Pro 50K", "EOD trailing; locks at start + $100 after the first payout", "None", "No percentage rule (“Consistent Trading Policy”)",
-             "14 calendar days from the first trade; $2,100 buffer", "80/20", "Up to $100,000 in total sim payouts; minimum $1,000", "$0")],
+            ("Pro 50K", "EOD trailing; locks after the 1st payout", "None", "Policy-based, no percentage",
+             "14 days from the first trade; $2,100 buffer", "80/20", "Minimum $1,000", "$0")],
     sections=lambda: f"""
 <h2 id="plans-explained">How the three plans differ</h2>
-<p><b>Builder</b> is the most forgiving evaluation on paper: no consistency rule, a one-day minimum and a daily loss limit that pauses you for the day rather than failing the account. The trailing floor locks permanently once it reaches $100 above your starting balance. The catch arrives after funding: Builder sim-funded accounts carry a 50% consistency rule on each payout cycle, and the Builder 50K allows only one sim-funded account per trader.</p>
-<p><b>Rapid</b> keeps an end-of-day trailing drawdown in the evaluation but switches to an <b>intraday</b> trailing drawdown, measured from the equity high-water mark, once you are sim-funded. A strategy sized for end-of-day trailing can find its floor much closer after funding, because open profit that is not banked now raises the floor. Rapid's payout path is the fastest of the three: requests are possible 24 hours after the first trade, at a 90/10 split.</p>
-<p><b>Pro</b> uses end-of-day trailing in both phases, and the floor only stops trailing after your first approved payout. Payouts run on a 14-day cycle with a $1,000 minimum request. MFF's plan page lists 3 minis or 30 micros for the 50K.</p>
-<p class="small">Conflicts found on MFF's own pages: the Rapid plan page shows two contract limits per size (for example 5/50 and 3/30 on the 50K), while the Rapid help article says 5/50. The Builder lock point after the first payout is described differently in the payout policy and the Live table. Check both before you hard-code either into a strategy.</p>
+<p><b>Builder</b> is the most forgiving evaluation: no consistency rule, a one-day minimum, and a daily limit that pauses the day instead of failing the account. The catch comes after funding: a 50% consistency rule on every payout cycle, and only one Builder 50K sim-funded account per trader.</p>
+<p><b>Rapid</b> is end-of-day trailing in the evaluation but switches to <b>intraday</b> trailing from the equity high once funded, so unbanked open profit raises the floor. Size for the funded rule, not the evaluation. In exchange, payouts are possible 24 hours after the first trade at 90/10.</p>
+<p><b>Pro</b> trails end-of-day in both phases until your first payout. Payouts run every 14 days.</p>
+<p class="small">MFF's own pages conflict on Rapid contract limits (5/50 or 3/30 on the 50K) and on the Builder lock point after the first payout.</p>
 
 <h2 id="automation">Automation policy</h2>
-<p>MFF's Fair Play page says traders {q("may make use of automated trading strategies tailored to their own specific settings", U["mff_fair"])}, provided the tools do not aim to exploit the favourable fills of the simulated environment. The same page states: {q("High-frequency Trading is not allowed on our plans.", U["mff_fair"])} Accounts that reach Live trading with automation must follow CME guidelines.</p>
-<p><b>What this means in practice.</b> A normal NinjaTrader 8 strategy with realistic stops and targets fits the policy. Strategies whose edge depends on simulated fills (very tight brackets, profit from stale quotes in thin contracts, no-slippage scalps) do not. MFF also bans hedging in any form and treats NQ and MNQ as the same underlying, so two strategies that can be long NQ and short MNQ at the same moment need a cross-strategy direction lock.</p>
-<p><b>News.</b> MFF's news policy (dated 2026-08-31) sets a 2-minute flat window around Tier 1 releases such as FOMC, CPI and the Employment Report, and prohibits Tier 1 trading in Rapid and Pro sim-funded accounts. The Builder 50K guide calls sim-funded news trading unrestricted. Until MFF reconciles the two, the safe setting for an automated strategy is a 2-minute flat window on every plan. {src(U["mff_news"], "news policy")}</p>
+<p>MFF's Fair Play page says traders {q("may make use of automated trading strategies tailored to their own specific settings", U["mff_fair"])}, provided the tools do not exploit the favourable fills of the simulated environment. It also states: {q("High-frequency Trading is not allowed on our plans.", U["mff_fair"])}</p>
+<p><b>In practice:</b> a normal NinjaTrader 8 strategy with realistic stops and targets fits; strategies that depend on simulated fills (very tight brackets, stale quotes in thin contracts) do not. Hedging is banned in any form, and NQ and MNQ count as one underlying, so separate strategies need a shared direction lock.</p>
+<p><b>News.</b> The news policy (2026-08-31) requires a 2-minute flat window around Tier 1 releases such as FOMC and CPI, and bans Tier 1 trading in Rapid and Pro sim-funded accounts. The Builder 50K guide calls funded news unrestricted; the safe setting is the 2-minute window everywhere. {src(U["mff_news"], "news policy")}</p>
 
 <h2 id="ninjatrader-8">NinjaTrader 8 support</h2>
 <p>MFF's NinjaTrader article (dated 2026-08-24) connects <b>NinjaTrader Desktop</b> through Connections → Configure → “My NinjaTrader”, using your MFF dashboard credentials and the “Simulation” account type. The article names NinjaTrader Desktop rather than “NinjaTrader 8” by version, and it does not say which NinjaTrader licence you need. {src(U["mff_nt"], "NinjaTrader instructions")}</p>
 
 <h2 id="inactivity">Inactivity and holding rules</h2>
-<p>Sim-funded Builder and Pro accounts close after <b>7 consecutive calendar days</b> without a trade, and the same 7-day rule applies to Rapid evaluations. MFF's plan guides also say no overnight positions. After a Live breach, a 21-day cooldown blocks sim-funded trading and new purchases. For an automated fleet, the 7-day rule is the one that bites: a strategy that sits out a quiet week, or a holiday week, can lose the account without a single losing trade.</p>
+<p>Sim-funded Builder and Pro accounts close after <b>7 consecutive calendar days</b> without a trade; Rapid evaluations follow the same rule. No overnight positions. A strategy that sits out a quiet or holiday week can lose the account without a losing trade.</p>
 """,
     multi=[("Max evaluation accounts", "10 active " + q("Traders may hold a maximum of 10 active Evaluation Accounts at any given time.", U["mff_move"])),
-           ("Max sim-funded accounts", "5 if all are 25K/50K; 3 if you hold any 100K or 150K. Plan caps: Builder 50K 1, Builder 25K 2, Rapid EOD 25K/50K 3"),
+           ("Max sim-funded accounts", "5 (3 if you hold a 100K or 150K); Builder 50K: 1"),
            ("Trade copier on your own accounts", "Allowed: " + q("MyFunded Futures allows copy trading across all account types.", U["mff_copy"])),
-           ("Copying other traders / group trading", "Prohibited: " + q("Traders are not permitted to copy trade one another", U["mff_fair"]) + " Device sharing is also banned."),
+           ("Copying other traders / group trading", "Prohibited, as is device sharing"),
            ("Hedging across accounts", "Prohibited in any form, including NQ against MNQ"),
            ("Same strategy across firms", "Not addressed on the pages we read"),
            ("Scaling plan", "None stated on the pages we read")],
@@ -162,16 +163,12 @@ FIRMS.append(dict(
     planner_note="MFF's Builder floor locks at start + $100; the Planner rounds this to the starting balance, a difference of $100.",
     faq=[("Can I use a NinjaTrader 8 strategy on a My Funded Futures evaluation?",
           "Yes. MFF's Fair Play page allows automated strategies on its plans as long as they are not high-frequency and do not exploit simulated fills. Accounts connect to NinjaTrader Desktop with the “My NinjaTrader” connection and the Simulation account type."),
-         ("Does MFF Builder have a daily loss limit?",
-          "Yes. The Builder 50K has a $1,000 daily loss limit that pauses trading for the day without failing the account. The 25K, 100K and 150K limits are $600, $1,750 and $2,500."),
          ("Does My Funded Futures have a consistency rule?",
           "Builder has none in the evaluation but 50% of cycle profits once sim-funded. Rapid and Pro use 50% in the evaluation. Rapid has none once funded, and Pro uses a “Consistent Trading Policy” without a fixed percentage."),
          ("How many My Funded Futures accounts can I hold?",
           "Up to 10 active evaluations. Up to 5 sim-funded accounts if they are all 25K or 50K, or 3 if you hold any 100K or 150K. The Builder 50K is capped at 1 sim-funded account."),
          ("Can I copy trades between my own MFF accounts?",
-          "Yes. MFF allows copy trading across all account types on your own accounts. Copying another trader, coordinating identical or opposite strategies with others, and sharing devices are prohibited."),
-         ("What happens if I don't trade an MFF funded account for a week?",
-          "Builder and Pro sim-funded accounts close after 7 consecutive calendar days without a trade. Rapid evaluations follow the same 7-day rule.")],
+          "Yes. MFF allows copy trading across all account types on your own accounts. Copying another trader, coordinating identical or opposite strategies with others, and sharing devices are prohibited.")],
     related=[("intel/mff-vs-lucid.html", "MFF vs Lucid Trading"), ("intel/topstep-vs-mff.html", "Topstep vs MFF"),
              ("intel/best-prop-firms-ninjatrader-8-automation.html", "Best prop firms for NinjaTrader 8 automation")],
 ))
@@ -190,7 +187,7 @@ FIRMS.append(dict(
             ("50K drawdown", "$2,000 end-of-day trailing; locks at start + $100"),
             ("Evaluation consistency", "LucidFlex 40% (50% with a paid add-on)"),
             ("Max active accounts", "Per household: 10 evaluations, 5 funded, 5 LucidLive"),
-            ("Inactivity", "30 days without $1 of net profit or loss: account deleted")],
+            ("Inactivity", "30 days without $1 of profit or loss (net): account deleted")],
     funded=[("LucidFlex 50K (funded)", "EOD trailing $2,000; locks at start + $100 (a payout request also moves it there)", "Optional, soft",
              "None", "5 profitable days of at least $150 per cycle", "90/10",
              "50% of profit, up to $2,000 per request; minimum $500; 5 payouts, then LucidLive", UNVH),
@@ -199,24 +196,22 @@ FIRMS.append(dict(
              "$2,000 for payouts 1–3, $2,500 for payouts 4–5; minimum $500", UNVH)],
     sections=lambda: f"""
 <h2 id="plans-explained">LucidFlex vs LucidDirect</h2>
-<p><b>LucidFlex</b> is the evaluation route. On the 50K you need $3,000 of profit with a $2,000 end-of-day trailing drawdown and a 40% consistency rule (50% if you buy the add-on). The floor trails your highest end-of-day close until the balance exceeds the starting balance plus the drawdown plus $100 ($52,100 on the 50K), then locks at $50,100. Lucid states no minimum number of days but says you can pass in “as few as” 3 days at 40%, or 2 days with the add-on. That follows from the arithmetic: if no day may exceed 40% of total profit, at least three days are needed. The 25K target is $1,250, not the $1,500 many firms use.</p>
-<p>Once funded, LucidFlex drops the consistency rule. Payouts need 5 profitable days per cycle, with a threshold that grows with account size: 100, 150, 200 and 250 US dollars for the 25K, 50K, 100K and 150K. Each request is capped at 50% of profit, and after 5 payouts the account moves to LucidLive.</p>
-<p><b>LucidDirect</b> skips the evaluation. You start funded with a $2,000 end-of-day trailing drawdown on the 50K, but with a tighter 20% consistency rule per payout cycle and a dynamic daily loss limit: $1,200 until the balance clears its initial trail level, then 60% of peak end-of-day profit. The 100K and 150K LucidDirect drawdowns are $3,500 and $5,000, not the $3,000 and $4,500 common elsewhere.</p>
-<p class="small">LucidDirect's 20% consistency rule means at least 5 profitable days before a payout, because no single day can carry more than a fifth of the cycle's profit. See our <a href="../research/consistency-rules-math.html">consistency math article</a>.</p>
+<p><b>LucidFlex</b> is the evaluation route: $3,000 on the 50K, a $2,000 end-of-day trailing drawdown and a 40% consistency rule (50% with an add-on). The floor trails until the balance passes $52,100, then locks at $50,100. No minimum days are stated, but a 40% cap means at least 3 winning days. The 25K target is $1,250.</p>
+<p>Funded LucidFlex accounts drop the consistency rule. Payouts need 5 profitable days per cycle (50K: $150 each), each request is capped at 50% of profit, and after 5 payouts the account moves to LucidLive.</p>
+<p><b>LucidDirect</b> skips the evaluation but uses a 20% consistency rule per payout cycle, which means at least 5 profitable days, and a dynamic daily limit. Its 100K and 150K drawdowns are $3,500 and $5,000. See our <a href="../research/consistency-rules-math.html">consistency math</a>.</p>
 
 <h2 id="automation">Automation policy</h2>
-<p>Lucid's Permitted Activities article is the clearest automation statement among the firms we track: {q("Automated trading systems and trade copiers are permitted", U["lu_perm"])}. It adds that automated activity must comply with Lucid's rules and that {q("Traders are fully responsible for any software errors, malfunctions, or unintended outcomes", U["lu_perm"])}.</p>
-<p>Two limits matter for strategy design. First, {q("HFT is strictly prohibited.", U["lu_hft"])} Profits from HFT activity are removed. Second, Lucid flags microscalping when more than half of your profits come from trades it describes as {q("held for 5 seconds or less", U["lu_micro"])}. A scalping strategy that exits most winners within seconds needs to be checked against that rule before it goes near a Lucid account.</p>
-<p><b>News.</b> Lucid's Permitted Activities page lets traders enter or exit around news without it being a breach on the plans it lists, with one exception: trading red-folder news on LucidDaily is a hard breach. The page does not list exactly which plans “these plans” covers.</p>
+<p>Lucid's Permitted Activities article is the clearest statement among the firms we track: {q("Automated trading systems and trade copiers are permitted", U["lu_perm"])}. It adds that {q("Traders are fully responsible for any software errors, malfunctions, or unintended outcomes", U["lu_perm"])}.</p>
+<p>Two limits shape strategy design: {q("HFT is strictly prohibited.", U["lu_hft"])}, and microscalping is flagged when over half of profits come from trades {q("held for 5 seconds or less", U["lu_micro"])}. Check fast scalpers against that rule first. News trading is permitted on the plans Lucid lists, except red-folder news on LucidDaily, which is a hard breach.</p>
 
 <h2 id="ninjatrader-8">NinjaTrader 8 support</h2>
 <p>Lucid's supported-platforms article (dated 2026-10-12) lists NinjaTrader under its CQG-supported platforms and says {q("All listed platforms work with all Lucid account types.", U["lu_plat"])} It does not name NinjaTrader 8 by version or say which licence is needed. Lucid also sells Rithmic-labelled products; we did not confirm NinjaTrader on those.</p>
 
 <h2 id="hedging">Hedging, including across firms</h2>
-<p>Lucid's hedging ban is the broadest we found. It covers your own accounts, other users' accounts, and {q("Hedging between different firms or funded platforms", U["lu_hedge"])}. If you run strategies at Lucid and another firm on the same underlying, a long at one firm and a short at the other can breach Lucid's rule. A fleet-wide net-direction lock per underlying (NQ/MNQ, ES/MES and so on) is the practical safeguard.</p>
+<p>Lucid's ban covers your own accounts, other users, and {q("Hedging between different firms or funded platforms", U["lu_hedge"])}. A long at another firm and a short at Lucid on the same underlying can breach it; a fleet-wide net-direction lock per underlying is the safeguard.</p>
 
 <h2 id="inactivity">Inactivity</h2>
-<p>Lucid's inactivity rule is the harshest in this group. An account that does not reach at least $1 of net profit or loss within 30 calendar days {q("will be deemed abandoned and will be permanently deleted from our systems", U["lu_inact"])}. Deleted, not paused: a funded account you parked to protect a payout buffer can disappear if it sits for a month.</p>
+<p>An account without at least $1 of profit or loss (net) in 30 calendar days {q("will be deemed abandoned and will be permanently deleted from our systems", U["lu_inact"])}. A parked funded account can disappear.</p>
 """,
     multi=[("Max evaluation accounts", q("Up to 10 active evaluation accounts per household or family.", U["lu_max"])),
            ("Max funded accounts", q("Up to 5 active funded accounts per household or family.", U["lu_max"]) + " LucidLive: also 5 per household."),
@@ -242,9 +237,7 @@ FIRMS.append(dict(
          ("How many Lucid accounts can I have?",
           "Up to 10 active evaluations, 5 funded and 5 LucidLive accounts per household or family, not per person."),
          ("What happens if I don't trade a Lucid account?",
-          "If an account does not reach at least $1 of net profit or loss within 30 calendar days, Lucid deems it abandoned and permanently deletes it."),
-         ("How much does a LucidFlex evaluation cost?",
-          "We could not verify Lucid's prices: its pricing pages blocked automated access on our verification date. Check the current price on Lucid's own site.")],
+          "If an account does not reach at least $1 of profit or loss (net) within 30 calendar days, Lucid deems it abandoned and permanently deletes it.")],
     related=[("intel/mff-vs-lucid.html", "MFF vs Lucid Trading"),
              ("intel/best-prop-firms-ninjatrader-8-automation.html", "Best prop firms for NinjaTrader 8 automation")],
 ))
@@ -255,7 +248,7 @@ FIRMS.append(dict(
     auto="Allowed", auto_cls="ok", auto_note="Allowed, but new accounts run on TopstepX", nt8="No (new accounts)", nt8_cls="no",
     nt8_note="New Trading Combines and resets are TopstepX-only",
     title="Topstep Rules: Trading Combine, Funded Account, Automation & NinjaTrader (Dec 2026)",
-    desc="Verified Topstep Trading Combine and Express Funded Account rules: drawdown, optional daily loss limit, 55% consistency, payouts, automation policy and why NinjaTrader 8 is not available for new accounts.",
+    desc="Verified Topstep Combine and funded account rules: drawdown, optional daily limit, 55% consistency, payouts, automation, and NinjaTrader 8 status.",
     lead="Topstep allows automated strategies in both the Trading Combine and its funded accounts. For NinjaTrader 8 users the larger issue is the platform: Topstep's NinjaTrader article says new Combines and resets run only on TopstepX, so an NT8 strategy cannot be used on a new Topstep account.",
     presets=["topstep-trading-combine-50k", "topstep-trading-combine-100k", "topstep-trading-combine-150k"],
     glance=[("Automation", "Allowed in the Combine and funded accounts"),
@@ -265,7 +258,7 @@ FIRMS.append(dict(
             ("Max active accounts", "No limit on Combines; 5 Express Funded Accounts"),
             ("Inactivity", "Express Funded Account: over 30 days without trading may close it")],
     funded=[("Express Funded Account 50K", "Starts at a $0 balance with a −$2,000 trailing floor; locks at $0; set to $0 after the first payout",
-             "$1,000 optional, soft", "Standard path: none. Consistency path: 40% of total net profit",
+             "$1,000 optional, soft", "Standard path: none. Consistency path: 40% of total profit (net)",
              "Standard: 5 winning days of at least $150 net. Consistency path: 3 trading days", "90/10",
              "50% of balance per request, up to $2,000 (Standard) or $3,000 (Consistency); minimum $125",
              "$149 (Standard path); $0 (No-Activation-Fee path)")],
@@ -273,7 +266,7 @@ FIRMS.append(dict(
 <h2 id="plans-explained">How the Trading Combine works</h2>
 <p>The Combine is a monthly subscription: $49, $99 or $199 a month for the 50K, 100K and 150K on the Standard path, or $95, $149 and $229 on the No-Activation-Fee path, which removes the $149 activation fee later. A reset costs the same as the Combine price. On the 50K you need $3,000 of profit, at least 2 trading days, and must keep your best single day below 55% of the profit target, which is $1,650 on the 50K. Topstep treats that as a hard line, and going over raises the target rather than failing the account. {src(U["ts_cons"], "consistency")}</p>
 <p>The maximum loss limit trails your end-of-day balance but is <b>monitored in real time</b>, including open profit and loss, and touching it intraday liquidates the account. It stops trailing permanently when it reaches the starting balance. The daily loss limit ($1,000, $2,000 or $3,000 by size) is optional, chosen at checkout, and works as a pause: Topstep says triggering it is not a rule violation. Positions are flattened and trading resumes at the next session. {src(U["ts_dll"], "daily loss limit")}</p>
-<p class="small">Topstep pages conflict on payout caps: an older rules page (last updated June 26, 2025) shows a flat $5,000 Standard cap, while the help-center payout policy shows caps by size. We use the help-center values. The TopstepX migration dates (“July 7” and “August 1”) appear without a year.</p>
+<p class="small">Topstep pages conflict on payout caps (an older page shows a flat $5,000 Standard cap); we use the help-center values.</p>
 
 <h2 id="automation">Automation policy</h2>
 <p>Topstep's help center answers the question directly: {q("Automated strategies can be used in the Trading Combine and Funded Accounts.", U["ts_auto"])} Topstep will not set up or troubleshoot your strategy, and it makes no exceptions for errant trades. Its prohibited-strategies page bans, among other things, {q("Running scalping algorithms designed to exploit unrealistic SIM fills", U["ts_prohib"])}, and technology that manipulates or gains an unfair advantage on the platform.</p>
@@ -319,7 +312,7 @@ FIRMS.append(dict(
     auto="Prohibited", auto_cls="no", auto_note="Bots and algorithmic execution prohibited on all account types", nt8="Manual only", nt8_cls="mid",
     nt8_note="NinjaTrader available (via CQG); automation is banned",
     title="Take Profit Trader Rules: Classic Plan, PRO & PRO+, Bot Ban, Copiers (Dec 2026)",
-    desc="Verified Take Profit Trader Classic plan rules: prices, drawdown in Test, PRO and PRO+, consistency, payouts from day one, the bot ban, approved trade copiers and account limits.",
+    desc="Verified Take Profit Trader Classic rules: prices, drawdown in Test, PRO and PRO+, consistency, day-one payouts, the bot ban and approved copiers.",
     lead="Take Profit Trader (TPT) bans trading bots and algorithmic execution on every account type, so it is a firm for manual NinjaTrader traders, not automated ones. Its Classic plan is notable for payouts from day one of the PRO account and for drawdown rules that change from end-of-day in the Test to intraday in PRO.",
     presets=["take-profit-trader-classic-50k", "take-profit-trader-classic-25k", "take-profit-trader-classic-150k"],
     glance=[("Automation", "Prohibited on all account types"),
@@ -443,7 +436,7 @@ FIRMS.append(dict(
     auto="Prohibited", auto_cls="no", auto_note="Full automation prohibited; signal indicators with manual execution only", nt8="No (new accounts)", nt8_cls="no",
     nt8_note="NinjaTrader no longer offered for new accounts",
     title="Alpha Futures Rules: Zero, Standard & Advanced, Automation Ban, Platforms (Dec 2026)",
-    desc="Verified Alpha Futures rules for Zero, Standard and Advanced plans: prices, EOD drawdown, consistency, payouts, scaling plan, the automation ban and why NinjaTrader is no longer offered.",
+    desc="Verified Alpha Futures rules for Zero, Standard and Advanced: prices, drawdown, consistency, payouts, scaling, the automation ban and NinjaTrader status.",
     lead="Alpha Futures prohibits full automation on every account type and no longer offers NinjaTrader or Tradovate for new accounts. It is a firm for manual traders on its own AlphaTrader platform or the other platforms it lists, with three evaluation plans that trade price against strictness.",
     presets=["alpha-futures-standard-50k", "alpha-futures-advanced-50k", "alpha-futures-standard-100k", "alpha-futures-standard-150k"],
     glance=[("Automation", "Prohibited; semi-automated signals allowed with manual execution"),
@@ -507,7 +500,7 @@ FIRMS.append(dict(
     auto="Prohibited", auto_cls="no", auto_note="“No Automation or Algorithm Usage allowed”", nt8="Not verified", nt8_cls="unv",
     nt8_note="Not verified (site blocked automated access)",
     title="Apex Trader Funding Rules: What We Could and Couldn't Verify (Dec 2026)",
-    desc="Apex Trader Funding rules we verified on its own site (automation ban, hedging, copying, account sharing) and the plan numbers we could not verify, with a checklist before you buy.",
+    desc="Apex Trader Funding rules verified on its own site (automation ban, hedging, copying) and the plan numbers we could not verify, plus a pre-purchase checklist.",
     lead="Apex Trader Funding prohibits automation and algorithmic trading. That much is verified on its own Prohibited Activities page. Almost everything else is not: on our verification date, Apex's plan, payout and support pages blocked automated access behind a bot check, which we did not try to bypass. This page shows what is confirmed, what is not, and what to check yourself.",
     presets=[],
     glance=[("Automation", "Prohibited"),
@@ -525,6 +518,9 @@ FIRMS.append(dict(
 <h2 id="automation">Automation policy (verified)</h2>
 <p>Apex's Prohibited Activities page is unambiguous: {q("No Automation or Algorithm Usage allowed", U["ap_prohib"])}. Its explanation is that rewards are {q("intended to recognize human traders actively participating in the learning process", U["ap_prohib"])}, not automated systems running preprogrammed logic. The same page prohibits manipulating or exploiting the simulation environment in any way, including high-frequency trading.</p>
 <p>For a NinjaTrader 8 strategy user this settles the main question regardless of the unverified numbers: an automated NinjaScript strategy is not allowed at Apex. Whether order-management features such as ATM brackets on manual entries are acceptable is not addressed on the page we read; ask Apex in writing.</p>
+
+<h2 id="ninjatrader-8">NinjaTrader 8 support</h2>
+<p><span class="unv">Not verified — check the firm's site</span>. Apex's platform pages were among those our research browser could not read. Because automation is banned, the question only matters for manual trading.</p>
 
 <h2 id="conduct">Conduct rules (verified)</h2>
 <ul class="ticks">

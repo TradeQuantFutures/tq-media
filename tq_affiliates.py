@@ -10,7 +10,7 @@ import html, json, os
 PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs", "data", "affiliates.json")
 AFF_NOTE = ("Affiliate link: TradeQuant may earn a commission if you buy through it, at no extra cost to you. "
             "It never changes our rankings, tables or Planner results.")
-PLAIN_NOTE = "Plain link to the official site. TradeQuant has no affiliate relationship with this firm today."
+PLAIN_NOTE = "Plain link to the official site. TradeQuant has no affiliate relationship with this company today."
 _n = [0]
 
 

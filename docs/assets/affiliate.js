@@ -5,7 +5,7 @@
   if (!btns.length || !window.fetch) return;
   var me = document.currentScript, base = (me && me.getAttribute('data-base')) || '';
   var AFF = 'Affiliate link: TradeQuant may earn a commission if you buy through it, at no extra cost to you. It never changes our rankings, tables or Planner results.';
-  var PLAIN = 'Plain link to the official site. TradeQuant has no affiliate relationship with this firm today.';
+  var PLAIN = 'Plain link to the official site. TradeQuant has no affiliate relationship with this company today.';
   fetch(base + 'data/affiliates.json').then(function (r) { return r.json(); }).then(function (d) {
     var m = {};
     (d.programs || []).forEach(function (p) { m[p.id] = p; });
