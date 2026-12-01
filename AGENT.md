@@ -34,7 +34,7 @@ At most 1 in 4 posts mentions an offer directly; the rest end with "Follow for m
 - If anything fails, do not post a partial or broken post. Log the failure in posts/LOG.md and stop.
 
 ## Daily run (every day)
-PHOTO & VIDEO TEAM: read brand/references/TRENDS.md (the latest brief) and brand/alexa/LIBRARY.md first. Once a Higgsfield connector is available in the session, use it for photos and video within the credit budget, using approved Alexa references only. Otherwise build from footage/ and free assets. Produce 2 hook variants per post, choose the stronger one, and record the choice in posts/LOG.md.
+PHOTO & VIDEO TEAM: read brand/references/TRENDS.md (the latest brief) and brand/alexa/LIBRARY.md first. Once a Higgsfield connector is available in the session, use it for photos and video within the credit budget, using approved Alexa references only. Otherwise build from footage/ and free assets using the studio/ scripts (studio/scripts.md) and the type system (studio/type/, see type_system.md). Never put headlines directly on UI footage: use the Window or Focus-pull treatment. Produce 2 hook variants per post, choose the stronger one, and record the choice in posts/LOG.md.
 
 1. `git clone --depth 1 https://github.com/TradeQuantFutures/tq-media` and work inside it. Read posts/LOG.md.
 2. Pick today's topic (pillar rotation, no repeats). Compute the numbers in Python.
