@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Prop Firm Evaluation Planner — Sizing, Daily Stops & Pass Odds | TradeQuant</title>
+<meta name="description" content="Free prop firm evaluation planner: recommended contracts, daily loss stop, consistency-aware profit cap and a 5,000-path Monte Carlo of your pass odds.">
+<meta property="og:title" content="Free Prop Firm Evaluation Planner — Sizing, Daily Stops & Pass Odds | TradeQuant">
+<meta property="og:description" content="Free prop firm evaluation planner: recommended contracts, daily loss stop, consistency-aware profit cap and a 5,000-path Monte Carlo of your pass odds.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="../assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15171A">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="../index.html">TradeQuant</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">Menu</button>
+<nav class="nav" id="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../tools/eval-planner.html" aria-current=page>Eval Planner</a><a href="../products.html">Products</a><a href="../prop-pass-experiment.html">Prop Pass Experiment</a><a href="../ai-experiment.html">$200 Experiment</a><a href="../research.html">Research</a><a href="../about.html">About</a></nav>
+</div></header>
+<main>
+
+<section class="hero dark" style="padding-bottom:56px"><div class="wrap narrow"><p class="eyebrow">Free tool · Flagship</p>
+<h1>Prop Firm Evaluation Planner</h1>
+<p class="lead">Turn your firm's rules and your trading stats into a concrete plan: size, daily stops, a profit cap and simulated odds of passing.</p></div></section>
+<section><div class="wrap calc">
+<form id="ep" onsubmit="return false">
+<label for="firm">Prop firm</label><select id="firm"><option value="custom">Custom (enter your rules)</option></select>
+<label for="acct">Account size ($)</label><input id="acct" type="number" value="50000" min="1000" step="1000" inputmode="decimal">
+<label for="ddt">Drawdown type</label><select id="ddt"><option value="eod">End-of-day trailing</option><option value="intraday">Intraday trailing</option><option value="static">Static</option></select>
+<label for="dd">Max drawdown ($)</label><input id="dd" type="number" value="2000" min="100" inputmode="decimal">
+<label for="lock"><input id="lock" type="checkbox" checked style="width:auto;margin-right:8px">Trailing stops at starting balance</label>
+<label for="dl">Daily loss limit ($, 0 if none)</label><input id="dl" type="number" value="1000" min="0" inputmode="decimal">
+<label for="tg">Profit target ($)</label><input id="tg" type="number" value="3000" min="100" inputmode="decimal">
+<label for="cr">Consistency rule (% of profit from best day, 0 if none)</label><input id="cr" type="number" value="0" min="0" max="100" inputmode="decimal">
+<label for="ins">Instrument</label><select id="ins"></select>
+<label for="st">Stop (points)</label><input id="st" type="number" value="20" min="0.25" step="0.25" inputmode="decimal">
+<label for="fe">Round-trip fees per contract ($)</label><input id="fe" type="number" value="2.48" min="0" step="0.01" inputmode="decimal">
+<label for="wr">Win rate (%)</label><input id="wr" type="number" value="45" min="1" max="99" inputmode="decimal">
+<label for="rr">Reward : risk (target ÷ stop)</label><input id="rr" type="number" value="2" min="0.1" step="0.1" inputmode="decimal">
+<label for="tpd">Max trades per day</label><input id="tpd" type="number" value="3" min="1" max="20" inputmode="numeric">
+<label for="tol">Risk tolerance</label><select id="tol"><option value="conservative">Conservative</option><option value="balanced" selected>Balanced</option><option value="aggressive">Aggressive</option></select>
+<div class="btns"><button class="btn solid" id="run" type="button">Build my plan</button></div>
+</form>
+<div>
+<div class="results" aria-live="polite">
+<div class="row key"><span>Recommended contracts</span><b id="o_c">–</b></div>
+<div class="row"><span>Risk per trade</span><b id="o_r">–</b></div>
+<div class="row"><span>Daily loss stop</span><b id="o_ds">–</b></div>
+<div class="row"><span>Daily profit cap</span><b id="o_pc">–</b></div>
+<div class="row"><span>Trades / days to target</span><b id="o_t">–</b></div>
+<div class="row"><span>Losses in a row: daily stop / failure</span><b id="o_l">–</b></div>
+<div class="row key"><span>Simulated pass probability</span><b id="o_p">–</b></div>
+<div class="row"><span>Median days to pass (simulated)</span><b id="o_m">–</b></div>
+<p id="o_w" class="warn"></p>
+</div>
+<div style="padding:28px 0"><p class="eyebrow">Your plan</p><p id="summary" class="lead" style="font-size:18px">Press "Build my plan."</p>
+<div class="btns"><a class="btn ghost" id="share" href="#">Share your plan</a></div>
+<p id="copied" class="small"></p>
+<hr class="rule">
+<p>Want the full spreadsheet version, or your rules coded into NinjaTrader 8?</p>
+<div class="btns"><a class="btn ghost" href="../products.html#risk-kit">Prop Eval Risk Kit, $37</a><a class="btn ghost" href="../products.html#strategy-build">Custom Strategy Build</a></div>
+<p class="small" style="margin-top:22px">Educational estimates. Simulated results do not guarantee future performance. Verify current rules with your firm.
+The simulation assumes independent trades that hit either the full stop or the full target at your stated win rate; real trading includes slippage, partial exits and changing conditions. Sizing cannot create an edge.</p>
+</div></div></div></section>
+
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="../index.html">TradeQuant</a>
+<p>Old-world taste. Next-generation trading.<br>Pass Smarter. Stay Funded. Scale Systematically.</p>
+<p><a href="mailto:tradequantfutures@gmail.com">tradequantfutures@gmail.com</a></p></div>
+<div><h4>Explore</h4>
+<a href="../tools/eval-planner.html">Evaluation Planner</a><a href="../tools/position-size.html">Position Size Calculator</a>
+<a href="../products.html">Products</a><a href="../prop-pass-experiment.html">Prop Pass Experiment</a>
+<a href="../ai-experiment.html">The $200 AI Experiment</a><a href="../research.html">Research</a></div>
+<div><h4>Legal</h4>
+<a href="../legal/terms.html">Terms</a><a href="../legal/privacy.html">Privacy</a>
+<a href="../legal/risk-disclosure.html">Risk Disclosure</a><a href="../legal/refunds.html">Refunds</a>
+<a href="../legal/affiliate-disclosure.html">Affiliate Disclosure</a></div>
+</div>
+<p class="risk">Trading futures involves substantial risk of loss and is not suitable for every investor. Education only, not financial advice.
+Hypothetical and simulated results have inherent limitations and do not represent actual trading. TradeQuant Futures is not affiliated with,
+endorsed by, or sponsored by any proprietary trading firm or by NinjaTrader. Parts of this business are operated with AI assistance. © 2026 TradeQuant Futures.</p>
+</div></footer>
+<script src="../assets/planner.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},P=window.TQPlanner,firms=[];
+var ids=['acct','ddt','dd','dl','tg','cr','ins','st','fe','wr','rr','tpd','tol'];
+Object.keys(P.INSTRUMENTS).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=P.INSTRUMENTS[k].name;$('ins').appendChild(o)});
+function m(v){return '$'+Math.round(v).toLocaleString()}
+function read(){return{instrument:$('ins').value,drawdown:+$('dd').value,dailyLimit:+$('dl').value,target:+$('tg').value,consistency:+$('cr').value,
+stop:+$('st').value,fees:+$('fe').value,winRate:(+$('wr').value)/100,rr:+$('rr').value,tradesPerDay:Math.max(1,Math.round(+$('tpd').value)),
+tolerance:$('tol').value,drawdownType:$('ddt').value,lockAtStart:$('lock').checked,maxContracts:0,minDays:1}}
+function run(){
+ var x=read();if(!(x.drawdown>0&&x.target>0&&x.stop>0)){return}
+ var p=P.plan(x);
+ $('o_c').textContent=p.contracts+' '+x.instrument;$('o_r').textContent=m(p.risk);$('o_ds').textContent=m(p.dayStop);
+ $('o_pc').textContent=p.profitCap===null?'None needed':m(p.profitCap);
+ $('o_t').textContent=p.ev>0?(p.tradesNeeded+' / ~'+p.daysNeeded):'—';
+ $('o_l').textContent=p.lossesToDaily+' / '+p.lossesToFail;
+ var w=[];if(p.tooBig)w.push('Even 1 contract exceeds your risk budget at this stop. Consider a tighter stop or micro contracts.');
+ if(p.ev<=0)w.push('At these stats the expected value per trade is negative. No sizing plan can fix that; the simulation will show mostly failures.');
+ $('o_w').textContent=w.join(' ');
+ $('o_p').textContent='…';$('o_m').textContent='…';
+ setTimeout(function(){var s=P.simulate(x,p,{paths:5000,maxDays:60});
+  $('o_p').textContent=Math.round(s.passRate*100)+'%';$('o_m').textContent=s.medianDays?s.medianDays+' days':'—';
+  var tl=P.TOLERANCE[x.tolerance].label.toLowerCase();
+  $('summary').textContent='Trade '+p.contracts+' '+x.instrument+' with a '+x.stop+'-point stop, risking about '+m(p.risk)+' per trade. Stop for the day after losing '+m(p.dayStop)+
+   (p.profitCap!==null?', and stop adding trades once you are up '+m(p.profitCap)+' on the day to protect the consistency rule':'')+
+   '. Take at most '+x.tradesPerDay+' trades a day. At a '+Math.round(x.winRate*100)+'% win rate and '+x.rr+':1 reward to risk, '+Math.round(s.passRate*100)+
+   '% of 5,000 simulated evaluations passed within 60 trading days'+(s.medianDays?' (median '+s.medianDays+' days)':'')+', '+Math.round(s.failRate*100)+'% hit the drawdown, and the rest ran out of time. This is a '+tl+' plan.';
+ },20);
+ var q={};ids.forEach(function(i){q[i]=$(i).value});q.lock=$('lock').checked?1:0;
+ var h='#'+new URLSearchParams(q).toString();history.replaceState(null,'',h);$('share').href=location.href;
+}
+function load(){if(location.hash.length>1){var q=new URLSearchParams(location.hash.slice(1));ids.forEach(function(i){if(q.has(i))$(i).value=q.get(i)});if(q.has('lock'))$('lock').checked=q.get('lock')==='1'}}
+$('share').addEventListener('click',function(e){e.preventDefault();run();var u=location.href;
+ if(navigator.share){navigator.share({title:'My prop firm evaluation plan',url:u}).catch(function(){})}
+ else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){$('copied').textContent='Link copied.'})}else{prompt('Copy your plan link:',u)}});
+$('run').addEventListener('click',run);
+fetch('../data/firms.json').then(function(r){return r.json()}).then(function(d){firms=(d&&d.firms)||[];firms.forEach(function(f,n){var o=document.createElement('option');o.value=n;o.textContent=f.name;$('firm').appendChild(o)})}).catch(function(){});
+$('firm').addEventListener('change',function(){var f=firms[+this.value];if(!f)return;['acct','ddt','dd','dl','tg','cr'].forEach(function(k){if(f[k]!==undefined&&f[k]!==null)$(k).value=f[k]});if(f.lock!==undefined)$('lock').checked=!!f.lock;run()});
+load();run();
+})();
+</script>
+</body>
+</html>

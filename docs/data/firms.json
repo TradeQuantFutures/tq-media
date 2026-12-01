@@ -1,0 +1,4 @@
+{
+  "_comment": "Firm presets for the Evaluation Planner. Add ONLY rules verified on the firm's official site, with source_url and verified_on. Fields: name, acct, ddt (eod|intraday|static), dd, dl, tg, cr (consistency %), lock (bool), source_url, verified_on. A separate agent maintains this list; never fill it from memory.",
+  "firms": []
+}
