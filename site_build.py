@@ -692,8 +692,9 @@ page("about.html", "About — TradeQuant Futures",
 
 {PRINCIPLES_FULL}
 
-<section><div class="wrap narrow"><p class="eyebrow">Transparency</p><h2>Our virtual presenter</h2>
-<p>Some TradeQuant video content features <b>Alexa Laurent, a virtual presenter</b>. She is not a real person, does not trade, and never presents personal trading results. Content with her is labeled accordingly.</p>
+<section><div class="wrap narrow"><p class="eyebrow">Editorial</p><h2>Alexa Laurent</h2>
+<p>Alexa Laurent is the editorial voice of TradeQuant Futures, bringing quantitative trading research, prop firm intelligence and systematic trading education to the modern futures trader.</p>
+<p class="small">Alexa Laurent is a professional pen name and editorial persona of TradeQuant Futures. Her imagery is digitally created. Research and any results presented are those of TradeQuant Futures, labeled as hypothetical, simulated or actual.</p>
 <p>Questions? <a href="mailto:{EMAIL}">{EMAIL}</a></p></div></section>
 {founding_members()}
 """)
