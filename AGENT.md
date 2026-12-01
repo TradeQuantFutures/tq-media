@@ -1,3 +1,5 @@
+> **HIGGSFIELD FREEZE (owner order, 2026-12-01): do NOT call any Higgsfield generation tool (image, video, audio, influencer, ads) and spend ZERO credits until the owner approves the new creative direction in writing. Keep building posts only from footage/ and real product screens. Do not use the rejected Round 1–2 character images anywhere.**
+
 # TradeQuant Content Studio — Agent Playbook
 
 Owner: Sherie. Brand: TradeQuant Futures (Instagram/TikTok/YouTube @tradequantfutures).
