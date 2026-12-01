@@ -78,3 +78,14 @@ The Chief Creative Director, Alexa Character & Asset Manager, Higgsfield Image P
 - Mix 40% entertain, 35% educate, 25% sell. Every post has a commercial purpose and a CTA (comment keyword, free tool or product).
 - Never market an unbuilt feature (the Account Intelligence Engine is in development).
 - Higgsfield credits: follow the daily budget in brand/alexa/CREDITS.md once it exists. Use cheap models for tests and premium models only for approved campaigns. Never buy credits.
+
+## CREATIVE RESET (owner directive, 2026-12-01). This overrides earlier creative guidance where they conflict.
+- Gender-neutral brand for all futures traders. Alexa Laurent is the female founder persona, but never use women-only slogans ("pretty girls…", "feminine urge…", "girls collect…").
+- Photography and cinematic footage first, typography second. Full-bleed photos or video with bold headlines overlaid. No slideshows: no static text backgrounds, zooming photos, bullet slides or logo intro slides.
+- Mix: 35% entertaining Reels / 25% cinematic founder & lifestyle / 25% direct-response ads with REAL product footage / 10% education video / 5% carousels (at most 1 carousel a week).
+- Formats: A cinematic founder ad 15–30s, B natural to-camera 10–30s, C trading sketch 5–15s, D product conversion ad 15–45s (real screen recordings from footage/), E editorial lifestyle film 8–20s.
+- Benchmarks: Monocle aesthetic, Morning Brew entertainment, Bloomberg authority, Apple product marketing, Cash App boldness, Hormozi direct response, Topstep relevance.
+- Series: Founder's Notes, Alexa Explains, Behind TradeQuant, The Quant Edit, Market Notes, Building Better Systems, Inside TradeQuant, The Funded Trader Files, Money Markets & Technology, The TradeQuant Lab, The Sunday Brief.
+- Owner-approved references live in brand/references/REFERENCES.md and override our own design preferences.
+- QA before publishing: Would a successful creator post this? Does the opening stop the scroll? Is there real movement? Does it look like a slideshow (if yes, reject)? Does it appeal to male and female traders? Is the typography beautiful and readable? Is there a reason to watch and a reason to click? Are the facts and disclosures right?
+- UNTIL Higgsfield is connected and Alexa is approved: do not post text slideshows. Publish Format D product-demo Reels built from footage/ screen recordings (smooth real UI interaction plus a bold overlaid headline, music and the URL). Feed carousels only if they are photography- or chart-led.
