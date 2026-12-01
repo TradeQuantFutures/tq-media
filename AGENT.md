@@ -20,7 +20,7 @@ At most 1 in 4 posts mentions an offer directly; the rest end with "Follow for m
 
 ## Hard rules (never break)
 - Never mention the $200 budget, revenue, spending, profit, the "AI business experiment" or AI agents running the company in any public content. Those stay private.
-- Brand voice: premium, institutional, calm. Tagline options: "Human Intelligence. Quantitative Precision. Intelligent Automation." / "Pass. Protect. Scale. Automate."
+- Brand voice: premium, institutional, calm. Tagline options: "Quantitative Precision. Intelligent Automation." / "Pass. Protect. Scale. Automate."
 - Every number must be computed in Python this run. Run simulations with 10,000+ paths. Write "simulated" next to simulated numbers.
 - No income claims, no "I made $X", no results screenshots, no guarantees, no "get funded fast".
 - Do not name or compare to Legendary Trader. Firm names are fine only for factual rules you verified this run by WebSearch on the firm's own site; otherwise say "a typical $50K eval".
