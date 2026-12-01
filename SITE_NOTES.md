@@ -8,6 +8,15 @@ Hosted with GitHub Pages from `/docs` on `main`.
 - SEO: `sitemap.xml` and `robots.txt` are generated; every page has canonical and og:url tags on www.tradequantfutures.com.
 - Fonts are self-hosted (`assets/fonts`, subsetted woff2). There are no third-party scripts or trackers.
 
+- Case studies: `case-studies.html` numbers come from `engine/case_studies.json`, written by `python3 engine/case_studies.py`
+  (imports the private toolkit model from /home/claude/products/hybrid-toolkit and policy.py; override with TQ_TOOLKIT_DIR / TQ_POLICY_DIR).
+  Re-run it before `site_build.py` whenever the toolkit rules change.
+- Retired pages are listed in `RETIRED_PAGES` (the build deletes only those). Hand-made pages are listed in `MANUAL_PAGES`
+  (never written or deleted; only added to the sitemap). `research/toolkit-default-study.html` is one.
+- Private components in `site_build.py`: `SHOW_TESTIMONIALS` and `SHOW_FOUNDER_BIO`, both False. The build refuses to render
+  placeholder testimonials or testimonials without an incentive disclosure. This repo is public: drafts in the source are readable on GitHub.
+- Content/compliance checks: `python3 tests/site_test.py` (banned messaging, hypothetical labels, CFTC 4.41 text, links).
+
 ## TODO
 - Free lead magnet plus email capture (currently links to the Stan store).
 - Prop Pass Experiment results, once Episode 1 is run.

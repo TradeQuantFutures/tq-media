@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About — TradeQuant Futures</title>
-<meta name="description" content="TradeQuant Futures builds prop-firm-aware trading tools with transparent testing and AI-assisted operations.">
+<meta name="description" content="TradeQuant Futures is a founder-led quantitative trading-technology company building prop-firm-aware planning, risk and NinjaTrader 8 automation tools.">
 <meta property="og:title" content="About — TradeQuant Futures">
-<meta property="og:description" content="TradeQuant Futures builds prop-firm-aware trading tools with transparent testing and AI-assisted operations.">
+<meta property="og:description" content="TradeQuant Futures is a founder-led quantitative trading-technology company building prop-firm-aware planning, risk and NinjaTrader 8 automation tools.">
 <link rel="canonical" href="https://www.tradequantfutures.com/about.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.tradequantfutures.com/about.html">
@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://www.tradequantfutures.com/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="About — TradeQuant Futures">
-<meta name="twitter:description" content="TradeQuant Futures builds prop-firm-aware trading tools with transparent testing and AI-assisted operations.">
+<meta name="twitter:description" content="TradeQuant Futures is a founder-led quantitative trading-technology company building prop-firm-aware planning, risk and NinjaTrader 8 automation tools.">
 <meta name="twitter:image" content="https://www.tradequantfutures.com/assets/og.jpg">
 <meta name="theme-color" content="#15171A">
 <link rel="icon" href="assets/favicon.png">
@@ -27,36 +27,89 @@
 <header class="site-head"><div class="wrap">
 <a class="brand" href="index.html">TradeQuant</a>
 <button class="menu-btn" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">Menu</button>
-<nav class="nav" id="nav" aria-label="Main"><a href="index.html">Home</a><a href="tools/eval-planner.html">Eval Planner</a><a href="products.html">Products</a><a href="prop-pass-experiment.html">Prop Pass Experiment</a><a href="ai-experiment.html">$200 Experiment</a><a href="research.html">Research</a><a href="about.html" aria-current=page>About</a></nav>
+<nav class="nav" id="nav" aria-label="Main"><a href="index.html">Home</a><a href="tools/eval-planner.html">Eval Planner</a><a href="products.html">Products</a><a href="case-studies.html">Case Studies</a><a href="research.html">Research</a><a href="prop-pass-experiment.html">Prop Pass Experiment</a><a href="about.html" aria-current=page>About</a></nav>
 </div></header>
 <main>
 
 <section class="hero dark"><div class="wrap narrow"><p class="eyebrow">About</p>
-<h1>Old-world taste. Next-generation trading.</h1>
-<p class="lead">TradeQuant Futures builds tools that help futures traders plan, size and execute within prop firm rules. We built it on one belief: credibility comes from transparent testing, not from claims.</p></div></section>
-<section><div class="wrap grid g2">
-<div><p class="eyebrow">Our standards</p><h2>How we work</h2>
-<ul class="ticks"><li>Every calculation is checked, and every simulation is labeled as simulated.</li>
-<li>Prop firm rules are taken from each firm's official pages and dated.</li>
-<li>Strategies are tested in simulation and Market Replay before release.</li>
-<li>We publish failures alongside successes.</li>
-<li>We never promise passes, profits or payouts.</li></ul></div>
-<div><p class="eyebrow">Transparency</p><h2>AI-assisted, human-approved</h2>
-<p>TradeQuant Futures is run as a public experiment. AI agents do much of the research, software development, design and content work. The founder approves spending, products and major decisions.</p>
-<p>Our upcoming brand ambassador is a <b>fictional, AI-generated character</b>. She will always be labeled as AI. She presents TradeQuant research and demonstrations and never claims personal trading results.</p>
-<p>Questions? <a href="mailto:tradequantfutures@gmail.com">tradequantfutures@gmail.com</a></p></div>
+<h1>Founder-led. Research-driven.</h1>
+<p class="lead">TradeQuant Futures builds planning, risk and automation tools for futures traders who trade under prop firm rules. Quantitative Precision. Intelligent Automation.</p></div></section>
+
+<section><div class="wrap split" style="align-items:start">
+<div><p class="eyebrow">Our story</p><h2>Built from a trader's problem.</h2>
+
+<p>TradeQuant began with a practical problem. The same strategy behaved very differently on an evaluation, a funded account and a personal account, because each had its own drawdown, rules and cost of failure. Most tools sized every account the same way.</p>
+<p>So we started building tools that plan each account on its own terms: sizing from the drawdown that's actually left, daily stops inside the firm's limits, and lockouts that protect a funded account. The company is founder-led, and every product is designed, tested and approved by the founder before release.</p></div>
+<div><p class="eyebrow">Research philosophy</p><h2>Evidence before claims.</h2>
+<ul class="ticks"><li>Sizing manages risk; it cannot create an edge. We say so on every tool.</li>
+<li>Evaluation and funded trading are different optimization problems, and we model them separately.</li>
+<li>We test the losing cases as hard as the winning ones: losing streaks, slippage, fees, gaps and rule changes.</li>
+<li>Simulated results are always labeled as simulated, with their assumptions.</li></ul></div>
+</div></section>
+
+<section class="paper"><div class="wrap"><p class="eyebrow">Testing standards</p><h2>How we work</h2>
+<div class="grid g3" style="margin-top:28px">
+<div class="card"><span class="num">I.</span><h3>Verified rules</h3><p>Prop firm rules come from each firm's official pages, with a source link and a verified-on date. If a rule can't be confirmed, we leave it out rather than guess.</p></div>
+<div class="card"><span class="num">II.</span><h3>Checked math</h3><p>The Hybrid Method Toolkit's formulas are cross-checked against an independent Python model. Our simulations run thousands of paths with fees and slippage included.</p></div>
+<div class="card"><span class="num">III.</span><h3>Tested code</h3><p>NinjaTrader 8 strategies are compiled and tested in simulation and playback before delivery. We publish failures alongside successes and never promise passes, profits or payouts.</p></div>
+</div></div></section>
+
+<section class="dark" id="principles"><div class="wrap">
+<p class="eyebrow">Institutional principles</p>
+<h2>Institutional Principles. Built for the Modern Prop Trader.</h2>
+<div class="split" style="align-items:start;margin-top:28px">
+<div>
+<p class="lead">Well-known trading firms don't agree on everything. Some are fully systematic, some are led by discretionary traders, and some run both. A shared idea runs through their published approaches: <b>people set the objectives and the limits, and process enforces them.</b> That idea is the basis of our Hybrid Quant methodology.</p>
+<h3 style="font-size:24px;margin-top:30px">What the institutions publish</h3>
+<p><b>Systematic.</b> Man AHL, founded in 1987, describes itself as a systematic manager that builds risk management into its models and has an independent risk team check them. <a class="src" href="https://www.man.com/ahl" rel="noopener">[source]</a> David Harding founded Winton in 1997 on a scientific, systematic approach to futures. <a class="src" href="https://winton.com/history" rel="noopener">[source]</a> Systematic does not mean invulnerable: edges have to be re-validated, not assumed.</p>
+<p><b>Hybrid.</b> Graham Capital Management, founded by Ken Tropin in 1994, started with a quantitative program, added discretionary portfolio managers from 1998, and runs both inside one risk infrastructure. <a class="src" href="https://grahamcapital.com/about-us" rel="noopener">[source]</a> At Bridgewater, Ray Dalio's written investment principles were back-tested and codified into systems that work alongside human judgment. <a class="src" href="https://www.bridgewater.com/our-founder" rel="noopener">[source]</a> GIC's summary of his 2019 keynote: "The human mind understands and invents, while algorithms process and execute." <a class="src" href="https://www.gic.com.sg/thinkspace/enterprise-excellence/principles-to-algos-to-success/" rel="noopener">[source]</a></p>
+<p><b>Discretionary-led.</b> Tudor Investment Corporation, founded by Paul Tudor Jones in 1980, began as a single-manager firm and now describes its flagship strategy as spanning discretionary and quantitative strategies. <a class="src" href="https://www.tudor.com/" rel="noopener">[source]</a></p>
+</div>
+<div>
+<h3 style="font-size:24px">How the principles translate to prop trading</h3>
+<ul class="ticks">
+<li><b>Evaluations are a constrained optimization problem.</b> Reach a target without touching a drawdown limit, inside any minimum-day or consistency rule. Size to the drawdown that's left, not to conviction.</li>
+<li><b>Trailing drawdowns call for risk budgeting.</b> Treat the buffer as a budget, planned in contracts.</li>
+<li><b>Consistency rules call for daily caps.</b> A daily profit lockout is part of the rulebook, not timidity.</li>
+<li><b>Account-specific sizing.</b> An evaluation, a funded account and a personal account have different drawdowns and costs of failure. They should not share one position size.</li>
+<li><b>Multi-account allocation.</b> Several accounts on correlated strategies are, in effect, one larger position. Measure risk across the portfolio.</li>
+<li><b>Funded-account preservation.</b> Once funded, the objective changes from pass to keep paying out.</li>
+<li><b>Volatility-aware sizing.</b> Research found that cutting exposure when volatility is high improved risk-adjusted results in the portfolios studied. <a class="src" href="https://www.nber.org/papers/w22208" rel="noopener">[source]</a> We treat this as a hypothesis to test in futures, not a promise.</li>
+<li><b>No overrides during the session.</b> Rules set before the open are enforced while markets trade. Changes come from post-session review.</li></ul>
+</div></div>
+<div class="grid g2 capability" style="margin-top:44px">
+<div class="card"><p class="eyebrow">Institutional inspiration</p><h3>Principles we learn from</h3>
+<p>Separate signal from sizing. Give every account its own risk mandate. Measure exposure across the whole portfolio. Validate before trusting, and re-validate over time. Keep risk checks independent of the strategy.</p></div>
+<div class="card"><p class="eyebrow">What TradeQuant offers today</p><h3>Our actual capabilities</h3>
+<p>Planning tools: the free Evaluation Planner, the Prop Eval Risk Kit and the Hybrid Method Toolkit (spreadsheets; they plan, they don't place trades). Custom NinjaTrader 8 strategy builds with daily lockouts coded in. The Account Intelligence Engine is <b>in development</b>, not available, and not yet validated.</p></div>
+</div>
+<p style="margin-top:36px"><b>None of the firms or individuals named here use, endorse, sponsor or are affiliated with TradeQuant Futures.</b> Their names appear only as historical and educational context, from their own published pages. Their results do not predict ours or yours. No methodology, however disciplined, guarantees passing an evaluation, receiving a payout or making a profit.</p>
+</div></section>
+
+<section><div class="wrap narrow"><p class="eyebrow">Transparency</p><h2>Our virtual presenter</h2>
+<p>Some TradeQuant video content features <b>Alexa Laurent, a virtual presenter</b>. She is not a real person, does not trade, and never presents personal trading results. Content with her is labeled accordingly.</p>
+<p>Questions? <a href="mailto:tradequantfutures@gmail.com">tradequantfutures@gmail.com</a></p></div></section>
+<section class="paper" id="founding-members"><div class="wrap split">
+<div><p class="eyebrow">Founding Members</p><h2>Help shape the tools. Tell us the truth.</h2>
+<p class="lead">We are inviting a small group of early users to use our tools on their own accounts and tell us what works and what doesn't.</p></div>
+<div><ul class="ticks">
+<li>Founding Members receive 30% off, or free access to a tool, in exchange for honest feedback.</li>
+<li>Positive, negative or neutral: all honest feedback counts. No review or rating is required.</li>
+<li>We will never publish your feedback without asking first. If we do, we will say that you received a discount or free access.</li></ul>
+<div class="btns"><a class="btn solid" href="mailto:tradequantfutures@gmail.com?subject=Founding%20Member">Apply to be a Founding Member</a></div>
+<p class="small" style="margin-top:14px">Places are limited and offered at our discretion. Opens your email app.</p></div>
 </div></section>
 
 </main>
 <footer class="site-foot"><div class="wrap">
 <div class="foot-grid">
 <div><a class="brand" href="index.html">TradeQuant</a>
-<p>Old-world taste. Next-generation trading.<br>Pass Smarter. Stay Funded. Scale Systematically.</p>
+<p>Quantitative Precision. Intelligent Automation.<br>Pass. Protect. Scale. Automate.</p>
 <p><a href="mailto:tradequantfutures@gmail.com">tradequantfutures@gmail.com</a></p></div>
 <div><h4>Explore</h4>
 <a href="tools/eval-planner.html">Evaluation Planner</a><a href="tools/position-size.html">Position Size Calculator</a>
-<a href="products.html">Products</a><a href="prop-pass-experiment.html">Prop Pass Experiment</a>
-<a href="ai-experiment.html">The $200 AI Experiment</a><a href="research.html">Research</a></div>
+<a href="products.html">Products</a><a href="case-studies.html">Case Studies</a>
+<a href="research.html">Research</a><a href="prop-pass-experiment.html">Prop Pass Experiment</a><a href="about.html">About</a></div>
 <div><h4>Legal</h4>
 <a href="legal/terms.html">Terms</a><a href="legal/privacy.html">Privacy</a>
 <a href="legal/risk-disclosure.html">Risk Disclosure</a><a href="legal/refunds.html">Refunds</a>
@@ -64,7 +117,7 @@
 </div>
 <p class="risk">Trading futures involves substantial risk of loss and is not suitable for every investor. Education only, not financial advice.
 Hypothetical and simulated results have inherent limitations and do not represent actual trading. TradeQuant Futures is not affiliated with,
-endorsed by, or sponsored by any proprietary trading firm or by NinjaTrader. Parts of this business are operated with AI assistance. © 2026 TradeQuant Futures.</p>
+endorsed by, or sponsored by any proprietary trading firm or by NinjaTrader. © 2026 TradeQuant Futures.</p>
 </div></footer>
 
 </body>

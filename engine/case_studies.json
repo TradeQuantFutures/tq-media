@@ -1,0 +1,500 @@
+{
+ "assumptions": {
+  "paths": 10000,
+  "seed": 20261201,
+  "account": 50000.0,
+  "drawdown": 2000.0,
+  "drawdown_type": "End-of-day trailing, stops at start + $100",
+  "daily_loss_limit": 1000.0,
+  "eval_target": 3000.0,
+  "eval_consistency": 0.5,
+  "eval_days": 60,
+  "funded_buffer": 2100.0,
+  "funded_target": 2600.0,
+  "funded_days": 120,
+  "instrument": "MNQ",
+  "stop_pts": 20.0,
+  "slip_ticks": 2,
+  "fees_rt": 1.2,
+  "loss_per_contract": 42.2,
+  "trades_per_day": 3,
+  "eval_fee": 150.0,
+  "reset_fee": 100.0,
+  "activation": 100.0
+ },
+ "strategies": {
+  "A": {
+   "name": "Strategy A",
+   "p": 0.45,
+   "rr": 2.0,
+   "ev": 12.25,
+   "win_c": 78.8
+  },
+  "B": {
+   "name": "Strategy B",
+   "p": 0.4,
+   "rr": 1.5,
+   "ev": -1.8,
+   "win_c": 58.8
+  },
+  "Z": {
+   "name": "Zero edge",
+   "p": 0.3487603305785124,
+   "rr": 2.0,
+   "ev": -0.0,
+   "win_c": 78.8
+  }
+ },
+ "c1": [
+  {
+   "pass_": 0.8935,
+   "fail": 0.0,
+   "open_": 0.1065,
+   "stalled": 0.0307,
+   "median_days": 23.0,
+   "strategy": "Strategy A",
+   "sizing": "Planned sizing",
+   "exp_attempts": 1.12,
+   "exp_cost_funded": 262.0,
+   "p_within_3": 0.9988
+  },
+  {
+   "pass_": 0.9095,
+   "fail": 0.087,
+   "open_": 0.0035,
+   "stalled": 0.0,
+   "median_days": 18.0,
+   "strategy": "Strategy A",
+   "sizing": "Fixed 4 MNQ",
+   "exp_attempts": 1.1,
+   "exp_cost_funded": 260.0,
+   "p_within_3": 0.9993
+  },
+  {
+   "pass_": 0.0539,
+   "fail": 0.0,
+   "open_": 0.9461,
+   "stalled": 0.6931,
+   "median_days": 36.0,
+   "strategy": "Strategy B",
+   "sizing": "Planned sizing",
+   "exp_attempts": 18.55,
+   "exp_cost_funded": 2005.0,
+   "p_within_3": 0.1531
+  },
+  {
+   "pass_": 0.1075,
+   "fail": 0.819,
+   "open_": 0.0735,
+   "stalled": 0.0,
+   "median_days": 34.0,
+   "strategy": "Strategy B",
+   "sizing": "Fixed 4 MNQ",
+   "exp_attempts": 9.3,
+   "exp_cost_funded": 1080.0,
+   "p_within_3": 0.2891
+  },
+  {
+   "pass_": 0.1397,
+   "fail": 0.0,
+   "open_": 0.8603,
+   "stalled": 0.6243,
+   "median_days": 30.0,
+   "strategy": "Zero edge",
+   "sizing": "Planned sizing",
+   "exp_attempts": 7.16,
+   "exp_cost_funded": 866.0,
+   "p_within_3": 0.3633
+  },
+  {
+   "pass_": 0.2398,
+   "fail": 0.719,
+   "open_": 0.0412,
+   "stalled": 0.0,
+   "median_days": 29.0,
+   "strategy": "Zero edge",
+   "sizing": "Fixed 4 MNQ",
+   "exp_attempts": 4.17,
+   "exp_cost_funded": 567.0,
+   "p_within_3": 0.5607
+  }
+ ],
+ "c2": [
+  {
+   "pass_": 0.9799,
+   "fail": 0.0,
+   "open_": 0.0201,
+   "stalled": 0.0067,
+   "median_days": 43.0,
+   "strategy": "Strategy A",
+   "sizing": "Planned sizing",
+   "stress": false
+  },
+  {
+   "pass_": 0.9355,
+   "fail": 0.0,
+   "open_": 0.0645,
+   "stalled": 0.0248,
+   "median_days": 48.0,
+   "strategy": "Strategy A",
+   "sizing": "Planned sizing",
+   "stress": true
+  },
+  {
+   "pass_": 0.9944,
+   "fail": 0.0046,
+   "open_": 0.001,
+   "stalled": 0.0,
+   "median_days": 35.0,
+   "strategy": "Strategy A",
+   "sizing": "Fixed 2 MNQ",
+   "stress": false
+  },
+  {
+   "pass_": 0.9789,
+   "fail": 0.0163,
+   "open_": 0.0048,
+   "stalled": 0.0,
+   "median_days": 39.0,
+   "strategy": "Strategy A",
+   "sizing": "Fixed 2 MNQ",
+   "stress": true
+  },
+  {
+   "pass_": 0.9166,
+   "fail": 0.0834,
+   "open_": 0.0,
+   "stalled": 0.0,
+   "median_days": 17.0,
+   "strategy": "Strategy A",
+   "sizing": "Fixed 4 MNQ",
+   "stress": false
+  },
+  {
+   "pass_": 0.8577,
+   "fail": 0.1423,
+   "open_": 0.0,
+   "stalled": 0.0,
+   "median_days": 17.0,
+   "strategy": "Strategy A",
+   "sizing": "Fixed 4 MNQ",
+   "stress": true
+  },
+  {
+   "pass_": 0.096,
+   "fail": 0.0,
+   "open_": 0.904,
+   "stalled": 0.6457,
+   "median_days": 70.0,
+   "strategy": "Zero edge",
+   "sizing": "Planned sizing",
+   "stress": false
+  },
+  {
+   "pass_": 0.0427,
+   "fail": 0.0,
+   "open_": 0.9573,
+   "stalled": 0.8322,
+   "median_days": 68.0,
+   "strategy": "Zero edge",
+   "sizing": "Planned sizing",
+   "stress": true
+  },
+  {
+   "pass_": 0.2036,
+   "fail": 0.5903,
+   "open_": 0.2061,
+   "stalled": 0.0,
+   "median_days": 68.0,
+   "strategy": "Zero edge",
+   "sizing": "Fixed 2 MNQ",
+   "stress": false
+  },
+  {
+   "pass_": 0.0925,
+   "fail": 0.7946,
+   "open_": 0.1129,
+   "stalled": 0.0,
+   "median_days": 65.0,
+   "strategy": "Zero edge",
+   "sizing": "Fixed 2 MNQ",
+   "stress": true
+  },
+  {
+   "pass_": 0.2929,
+   "fail": 0.7069,
+   "open_": 0.0002,
+   "stalled": 0.0,
+   "median_days": 26.0,
+   "strategy": "Zero edge",
+   "sizing": "Fixed 4 MNQ",
+   "stress": false
+  },
+  {
+   "pass_": 0.189,
+   "fail": 0.811,
+   "open_": 0.0,
+   "stalled": 0.0,
+   "median_days": 23.0,
+   "strategy": "Zero edge",
+   "sizing": "Fixed 4 MNQ",
+   "stress": true
+  }
+ ],
+ "c3": {
+  "fees_upfront": 450.0,
+  "cases": [
+   {
+    "strategy": "Strategy A",
+    "single": {
+     "pass_": 0.9095,
+     "fail": 0.087,
+     "open_": 0.0035,
+     "stalled": 0.0,
+     "median_days": 18.0
+    },
+    "correlated": {
+     "0": 0.0905,
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.9095
+    },
+    "independent": {
+     "0": 0.0007,
+     "1": 0.0223,
+     "2": 0.2246,
+     "3": 0.7523
+    },
+    "p_all_breach_corr": 0.087,
+    "p_all_breach_ind": 0.0007,
+    "exp_funded": 2.728,
+    "exp_fees_per_funded": 165.0
+   },
+   {
+    "strategy": "Strategy B",
+    "single": {
+     "pass_": 0.1075,
+     "fail": 0.819,
+     "open_": 0.0735,
+     "stalled": 0.0,
+     "median_days": 34.0
+    },
+    "correlated": {
+     "0": 0.8925,
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.1075
+    },
+    "independent": {
+     "0": 0.7109,
+     "1": 0.2569,
+     "2": 0.0309,
+     "3": 0.0012
+    },
+    "p_all_breach_corr": 0.819,
+    "p_all_breach_ind": 0.5494,
+    "exp_funded": 0.323,
+    "exp_fees_per_funded": 1395.0
+   }
+  ]
+ },
+ "c4": {
+  "rows": [
+   {
+    "name": "Eval 1 (new)",
+    "phase": "Evaluation",
+    "rem": 2000.0,
+    "status": "TRADE",
+    "contracts": 4,
+    "risk": 168.8,
+    "daily_stop": 337.6,
+    "riskclass": "Green"
+   },
+   {
+    "name": "Eval 2 (near target)",
+    "phase": "Evaluation",
+    "rem": 2450.0,
+    "status": "TRADE",
+    "contracts": 2,
+    "risk": 84.4,
+    "daily_stop": 168.8,
+    "riskclass": "Green"
+   },
+   {
+    "name": "Eval 3 (in drawdown)",
+    "phase": "Evaluation",
+    "rem": 900.0,
+    "status": "TRADE",
+    "contracts": 2,
+    "risk": 84.4,
+    "daily_stop": 168.8,
+    "riskclass": "Amber"
+   },
+   {
+    "name": "Funded 1",
+    "phase": "Funded",
+    "rem": 1800.0,
+    "status": "TRADE",
+    "contracts": 2,
+    "risk": 84.4,
+    "daily_stop": 168.8,
+    "riskclass": "Green"
+   },
+   {
+    "name": "Funded 2 (payout phase)",
+    "phase": "Payout",
+    "rem": 2200.0,
+    "status": "TRADE",
+    "contracts": 1,
+    "risk": 42.2,
+    "daily_stop": 84.4,
+    "riskclass": "Green"
+   }
+  ],
+  "total_risk": 464.2,
+  "after": [
+   {
+    "name": "Eval 1 (new)",
+    "loss": 168.8,
+    "rem": 1831.2,
+    "status": "TRADE",
+    "contracts": 4
+   },
+   {
+    "name": "Eval 2 (near target)",
+    "loss": 84.4,
+    "rem": 2365.6,
+    "status": "TRADE",
+    "contracts": 2
+   },
+   {
+    "name": "Eval 3 (in drawdown)",
+    "loss": 84.4,
+    "rem": 815.6,
+    "status": "TRADE",
+    "contracts": 1
+   },
+   {
+    "name": "Funded 1",
+    "loss": 84.4,
+    "rem": 1715.6,
+    "status": "TRADE",
+    "contracts": 2
+   },
+   {
+    "name": "Funded 2 (payout phase)",
+    "loss": 42.2,
+    "rem": 2157.8,
+    "status": "TRADE",
+    "contracts": 1
+   }
+  ],
+  "naive_5_each": 1055.0,
+  "costs": {
+   "new_evals": 2,
+   "eval_fees": 300.0,
+   "resets": 1,
+   "reset_fees": 100.0,
+   "activations": 1,
+   "activation_fees": 100.0,
+   "total": 500.0
+  }
+ },
+ "c5": {
+  "rows": [
+   {
+    "name": "$25K Eval",
+    "phase": "Eval",
+    "dd_left": 1350,
+    "std_ct": 5,
+    "std_risk": 211.0,
+    "spec_ct": 5,
+    "spec_status": "TRADE",
+    "spec_risk": 211.0,
+    "std_pct": 0.1563,
+    "spec_pct": 0.1563,
+    "std_breach": 7,
+    "spec_breach": {
+     "lock_after": 12,
+     "dd_left": 252.8
+    }
+   },
+   {
+    "name": "$50K Eval",
+    "phase": "Eval",
+    "dd_left": 2000,
+    "std_ct": 5,
+    "std_risk": 211.0,
+    "spec_ct": 4,
+    "spec_status": "REDUCED",
+    "spec_risk": 168.8,
+    "std_pct": 0.1055,
+    "spec_pct": 0.0844,
+    "std_breach": 10,
+    "spec_breach": {
+     "lock_after": 17,
+     "dd_left": 227.6
+    }
+   },
+   {
+    "name": "Funded A",
+    "phase": "Funded",
+    "dd_left": 450,
+    "std_ct": 5,
+    "std_risk": 211.0,
+    "spec_ct": 1,
+    "spec_status": "REDUCED",
+    "spec_risk": 42.2,
+    "std_pct": 0.4689,
+    "spec_pct": 0.0938,
+    "std_breach": 3,
+    "spec_breach": {
+     "lock_after": 2,
+     "dd_left": 365.6
+    }
+   },
+   {
+    "name": "Funded B",
+    "phase": "Payout",
+    "dd_left": 2100,
+    "std_ct": 5,
+    "std_risk": 211.0,
+    "spec_ct": 0,
+    "spec_status": "LOCKED",
+    "spec_risk": 0.0,
+    "std_pct": 0.1005,
+    "spec_pct": 0.0,
+    "std_breach": 10,
+    "spec_breach": {
+     "lock_after": 0,
+     "dd_left": 2100
+    }
+   },
+   {
+    "name": "Personal Live",
+    "phase": "Live",
+    "dd_left": null,
+    "std_ct": 5,
+    "std_risk": 211.0,
+    "spec_ct": 3,
+    "spec_status": "TRADE",
+    "spec_risk": 126.6,
+    "std_pct": null,
+    "spec_pct": null,
+    "std_breach": null,
+    "spec_breach": null,
+    "std_live_5": 0.0352,
+    "spec_live_5": 0.0211
+   }
+  ],
+  "loss_per_contract": 42.2,
+  "standard_ct": 5,
+  "policy": {
+   "eval_frac": 0.15,
+   "funded_frac": 0.1,
+   "live_pct": 0.005,
+   "funded_min_mult": 10,
+   "max_ct": 10
+  }
+ }
+}
