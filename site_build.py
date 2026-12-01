@@ -5,6 +5,7 @@ STORE = "https://stan.store/tradequantfutures"
 # Exact Stan product pages (confirmed live on 2026-12-01).
 RISK_KIT_URL = STORE + "/p/prop-eval-risk-kit"
 BUILD_URL = STORE + "/p/custom-ninjatrader-8-strategy-build"
+TOOLKIT_URL = STORE + "/p/tradequant-hybrid-method-toolkit"
 SITE = "https://www.tradequantfutures.com"
 SITEMAP = []  # (path) of every generated page, for sitemap.xml
 EMAIL = "tradequantfutures@gmail.com"
@@ -163,7 +164,19 @@ how many losses in a row you can survive, and an estimate of your odds of passin
 <p class="small" style="margin-top:14px">Digital product, final sale. Educational tool, not financial advice.</p>
 </div></div></section>
 
-<section id="strategy-build" class="paper"><div class="wrap split">
+<section id="hybrid-toolkit" class="paper"><div class="wrap split">
+<div><p class="eyebrow">Spreadsheet · Excel, Google Sheets, LibreOffice</p><h2>Hybrid Method Toolkit</h2>
+<p class="price">$97 <small>one-time · instant download</small></p>
+<p>Every prop account gets its own plan, set by its phase: Evaluation, Funded, Payout or Live. Each morning the Daily Plan gives every account a TRADE, REDUCE or LOCK call with contracts, risk per trade, a daily stop and a consistency-aware profit cap.</p>
+<h3 style="font-size:22px">Includes</h3>
+<ul class="ticks"><li>Account Profiles for up to 10 accounts</li><li>23 firm presets with source links and verified-on dates</li><li>Consistency &amp; Payout Planner</li><li>Portfolio view: total risk, correlation warnings, fees vs. payouts ledger</li><li>Reset-or-Rebuy calculator</li></ul>
+<a class="btn solid" href="{TOOLKIT_URL}" rel="noopener">Get the Toolkit, $97</a>
+<p class="small" style="margin-top:14px">Digital product, final sale. Planning tool, not financial advice. Defaults checked in simulation; <a href="research/toolkit-default-study.html">see the study</a>.</p>
+</div>
+<img src="assets/hybrid-toolkit.png" alt="TradeQuant Hybrid Method Toolkit" loading="lazy" width="1600" height="900">
+</div></section>
+
+<section id="strategy-build"><div class="wrap split">
 <div><p class="eyebrow">Service · NinjaTrader 8</p><h2>Custom NinjaTrader 8 Strategy Build</h2>
 <p class="price">$499 <small>$249.50 deposit to start</small></p>
 <p>Send us your trading rules. We code them as a NinjaTrader 8 strategy with prop-rule safeguards built in, then test it in
@@ -173,7 +186,7 @@ simulation and playback before delivery.</p>
 <h3 style="font-size:22px">Compatibility</h3>
 <p>NinjaTrader 8 desktop (Windows). Strategies cannot run on NinjaTrader Web or Mobile.</p>
 <a class="btn solid" href="{BUILD_URL}" rel="noopener">Reserve a build slot</a>
-<p class="small" style="margin-top:14px">Limited slots per month. We build and test your rules; we do not promise any trading result.</p>
+<p class="small" style="margin-top:14px">10 build slots in December. We build and test your rules; we do not promise any trading result.</p>
 </div>
 <img src="assets/strategy-build.jpg" alt="Custom NinjaTrader 8 strategy build" loading="lazy" width="1400" height="788">
 </div></section>
@@ -392,7 +405,7 @@ page("tools/eval-planner.html", "Free Prop Firm Evaluation Planner — Sizing, D
 <p id="copied" class="small"></p>
 <hr class="rule">
 <p>Want the full spreadsheet version, or your rules coded into NinjaTrader 8?</p>
-<div class="btns"><a class="btn ghost" href="../products.html#risk-kit">Prop Eval Risk Kit, $37</a><a class="btn ghost" href="../products.html#strategy-build">Custom Strategy Build</a></div>
+<div class="btns"><a class="btn ghost" href="../products.html#hybrid-toolkit">Plan every account: Hybrid Method Toolkit, $97</a><a class="btn ghost" href="../products.html#risk-kit">Prop Eval Risk Kit, $37</a><a class="btn ghost" href="../products.html#strategy-build">Custom Strategy Build</a></div>
 <p class="small" style="margin-top:22px">Educational estimates. Simulated results do not guarantee future performance. Verify current rules with your firm.
 The simulation assumes independent trades that hit either the full stop or the full target at your stated win rate; real trading includes slippage, partial exits and changing conditions. Sizing cannot create an edge.</p>
 </div></div></div></section>
