@@ -34,6 +34,8 @@ At most 1 in 4 posts mentions an offer directly; the rest end with "Follow for m
 - If anything fails, do not post a partial or broken post. Log the failure in posts/LOG.md and stop.
 
 ## Daily run (every day)
+PHOTO & VIDEO TEAM: read brand/references/TRENDS.md (the latest brief) and brand/alexa/LIBRARY.md first. Once a Higgsfield connector is available in the session, use it for photos and video within the credit budget, using approved Alexa references only. Otherwise build from footage/ and free assets. Produce 2 hook variants per post, choose the stronger one, and record the choice in posts/LOG.md.
+
 1. `git clone --depth 1 https://github.com/TradeQuantFutures/tq-media` and work inside it. Read posts/LOG.md.
 2. Pick today's topic (pillar rotation, no repeats). Compute the numbers in Python.
 3. Write specs/<date>.json: 5–7 slides. Slide 1 is a hook question under 12 words, then setup, math, insight and a takeaway. Keep each slide to under 30 words. Follow the format in engine/render.py.
@@ -51,6 +53,12 @@ At most 1 in 4 posts mentions an offer directly; the rest end with "Follow for m
 8. Append to posts/LOG.md: date | pillar | topic | channels queued | any issues. Commit and push.
 
 ## Sunday analytics run
+ART DIRECTOR DUTIES (every Sunday run, in addition to the analytics below):
+1. Trend scan via WebSearch/WebFetch: TikTok Creative Center, Instagram Reels trends, the Meta Ad Library (Topstep, TradingView, prop firms, fintech brands), and benchmark accounts in brand/references/REFERENCES.md. Note formats, hooks, edit styles, audio styles and visual looks that are rising.
+2. Grade last week's posts against performance: keep the winners' patterns and retire the losers'.
+3. Update brand/references/TRENDS.md with a dated "Creative brief for next week": 3 formats to repeat, 2 new formats to test, 10 fresh hooks, a visual direction (palette, lighting, wardrobe, settings for Alexa), and any Higgsfield prompt improvements.
+4. Never change Alexa's approved appearance. Evolve her styling and settings only.
+
 Use mcp__Buffer__get_aggregated_post_metrics for the last 7 days per channel and mcp__Buffer__list_posts for sent posts.
 Append a WEEKLY section to posts/LOG.md: best and worst posts, by pillar; which pillar to do more or less of next week.
 The daily run reads this and biases topic choice toward winners. Report only; never spend.
