@@ -9,11 +9,11 @@
 
 /* inputs */
 .hint{font-size:13px;color:var(--mute);margin:6px 0 0;line-height:1.45}
-fieldset.seg{border:0;margin:18px 0 0;padding:0;min-width:0}
+fieldset.seg{border:0;margin:18px 0 0;padding:0;min-width:0;width:100%;display:block}
 fieldset.seg legend{font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#5A5D62;margin:0 0 8px;padding:0}
-.seg-ctl{display:flex;flex-wrap:wrap;border:1px solid #D9D2C4;background:#fff}
-.seg-ctl input{position:absolute;opacity:0;pointer-events:none}
-.seg-ctl label{flex:1 1 auto;margin:0;padding:12px 12px;text-align:center;cursor:pointer;font:500 13.5px/1.25 var(--sans);letter-spacing:.02em;text-transform:none;color:var(--text);border-right:1px solid #E4DED2;transition:background .15s,color .15s}
+.seg-ctl{position:relative;width:100%;display:flex;flex-wrap:wrap;border:1px solid #D9D2C4;background:#fff}
+.seg-ctl input{position:absolute;left:0;top:0;width:1px;height:1px;padding:0;margin:0;opacity:0;pointer-events:none}
+.seg-ctl label{display:block;flex:1 1 0;min-width:max-content;margin:0;padding:12px 12px;text-align:center;cursor:pointer;font:500 13.5px/1.25 var(--sans);letter-spacing:.02em;text-transform:none;color:var(--text);border-right:1px solid #E4DED2;transition:background .15s,color .15s}
 .seg-ctl label:last-of-type{border-right:0}
 .seg-ctl input:checked+label{background:var(--ink);color:var(--gold)}
 .seg-ctl input:focus-visible+label{outline:2px solid var(--gold);outline-offset:-2px}
@@ -27,7 +27,7 @@ fieldset.seg legend{font:500 12px var(--sans);letter-spacing:.14em;text-transfor
 .results .warn{margin:14px 0 0;padding-left:14px;border-left:2px solid #E0A08F;line-height:1.5}
 .results .warn.hedge{border-left-color:#E0A08F;color:#F0B4A4;font-weight:500}
 .tq-actions{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 0}
-.tq-actions .btn{flex:1 1 150px;text-align:center;cursor:pointer;font-family:var(--sans)}
+.tq-actions .btn{flex:1 1 140px;text-align:center;cursor:pointer;font-family:var(--sans);white-space:nowrap;padding:15px 14px;letter-spacing:.12em}
 .tq-actions .btn.ghost{background:transparent}
 .tq-disc{font-size:13px;color:#6E7278;margin:16px 0 0;letter-spacing:.01em}
 .tq-cta{margin-top:30px;padding:24px 0 0;border-top:1px solid var(--line)}
