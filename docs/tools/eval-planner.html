@@ -3,13 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Prop Firm Evaluation Planner — Sizing, Daily Stops & Pass Odds | TradeQuant</title>
+<title>Free Prop Firm Evaluation Planner — Sizing, Daily Stops &amp; Pass Odds | TradeQuant</title>
 <meta name="description" content="Free prop firm evaluation planner: recommended contracts, daily loss stop, consistency-aware profit cap and a 5,000-path Monte Carlo of your pass odds.">
-<meta property="og:title" content="Free Prop Firm Evaluation Planner — Sizing, Daily Stops & Pass Odds | TradeQuant">
+<meta property="og:title" content="Free Prop Firm Evaluation Planner — Sizing, Daily Stops &amp; Pass Odds | TradeQuant">
 <meta property="og:description" content="Free prop firm evaluation planner: recommended contracts, daily loss stop, consistency-aware profit cap and a 5,000-path Monte Carlo of your pass odds.">
+<link rel="canonical" href="https://www.tradequantfutures.com/tools/eval-planner.html">
 <meta property="og:type" content="website">
-<meta property="og:image" content="../assets/og.jpg">
+<meta property="og:url" content="https://www.tradequantfutures.com/tools/eval-planner.html">
+<meta property="og:site_name" content="TradeQuant Futures">
+<meta property="og:image" content="https://www.tradequantfutures.com/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Prop Firm Evaluation Planner — Sizing, Daily Stops &amp; Pass Odds | TradeQuant">
+<meta name="twitter:description" content="Free prop firm evaluation planner: recommended contracts, daily loss stop, consistency-aware profit cap and a 5,000-path Monte Carlo of your pass odds.">
+<meta name="twitter:image" content="https://www.tradequantfutures.com/assets/og.jpg">
 <meta name="theme-color" content="#15171A">
 <link rel="icon" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -30,11 +36,12 @@
 <p class="lead">Turn your firm's rules and your trading stats into a concrete plan: size, daily stops, a profit cap and simulated odds of passing.</p></div></section>
 <section><div class="wrap calc">
 <form id="ep" onsubmit="return false">
-<label for="firm">Prop firm</label><select id="firm"><option value="custom">Custom (enter your rules)</option></select>
+<label for="firm">Prop firm preset (evaluation rules)</label><select id="firm" aria-describedby="firmnote"><option value="custom">Custom (enter your rules)</option></select>
+<p id="firmnote" class="small" aria-live="polite" style="margin:6px 0 18px;line-height:1.5">Enter your firm's current rules, or pick a preset. Presets fill the fields below; you can still edit them.</p>
 <label for="acct">Account size ($)</label><input id="acct" type="number" value="50000" min="1000" step="1000" inputmode="decimal">
 <label for="ddt">Drawdown type</label><select id="ddt"><option value="eod">End-of-day trailing</option><option value="intraday">Intraday trailing</option><option value="static">Static</option></select>
 <label for="dd">Max drawdown ($)</label><input id="dd" type="number" value="2000" min="100" inputmode="decimal">
-<label for="lock"><input id="lock" type="checkbox" checked style="width:auto;margin-right:8px">Trailing stops at starting balance</label>
+<label for="lock"><input id="lock" type="checkbox" checked style="width:20px;height:20px;margin-right:8px;vertical-align:middle">Trailing stops at starting balance</label>
 <label for="dl">Daily loss limit ($, 0 if none)</label><input id="dl" type="number" value="1000" min="0" inputmode="decimal">
 <label for="tg">Profit target ($)</label><input id="tg" type="number" value="3000" min="100" inputmode="decimal">
 <label for="cr">Consistency rule (% of profit from best day, 0 if none)</label><input id="cr" type="number" value="0" min="0" max="100" inputmode="decimal">
@@ -92,6 +99,7 @@ endorsed by, or sponsored by any proprietary trading firm or by NinjaTrader. Par
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},P=window.TQPlanner,firms=[];
+var initQ=new URLSearchParams(location.hash.slice(1)),pendingFirm=initQ.get('firm');
 var ids=['acct','ddt','dd','dl','tg','cr','ins','st','fe','wr','rr','tpd','tol'];
 Object.keys(P.INSTRUMENTS).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=P.INSTRUMENTS[k].name;$('ins').appendChild(o)});
 function m(v){return '$'+Math.round(v).toLocaleString()}
@@ -118,7 +126,7 @@ function run(){
    '% of 5,000 simulated evaluations passed within 60 trading days'+(s.medianDays?' (median '+s.medianDays+' days)':'')+', '+Math.round(s.failRate*100)+'% hit the drawdown, and the rest ran out of time. This is a '+tl+' plan.'+
    (function(){var ev=x.winRate*x.rr-(1-x.winRate);return ' These odds assume your stated stats: an average of '+(ev>=0?'+':'')+ev.toFixed(2)+'R per trade before fees. '+(ev<=0?'With zero or negative expectancy, no sizing plan can make passing likely.':'Use win rate and reward:risk from your own real trade history; if they are lower, your odds fall sharply.')})();
  },20);
- var q={};ids.forEach(function(i){q[i]=$(i).value});q.lock=$('lock').checked?1:0;
+ var q={},fv=$('firm').value;if(fv!=='custom')q.firm=fv;else if(pendingFirm)q.firm=pendingFirm;ids.forEach(function(i){q[i]=$(i).value});q.lock=$('lock').checked?1:0;
  var h='#'+new URLSearchParams(q).toString();history.replaceState(null,'',h);$('share').href=location.href;
 }
 function load(){if(location.hash.length>1){var q=new URLSearchParams(location.hash.slice(1));ids.forEach(function(i){if(q.has(i))$(i).value=q.get(i)});if(q.has('lock'))$('lock').checked=q.get('lock')==='1'}}
@@ -126,8 +134,23 @@ $('share').addEventListener('click',function(e){e.preventDefault();run();var u=l
  if(navigator.share){navigator.share({title:'My prop firm evaluation plan',url:u}).catch(function(){})}
  else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){$('copied').textContent='Link copied.'})}else{prompt('Copy your plan link:',u)}});
 $('run').addEventListener('click',run);
-fetch('../data/firms.json').then(function(r){return r.json()}).then(function(d){firms=(d&&d.firms)||[];firms.forEach(function(f,n){var o=document.createElement('option');o.value=n;o.textContent=f.name;$('firm').appendChild(o)})}).catch(function(){});
-$('firm').addEventListener('change',function(){var f=firms[+this.value];if(!f)return;['acct','ddt','dd','dl','tg','cr'].forEach(function(k){if(f[k]!==undefined&&f[k]!==null)$(k).value=f[k]});if(f.lock!==undefined)$('lock').checked=!!f.lock;run()});
+var PK=['acct','ddt','dd','dl','tg','cr'],CUSTOM_NOTE=$('firmnote').textContent,cur=null;
+function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+function note(f){if(!f){$('firmnote').textContent=CUSTOM_NOTE;return}
+ var d=new Date(f.verified_on+'T12:00:00').toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+ $('firmnote').innerHTML='Rules verified on '+esc(d)+'. Always confirm with your firm. <a href="'+esc(f.source_url)+'" rel="noopener" target="_blank">Source</a><br>'+
+  esc(f.automation)+' <a href="'+esc(f.automation_source_url)+'" rel="noopener" target="_blank">Policy</a>'+(f.note?'<br>'+esc(f.note):'')}
+function apply(f){PK.forEach(function(k){if(f[k]!==undefined&&f[k]!==null)$(k).value=f[k]});$('lock').checked=f.lock===true}
+function byId(id){for(var i=0;i<firms.length;i++)if(firms[i].id===id)return firms[i];return null}
+fetch('../data/firms.json').then(function(r){return r.json()}).then(function(d){firms=(d&&d.firms)||[];
+ firms.forEach(function(f){var o=document.createElement('option');o.value=f.id;o.textContent=f.name;$('firm').appendChild(o)});
+ var f=pendingFirm?byId(pendingFirm):null;pendingFirm=null;
+ if(f&&PK.every(function(j){return String($(j).value)===String(f[j])})){$('firm').value=f.id;cur=f;note(f)}
+ run()}).catch(function(){});
+$('firm').addEventListener('change',function(){cur=byId(this.value);note(cur);if(cur){apply(cur);run()}});
+PK.concat(['lock']).forEach(function(k){$(k).addEventListener('change',function(){
+ if(!cur)return;var same=PK.every(function(j){return String($(j).value)===String(cur[j])})&&$('lock').checked===(cur.lock===true);
+ if(!same){$('firm').value='custom';cur=null;$('firmnote').textContent='Edited: you are now using custom rules. Verify every value with your firm.'}})});
 load();run();
 })();
 </script>

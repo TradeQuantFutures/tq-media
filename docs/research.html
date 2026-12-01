@@ -7,9 +7,15 @@
 <meta name="description" content="Clear explanations of trailing vs static drawdown, losing-streak probability and position sizing for futures prop firm evaluations.">
 <meta property="og:title" content="Research — Prop Firm Drawdown, Sizing and Losing-Streak Math | TradeQuant">
 <meta property="og:description" content="Clear explanations of trailing vs static drawdown, losing-streak probability and position sizing for futures prop firm evaluations.">
+<link rel="canonical" href="https://www.tradequantfutures.com/research.html">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/og.jpg">
+<meta property="og:url" content="https://www.tradequantfutures.com/research.html">
+<meta property="og:site_name" content="TradeQuant Futures">
+<meta property="og:image" content="https://www.tradequantfutures.com/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Research — Prop Firm Drawdown, Sizing and Losing-Streak Math | TradeQuant">
+<meta name="twitter:description" content="Clear explanations of trailing vs static drawdown, losing-streak probability and position sizing for futures prop firm evaluations.">
+<meta name="twitter:image" content="https://www.tradequantfutures.com/assets/og.jpg">
 <meta name="theme-color" content="#15171A">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -41,8 +47,8 @@
 
 <article id="losing-streaks"><p class="eyebrow">Probability</p><h2>Losing streaks are math, not bad luck</h2>
 <p>A 45% win-rate strategy sounds like it should rarely lose six in a row. Simulation says otherwise. Over 100 trades, a streak of six or more losses showed up in about <b>73% of 200,000 simulated paths</b>.</p>
-<p>That's why sizing must survive the streak you <i>will</i> see, not the one you hope to avoid. If each loss costs $170 and your drawdown is $2,000, about 12 straight losses fail the account. On a $1,000 daily limit, 6 losses end the day.</p>
-<div class="formula">Losses to failure = floor(Drawdown ÷ Loss per trade)</div>
+<p>That's why sizing must survive the streak you <i>will</i> see, not the one you hope to avoid. If each loss costs $170 and your drawdown is $2,000, you can absorb 11 straight losses and the 12th fails the account. On a $1,000 daily limit, 5 losses fit and the 6th ends the day.</p>
+<div class="formula">Losses you can absorb = floor(Drawdown ÷ Loss per trade)</div>
 <p>A losing streak doesn't make the next trade more likely to win. Each trade is independent. Sizing can't turn a negative-expectancy strategy into a positive one. It only controls how fast an edge, or the lack of one, shows up.</p>
 <p class="small">Simulated result: 100 trades, 45% win rate, independent trades. Hypothetical; actual results vary.</p></article>
 
@@ -52,6 +58,7 @@
 <p>Example: MNQ is $2 per point. A 20-point stop costs $40 per contract, plus about $2.48 in round-trip fees, so $42.48. At 4 contracts, a full stop costs about $170.</p>
 <p>A common approach is to risk a small slice of your <i>remaining</i> drawdown per trade, and to set a daily stop well inside the firm's daily limit. Then one bad day can't end the evaluation. Our free <a href="tools/eval-planner.html">Evaluation Planner</a> runs these numbers, and a simulation, for you.</p></article>
 
+<p class="small" style="margin-top:40px">Educational content, not financial advice. Examples and simulated figures are hypothetical, have inherent limitations and do not guarantee future results. Prop firm rules change often; verify current rules with your firm. See our <a href="legal/risk-disclosure.html">risk disclosure</a>.</p>
 </div></section>
 
 </main>

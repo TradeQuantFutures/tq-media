@@ -1,10 +1,12 @@
 """Builds the static TradeQuant site into docs/. Run: python3 site_build.py"""
-import os, json
+import os, json, datetime, html as _html
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs")
 STORE = "https://stan.store/tradequantfutures"
-# TODO: replace with the exact Stan product URLs once confirmed (store page lists both products).
-RISK_KIT_URL = STORE
-BUILD_URL = STORE
+# Exact Stan product pages (confirmed live on 2026-12-01).
+RISK_KIT_URL = STORE + "/p/prop-eval-risk-kit"
+BUILD_URL = STORE + "/p/custom-ninjatrader-8-strategy-build"
+SITE = "https://www.tradequantfutures.com"
+SITEMAP = []  # (path) of every generated page, for sitemap.xml
 EMAIL = "tradequantfutures@gmail.com"
 
 NAV = [("index.html", "Home"), ("tools/eval-planner.html", "Eval Planner"), ("products.html", "Products"),
@@ -14,6 +16,9 @@ NAV = [("index.html", "Home"), ("tools/eval-planner.html", "Eval Planner"), ("pr
 def page(path, title, desc, body, extra_head="", scripts=""):
     depth = path.count("/")
     r = "../" * depth
+    url = SITE + "/" + ("" if path == "index.html" else path)
+    SITEMAP.append(path)
+    title, desc = _html.escape(title, quote=True), _html.escape(desc, quote=True)
     nav = "".join(f'<a href="{r}{h}"{" aria-current=page" if h == path else ""}>{t}</a>' for h, t in NAV)
     html = f"""<!doctype html>
 <html lang="en">
@@ -24,9 +29,15 @@ def page(path, title, desc, body, extra_head="", scripts=""):
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
+<link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="{r}assets/og.jpg">
+<meta property="og:url" content="{url}">
+<meta property="og:site_name" content="TradeQuant Futures">
+<meta property="og:image" content="{SITE}/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{SITE}/assets/og.jpg">
 <meta name="theme-color" content="#15171A">
 <link rel="icon" href="{r}assets/favicon.png">
 <link rel="apple-touch-icon" href="{r}assets/apple-touch-icon.png">
@@ -136,7 +147,7 @@ page("products.html", "Products — TradeQuant Futures",
 "The Prop Eval Risk Kit and custom NinjaTrader 8 strategy builds with prop-firm safeguards.", f"""
 <section class="hero dark"><div class="wrap narrow"><p class="eyebrow">Products</p>
 <h1>Tools built around the rules you're actually trading under.</h1>
-<p class="lead">Delivered instantly through our secure checkout. No subscriptions.</p></div></section>
+<p class="lead">Secure checkout through our storefront. One-time prices, no subscriptions.</p></div></section>
 
 <section id="risk-kit"><div class="wrap split">
 <img src="assets/risk-kit.jpg" alt="Prop Eval Risk Kit" loading="lazy" width="1400" height="788">
@@ -246,7 +257,7 @@ page("ai-experiment.html", "The $200 AI Business Experiment — TradeQuant Futur
 <ul class="ticks"><li>The founder approves every purchase, public commitment and permission.</li>
 <li>Personal trading profits are never counted as business revenue.</li>
 <li>No fake customers, testimonials or results. Failures get published too.</li>
-<li>Goals: $5,000 net profit by December 31, 2026. These are targets, not promises.</li></ul></div></section>
+<li>Goal: $5,000 net profit by December 31, 2026. This is a target, not a promise.</li></ul></div></section>
 """)
 
 # ---------------- RESEARCH ----------------
@@ -268,8 +279,8 @@ page("research.html", "Research — Prop Firm Drawdown, Sizing and Losing-Streak
 
 <article id="losing-streaks"><p class="eyebrow">Probability</p><h2>Losing streaks are math, not bad luck</h2>
 <p>A 45% win-rate strategy sounds like it should rarely lose six in a row. Simulation says otherwise. Over 100 trades, a streak of six or more losses showed up in about <b>73% of 200,000 simulated paths</b>.</p>
-<p>That's why sizing must survive the streak you <i>will</i> see, not the one you hope to avoid. If each loss costs $170 and your drawdown is $2,000, about 12 straight losses fail the account. On a $1,000 daily limit, 6 losses end the day.</p>
-<div class="formula">Losses to failure = floor(Drawdown ÷ Loss per trade)</div>
+<p>That's why sizing must survive the streak you <i>will</i> see, not the one you hope to avoid. If each loss costs $170 and your drawdown is $2,000, you can absorb 11 straight losses and the 12th fails the account. On a $1,000 daily limit, 5 losses fit and the 6th ends the day.</p>
+<div class="formula">Losses you can absorb = floor(Drawdown ÷ Loss per trade)</div>
 <p>A losing streak doesn't make the next trade more likely to win. Each trade is independent. Sizing can't turn a negative-expectancy strategy into a positive one. It only controls how fast an edge, or the lack of one, shows up.</p>
 <p class="small">Simulated result: 100 trades, 45% win rate, independent trades. Hypothetical; actual results vary.</p></article>
 
@@ -279,6 +290,7 @@ page("research.html", "Research — Prop Firm Drawdown, Sizing and Losing-Streak
 <p>Example: MNQ is $2 per point. A 20-point stop costs $40 per contract, plus about $2.48 in round-trip fees, so $42.48. At 4 contracts, a full stop costs about $170.</p>
 <p>A common approach is to risk a small slice of your <i>remaining</i> drawdown per trade, and to set a daily stop well inside the firm's daily limit. Then one bad day can't end the evaluation. Our free <a href="tools/eval-planner.html">Evaluation Planner</a> runs these numbers, and a simulation, for you.</p></article>
 
+<p class="small" style="margin-top:40px">Educational content, not financial advice. Examples and simulated figures are hypothetical, have inherent limitations and do not guarantee future results. Prop firm rules change often; verify current rules with your firm. See our <a href="legal/risk-disclosure.html">risk disclosure</a>.</p>
 </div></section>
 """)
 
@@ -345,11 +357,12 @@ page("tools/eval-planner.html", "Free Prop Firm Evaluation Planner — Sizing, D
 <p class="lead">Turn your firm's rules and your trading stats into a concrete plan: size, daily stops, a profit cap and simulated odds of passing.</p></div></section>
 <section><div class="wrap calc">
 <form id="ep" onsubmit="return false">
-<label for="firm">Prop firm</label><select id="firm"><option value="custom">Custom (enter your rules)</option></select>
+<label for="firm">Prop firm preset (evaluation rules)</label><select id="firm" aria-describedby="firmnote"><option value="custom">Custom (enter your rules)</option></select>
+<p id="firmnote" class="small" aria-live="polite" style="margin:6px 0 18px;line-height:1.5">Enter your firm's current rules, or pick a preset. Presets fill the fields below; you can still edit them.</p>
 <label for="acct">Account size ($)</label><input id="acct" type="number" value="50000" min="1000" step="1000" inputmode="decimal">
 <label for="ddt">Drawdown type</label><select id="ddt"><option value="eod">End-of-day trailing</option><option value="intraday">Intraday trailing</option><option value="static">Static</option></select>
 <label for="dd">Max drawdown ($)</label><input id="dd" type="number" value="2000" min="100" inputmode="decimal">
-<label for="lock"><input id="lock" type="checkbox" checked style="width:auto;margin-right:8px">Trailing stops at starting balance</label>
+<label for="lock"><input id="lock" type="checkbox" checked style="width:20px;height:20px;margin-right:8px;vertical-align:middle">Trailing stops at starting balance</label>
 <label for="dl">Daily loss limit ($, 0 if none)</label><input id="dl" type="number" value="1000" min="0" inputmode="decimal">
 <label for="tg">Profit target ($)</label><input id="tg" type="number" value="3000" min="100" inputmode="decimal">
 <label for="cr">Consistency rule (% of profit from best day, 0 if none)</label><input id="cr" type="number" value="0" min="0" max="100" inputmode="decimal">
@@ -387,6 +400,7 @@ The simulation assumes independent trades that hit either the full stop or the f
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},P=window.TQPlanner,firms=[];
+var initQ=new URLSearchParams(location.hash.slice(1)),pendingFirm=initQ.get('firm');
 var ids=['acct','ddt','dd','dl','tg','cr','ins','st','fe','wr','rr','tpd','tol'];
 Object.keys(P.INSTRUMENTS).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=P.INSTRUMENTS[k].name;$('ins').appendChild(o)});
 function m(v){return '$'+Math.round(v).toLocaleString()}
@@ -413,7 +427,7 @@ function run(){
    '% of 5,000 simulated evaluations passed within 60 trading days'+(s.medianDays?' (median '+s.medianDays+' days)':'')+', '+Math.round(s.failRate*100)+'% hit the drawdown, and the rest ran out of time. This is a '+tl+' plan.'+
    (function(){var ev=x.winRate*x.rr-(1-x.winRate);return ' These odds assume your stated stats: an average of '+(ev>=0?'+':'')+ev.toFixed(2)+'R per trade before fees. '+(ev<=0?'With zero or negative expectancy, no sizing plan can make passing likely.':'Use win rate and reward:risk from your own real trade history; if they are lower, your odds fall sharply.')})();
  },20);
- var q={};ids.forEach(function(i){q[i]=$(i).value});q.lock=$('lock').checked?1:0;
+ var q={},fv=$('firm').value;if(fv!=='custom')q.firm=fv;else if(pendingFirm)q.firm=pendingFirm;ids.forEach(function(i){q[i]=$(i).value});q.lock=$('lock').checked?1:0;
  var h='#'+new URLSearchParams(q).toString();history.replaceState(null,'',h);$('share').href=location.href;
 }
 function load(){if(location.hash.length>1){var q=new URLSearchParams(location.hash.slice(1));ids.forEach(function(i){if(q.has(i))$(i).value=q.get(i)});if(q.has('lock'))$('lock').checked=q.get('lock')==='1'}}
@@ -421,15 +435,37 @@ $('share').addEventListener('click',function(e){e.preventDefault();run();var u=l
  if(navigator.share){navigator.share({title:'My prop firm evaluation plan',url:u}).catch(function(){})}
  else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){$('copied').textContent='Link copied.'})}else{prompt('Copy your plan link:',u)}});
 $('run').addEventListener('click',run);
-fetch('../data/firms.json').then(function(r){return r.json()}).then(function(d){firms=(d&&d.firms)||[];firms.forEach(function(f,n){var o=document.createElement('option');o.value=n;o.textContent=f.name;$('firm').appendChild(o)})}).catch(function(){});
-$('firm').addEventListener('change',function(){var f=firms[+this.value];if(!f)return;['acct','ddt','dd','dl','tg','cr'].forEach(function(k){if(f[k]!==undefined&&f[k]!==null)$(k).value=f[k]});if(f.lock!==undefined)$('lock').checked=!!f.lock;run()});
+var PK=['acct','ddt','dd','dl','tg','cr'],CUSTOM_NOTE=$('firmnote').textContent,cur=null;
+function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+function note(f){if(!f){$('firmnote').textContent=CUSTOM_NOTE;return}
+ var d=new Date(f.verified_on+'T12:00:00').toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+ $('firmnote').innerHTML='Rules verified on '+esc(d)+'. Always confirm with your firm. <a href="'+esc(f.source_url)+'" rel="noopener" target="_blank">Source</a><br>'+
+  esc(f.automation)+' <a href="'+esc(f.automation_source_url)+'" rel="noopener" target="_blank">Policy</a>'+(f.note?'<br>'+esc(f.note):'')}
+function apply(f){PK.forEach(function(k){if(f[k]!==undefined&&f[k]!==null)$(k).value=f[k]});$('lock').checked=f.lock===true}
+function byId(id){for(var i=0;i<firms.length;i++)if(firms[i].id===id)return firms[i];return null}
+fetch('../data/firms.json').then(function(r){return r.json()}).then(function(d){firms=(d&&d.firms)||[];
+ firms.forEach(function(f){var o=document.createElement('option');o.value=f.id;o.textContent=f.name;$('firm').appendChild(o)});
+ var f=pendingFirm?byId(pendingFirm):null;pendingFirm=null;
+ if(f&&PK.every(function(j){return String($(j).value)===String(f[j])})){$('firm').value=f.id;cur=f;note(f)}
+ run()}).catch(function(){});
+$('firm').addEventListener('change',function(){cur=byId(this.value);note(cur);if(cur){apply(cur);run()}});
+PK.concat(['lock']).forEach(function(k){$(k).addEventListener('change',function(){
+ if(!cur)return;var same=PK.every(function(j){return String($(j).value)===String(cur[j])})&&$('lock').checked===(cur.lock===true);
+ if(!same){$('firm').value='custom';cur=null;$('firmnote').textContent='Edited: you are now using custom rules. Verify every value with your firm.'}})});
 load();run();
 })();
 </script>""")
 
 # ---------------- LEGAL ----------------
+LEGAL_DESC = {
+    "terms.html": "Terms of use for the TradeQuant Futures website, free tools and products: educational purpose, no guarantees, licenses and liability.",
+    "privacy.html": "How TradeQuant Futures handles your data: browser-only calculators, no tracking cookies, and checkout through our storefront provider.",
+    "risk-disclosure.html": "Futures trading risk and hypothetical performance disclosure for TradeQuant Futures tools, simulations and research.",
+    "refunds.html": "TradeQuant Futures refund policy for digital products, custom NinjaTrader 8 strategy builds and preorders.",
+    "affiliate-disclosure.html": "How TradeQuant Futures discloses affiliate links and commissions in its website and content.",
+}
 def legal(path, title, body):
-    page("legal/" + path, f"{title} — TradeQuant Futures", f"TradeQuant Futures {title}.",
+    page("legal/" + path, f"{title} — TradeQuant Futures", LEGAL_DESC[path],
          f'<section class="legal"><div class="wrap narrow"><p class="eyebrow">Legal</p><h1>{title}</h1><p class="small">Last updated December 1, 2026</p>{body}</div></section>')
 
 legal("terms.html", "Terms of Use", f"""
@@ -464,13 +500,80 @@ legal("refunds.html", "Refund Policy", f"""
 legal("affiliate-disclosure.html", "Affiliate Disclosure", """
 <p>Some links on this site or in our content may be affiliate links. If you buy through them, we may earn a commission at no extra cost to you. We only mention products and services we believe are relevant to our audience, and we disclose these relationships in the content where they appear. Affiliate relationships do not change our testing methods or how we report results.</p>""")
 
-# data file for firm presets
+# ---------------- FIRM PRESETS ----------------
+# Source: tq-hq/research/prop_rules.json (firm-owned pages only, verified 2026-12-01).
+# Inclusion rule: profit target, drawdown type + amount, daily loss limit and evaluation consistency must all be
+# confirmed on the firm's own page. Plans with any of those unverified are left out, never filled from memory.
+# Values are the EVALUATION stage. lock: True = trailing stops at starting balance, False = never stops in eval,
+# None = lock point not verified (the planner unchecks the box, the conservative choice, and says so).
+# Excluded on 2026-12-01: Apex (all plan figures unverified, site blocked); LucidFlex (DLL amount not listed);
+# LucidDirect (no evaluation profit target; dynamic DLL); Alpha Futures Zero (DLL hard/soft enforcement unverified).
+FIRM_INFO = {
+    "Alpha Futures": ("Firm prohibits bots/algos. Signal indicators are allowed only with manual execution.",
+                      "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices"),
+    "My Funded Futures": ("Firm allows automated strategies. High-frequency trading is not allowed.",
+                          "https://help.myfundedfutures.com/en/articles/8444599-fair-play-and-prohibited-trading-practices"),
+    "Take Profit Trader": ("Firm prohibits bots/algos on all account types.",
+                           "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/34431153546397-TakeProfitTrader-Universal-Trading-Policies-UTP"),
+    "Topstep": ("Firm allows automated strategies. New accounts run on TopstepX, not NinjaTrader 8.",
+                "https://help.topstep.com/en/articles/8284097-can-automated-strategies-be-used-in-the-trading-combine-and-funded-account"),
+    "Tradeify": ("Firm allows bots only with conditions: sole ownership, Tradeify-only use, no HFT.",
+                 "https://help.tradeify.co/en/articles/10468318-guidelines-for-traders"),
+}
+VERIFIED = "2026-12-01"
+_TS = "https://help.topstep.com/en/articles/8284197-trading-combine-parameters"
+_MFFB = "https://myfundedfutures.com/plans/builder"
+_MFFR = "https://help.myfundedfutures.com/en/articles/11802636-traders-evaluation-simplified"
+_TPT = "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866438124957-Classic-Plan-Overview-Specifications"
+_ALPHA = "https://alpha-futures.com/how-it-works"
+_TDF = "https://tradeify.co/select-plan"
+#        firm, plan, acct, ddt, dd, dl, tg, cr, lock, source_url, note
+_P = [
+    ("Alpha Futures", "Standard", 50000, "eod", 2000, 0, 3000, 50, True, _ALPHA, None),
+    ("Alpha Futures", "Standard", 100000, "eod", 3000, 0, 6000, 50, True, _ALPHA, None),
+    ("Alpha Futures", "Standard", 150000, "eod", 4500, 0, 9000, 50, True, _ALPHA, None),
+    ("Alpha Futures", "Advanced", 50000, "eod", 1750, 0, 4000, 40, None, _ALPHA, None),
+    ("My Funded Futures", "Builder", 25000, "eod", 1000, 600, 1500, 0, True, _MFFB, "Trailing locks at start + $100; the planner rounds this to the starting balance. Daily limit is a soft pause."),
+    ("My Funded Futures", "Builder", 50000, "eod", 2000, 1000, 3000, 0, True, "https://help.myfundedfutures.com/en/articles/14290805-builder-plan-50k-a-comprehensive-guide", "Trailing locks at start + $100; the planner rounds this to the starting balance. Daily limit is a soft pause."),
+    ("My Funded Futures", "Builder", 100000, "eod", 3000, 1750, 6000, 0, True, _MFFB, "Trailing locks at start + $100; the planner rounds this to the starting balance. Daily limit is a soft pause."),
+    ("My Funded Futures", "Builder", 150000, "eod", 4500, 2500, 9000, 0, True, _MFFB, "Trailing locks at start + $100; the planner rounds this to the starting balance. Daily limit is a soft pause."),
+    ("My Funded Futures", "Pro", 50000, "eod", 2000, 0, 3000, 50, False, "https://myfundedfutures.com/plans/pro", "Trailing locks only after the first funded payout, so it never stops during the evaluation."),
+    ("My Funded Futures", "Rapid", 25000, "eod", 1000, 0, 1500, 50, None, _MFFR, None),
+    ("My Funded Futures", "Rapid", 50000, "eod", 2000, 0, 3000, 50, None, "https://help.myfundedfutures.com/en/articles/13134709-rapid-plan-50k-a-comprehensive-look", None),
+    ("My Funded Futures", "Rapid", 100000, "eod", 3000, 0, 6000, 50, None, _MFFR, None),
+    ("My Funded Futures", "Rapid", 150000, "eod", 4500, 0, 9000, 50, None, _MFFR, None),
+    ("Take Profit Trader", "Classic", 25000, "eod", 1000, 0, 1500, 50, None, _TPT, None),
+    ("Take Profit Trader", "Classic", 50000, "eod", 2000, 0, 3000, 50, None, _TPT, None),
+    ("Take Profit Trader", "Classic", 150000, "eod", 4500, 0, 9000, 50, None, _TPT, None),
+    ("Topstep", "Trading Combine", 50000, "eod", 2000, 1000, 3000, 55, True, _TS, "Daily loss limit is optional at checkout; set it to 0 if you did not choose one. Consistency is 55% of the profit target."),
+    ("Topstep", "Trading Combine", 100000, "eod", 3000, 2000, 6000, 55, True, _TS, "Daily loss limit is optional at checkout; set it to 0 if you did not choose one. Consistency is 55% of the profit target."),
+    ("Topstep", "Trading Combine", 150000, "eod", 4500, 3000, 9000, 55, True, _TS, "Daily loss limit is optional at checkout; set it to 0 if you did not choose one. Consistency is 55% of the profit target."),
+    ("Tradeify", "Select", 25000, "eod", 1000, 0, 1500, 40, None, _TDF, None),
+    ("Tradeify", "Select", 50000, "eod", 2000, 0, 3000, 40, None, _TDF, None),
+    ("Tradeify", "Select", 150000, "eod", 4500, 0, 9000, 40, None, _TDF, None),
+]
+FIRMS = []
+for firm, plan_, acct, ddt, dd, dl, tg, cr, lock, src, note in sorted(_P, key=lambda x: (x[0].lower(), x[1].lower(), x[2])):
+    auto, auto_src = FIRM_INFO[firm]
+    if lock is None:
+        note = ((note + " ") if note else "") + "Where trailing stops is not confirmed on the firm's page, so the box is unchecked (conservative)."
+    FIRMS.append({"id": f"{firm}-{plan_}-{acct // 1000}k".lower().replace(" ", "-"),
+                  "name": f"{firm}: {plan_} {acct // 1000}K", "firm": firm, "plan": plan_,
+                  "acct": acct, "ddt": ddt, "dd": dd, "dl": dl, "tg": tg, "cr": cr, "lock": lock,
+                  "note": note, "automation": auto, "automation_source_url": auto_src,
+                  "source_url": src, "verified_on": VERIFIED})
 os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
-fp = os.path.join(ROOT, "data", "firms.json")
-if not os.path.exists(fp):
-    json.dump({"_comment": "Firm presets for the Evaluation Planner. Add ONLY rules verified on the firm's official site, with source_url and verified_on. "
-               "Fields: name, acct, ddt (eod|intraday|static), dd, dl, tg, cr (consistency %), lock (bool), source_url, verified_on. "
-               "A separate agent maintains this list; never fill it from memory.", "firms": []}, open(fp, "w"), indent=2)
+json.dump({"_comment": "Evaluation-stage firm presets for the Evaluation Planner. Generated by site_build.py from "
+           "tq-hq/research/prop_rules.json (firm-owned pages only). Only plans with verified profit target, drawdown type "
+           "and amount, daily loss limit and consistency are included. Sorted alphabetically by firm. Never fill from memory.",
+           "verified_on": VERIFIED, "firms": FIRMS}, open(os.path.join(ROOT, "data", "firms.json"), "w"), indent=2)
+
 open(os.path.join(ROOT, ".nojekyll"), "w").close()
 open(os.path.join(ROOT, "CNAME"), "w").write("www.tradequantfutures.com\n")
+# ---------------- SEO ----------------
+open(os.path.join(ROOT, "sitemap.xml"), "w").write(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    "".join(f"  <url><loc>{SITE}/{'' if p == 'index.html' else p}</loc><lastmod>{datetime.date.today().isoformat()}</lastmod></url>\n" for p in SITEMAP) +
+    "</urlset>\n")
+open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 print("built")
