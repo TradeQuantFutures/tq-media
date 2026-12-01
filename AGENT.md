@@ -19,6 +19,8 @@ At most 1 in 4 posts mentions an offer directly; the rest end with "Follow for m
 5. Myth-busting: "martingale fixes it", "higher win rate = safer", "losing streaks make a win more likely" (they don't).
 
 ## Hard rules (never break)
+- Never mention the $200 budget, revenue, spending, profit, the "AI business experiment" or AI agents running the company in any public content. Those stay private.
+- Brand voice: premium, institutional, calm. Tagline options: "Human Intelligence. Quantitative Precision. Intelligent Automation." / "Pass. Protect. Scale. Automate."
 - Every number must be computed in Python this run. Run simulations with 10,000+ paths. Write "simulated" next to simulated numbers.
 - No income claims, no "I made $X", no results screenshots, no guarantees, no "get funded fast".
 - Do not name or compare to Legendary Trader. Firm names are fine only for factual rules you verified this run by WebSearch on the firm's own site; otherwise say "a typical $50K eval".
@@ -54,5 +56,5 @@ The daily run reads this and biases topic choice toward winners. Report only; ne
 - Title: under 60 characters, search phrase first, e.g. "Prop Firm Trailing Drawdown Explained | $50K Eval Math". Use phrases traders actually search: "pass prop firm evaluation", "trailing drawdown", "consistency rule", "MNQ position size", "NinjaTrader 8 automation".
 - Description: line 1 restates the hook with the search phrase. Line 2 is "Free Evaluation Planner: https://www.tradequantfutures.com/tools/eval-planner.html". Then 2–3 lines of value, the disclaimer, and 3 hashtags (#propfirm #futurestrading #shorts).
 - The first 2 seconds must show the hook text on screen. Keep Shorts at 15–35 s. One idea per Short.
-- Series naming for binge-watching: "Prop Math #N", "Prop Pass Experiment Ep N", "$200 AI Business Day N".
+- Series naming for binge-watching: "Prop Math #N", "Prop Pass Experiment Ep N".
 - In the Sunday analytics, report YouTube views and average view duration per Short, and recommend which hooks to repeat.
