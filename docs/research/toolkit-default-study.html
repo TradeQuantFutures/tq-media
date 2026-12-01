@@ -1,0 +1,1899 @@
+<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Hybrid Method Toolkit: default settings study (simulated) | TradeQuant Futures</title><meta name=description content="Monte Carlo study of the TradeQuant Hybrid Method Toolkit default risk settings. Simulated results."><link rel=canonical href="https://www.tradequantfutures.com/research/toolkit-default-study.html"><link rel=stylesheet href="../assets/style.css"><style>main{max-width:860px;margin:0 auto;padding:40px 20px}table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow-x:auto}td,th{border:1px solid #ddd;padding:6px}</style></head><body><main><p><a href="../index.html">TradeQuant Futures</a></p><h1>Default-settings sanity study (SIMULATED)</h1>
+<p><strong>TradeQuant Hybrid Method Toolkit, v1.1. Study run 2026-12-01.</strong>
+Script: <code>default_study.py</code> (Python, NumPy). Re-run with <code>python default_study.py</code>, <code>--variant v1.0</code>, <code>--stress</code> and <code>--sensitivity</code>. Raw results are in <code>default_study_v1.1.json</code>, <code>default_study_v1.0.json</code>, <code>default_study_stress.json</code> and <code>default_study_sensitivity.json</code>.</p>
+<blockquote>
+<p><strong>These are hypothetical, simulated results.</strong> They use assumed win rates, payoffs, costs and trade paths, not real trades. They do not predict anyone's results, and they do not show that the toolkit helps anyone pass. The question tested is narrower: <strong>are the default Settings sensible risk controls?</strong> Sizing cannot create an edge. A strategy with zero or negative expectancy stays that way at any size.</p>
+</blockquote>
+<h2>1. Answer in brief</h2>
+<ul>
+<li><strong>The defaults behave like risk controls.</strong> Under the defaults, <strong>no simulated account breached its drawdown in any scenario</strong>, with or without stop-gap stress. Fixed 4 MNQ breached in every evaluation scenario (2% to 84%). This comes from two rules: size is recalculated every morning from the drawdown that is left, and an account is LOCKed (parked) when roughly a quarter of its drawdown remains.</li>
+<li><strong>That safety costs speed and parks accounts.</strong> The defaults pass more slowly than fixed 4 MNQ, and in weak or no-edge scenarios many accounts end up parked. <strong>A parked evaluation is not money saved.</strong> The fee is already spent, and you still have to decide whether to reset. What the rule saves you from is trading a cushion of about $500 down to zero.</li>
+<li><strong>No edge is created.</strong> At zero expectancy the defaults passed 14% of evaluations (EOD trailing) and parked 62%. Those passes are luck. A bigger fixed size "passes" more often (24% at 4 MNQ) only by failing far more often (72%).</li>
+<li><strong>One real defect was found and fixed (v1.1).</strong> In the Payout phase, the buffer-share cap rounded size down to <strong>0 contracts</strong> whenever profit was just above the payout buffer. The account then sat on LOCK and could never reach the payout target. Under the v1.0 defaults, simulated first-payout rates were only about 19% (45% / 2:1) and 25% (50% / 2:1), even for the strongest strategies tested. The fix: the cap never forces size below 1 contract while you are working toward the payout. The first-payout rate at 45% / 2:1 then rose to 98%, still with no breaches.</li>
+<li><strong>The numeric defaults were not changed.</strong> Nearby values swap speed for more parked accounts or more time. None was clearly better (see section 5).</li>
+</ul>
+<h2>2. What was simulated</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Assumption</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Account</td>
+<td>50K. Profit target $3,000. Max loss $2,000, trailing. The floor stops trailing at start + $100 (MFF and Lucid style).</td>
+</tr>
+<tr>
+<td>Drawdown types</td>
+<td><strong>EOD trailing:</strong> the floor follows the end-of-day balance high. <strong>Intraday trailing:</strong> the floor follows intraday equity peaks, including open profit. Both are checked against the intraday low of every trade, which is the strict, Topstep-like reading.</td>
+</tr>
+<tr>
+<td>Firm daily loss limit</td>
+<td>$1,000, soft: it ends the day without failing the account.</td>
+</tr>
+<tr>
+<td>Consistency</td>
+<td>50%: best day ≤ 50% of total profit. Pass = profit ≥ max(target, best day ÷ 50%), at least 2 days traded, and the consistency rule met.</td>
+</tr>
+<tr>
+<td>Firm max contracts</td>
+<td>40 MNQ (4 minis).</td>
+</tr>
+<tr>
+<td>Instrument and costs</td>
+<td>MNQ ($2 per point). 20-point stop. Loss per contract = (20 + 2 ticks of slippage) × $2 + $1.20 fees = <strong>$42.20</strong>. Win per contract = R:R × 20 × $2 − $1.20.</td>
+</tr>
+<tr>
+<td>Trades</td>
+<td>Up to 3 trades a day, one at a time. Outcomes are independent: win with probability p. Winners first dip up to 70% of the stop. Losers first run up to 50% of the target, which matters for intraday trailing.</td>
+</tr>
+<tr>
+<td>Horizon</td>
+<td>Evaluation: 60 trading sessions. Funded: 120 sessions. Accounts still active at the end are reported as "still trading" or "parked".</td>
+</tr>
+<tr>
+<td>Funded account (first payout)</td>
+<td>Same drawdown and DLL. Payout buffer $2,100. Payout-eligible at profit ≥ $2,600, at least 5 days traded and 50% consistency. The Funded phase applies until profit clears the buffer, then the Payout phase.</td>
+</tr>
+<tr>
+<td>Toolkit sizing</td>
+<td>Exact Daily Plan logic from <code>model.py</code> (the independent model that matches the workbook 123/123), vectorised. A check at the start of every run compares the vectorised policy with <code>model.account()</code> on 4,000 random states: <strong>0 mismatches</strong>. Size is set each morning and held for the day. The day stops at the toolkit daily stop, the consistency-aware profit cap, or the firm DLL.</td>
+</tr>
+<tr>
+<td>Fixed sizing</td>
+<td>1, 2 or 4 MNQ on every trade. Only the firm's rules apply: DLL, pass check and breach.</td>
+</tr>
+<tr>
+<td>Paths</td>
+<td><strong>10,000 per scenario</strong>. Common random seed across sizing rules.</td>
+</tr>
+<tr>
+<td>Zero-expectancy case</td>
+<td>34.9% win rate at 2:1: net expectancy after costs = $0.00 per trade. Note that <strong>40% at 1.5:1 is already negative after costs (−$1.80 per trade per MNQ)</strong>. It is zero only before costs.</td>
+</tr>
+</tbody>
+</table>
+<p>Defaults tested (Settings tab): Eval 10%, Funded 6%, Payout 4% of remaining drawdown per trade. De-risk zone 20% of target at 0.5× size. Daily stop 30%, 20% and 15% of remaining drawdown, capped at 80% of the firm DLL and at 2 full stop-outs. Amber at 50% cushion. Red at 25% cushion, with REDUCE = 0.5× size. Payout buffer share 25%.</p>
+<p><strong>Outcome definitions.</strong> <em>Pass</em> = met every pass or payout condition within the horizon. <em>Breach</em> = drawdown floor touched (account failed). <em>Parked by LOCK</em> = the toolkit's plan for the next morning is 0 contracts: the cushion is too small for 1 contract at this stop, or a Red REDUCE rounds to 0. <em>Still trading</em> = none of these. <em>Median days</em> = median trading sessions to pass, among passing paths.</p>
+<h2>3. Summary table (evaluation, EOD trailing)</h2>
+<table>
+<thead>
+<tr>
+<th>Scenario (net $/trade/MNQ)</th>
+<th>Defaults: pass / breach / parked / median days</th>
+<th>Fixed 1 MNQ: pass / breach</th>
+<th>Fixed 2 MNQ: pass / breach / days</th>
+<th>Fixed 4 MNQ: pass / breach / days</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>40% @ 1.5:1 (-1.80)</td>
+<td>5% / 0% / 69% / 36</td>
+<td>0% / 1%</td>
+<td>1% / 38% / 48</td>
+<td>11% / 82% / 34</td>
+</tr>
+<tr>
+<td>45% @ 1.5:1 (+3.25)</td>
+<td>31% / 0% / 26% / 35</td>
+<td>0% / 0%</td>
+<td>12% / 7% / 50</td>
+<td>48% / 41% / 32</td>
+</tr>
+<tr>
+<td>50% @ 1.5:1 (+8.30)</td>
+<td>76% / 0% / 4% / 30</td>
+<td>1% / 0%</td>
+<td>55% / 1% / 45</td>
+<td>85% / 11% / 26</td>
+</tr>
+<tr>
+<td>40% @ 2:1 (+6.20)</td>
+<td>53% / 0% / 21% / 30</td>
+<td>1% / 0%</td>
+<td>38% / 6% / 45</td>
+<td>65% / 32% / 26</td>
+</tr>
+<tr>
+<td>45% @ 2:1 (+12.25)</td>
+<td>89% / 0% / 3% / 23</td>
+<td>18% / 0%</td>
+<td>84% / 0% / 37</td>
+<td>91% / 9% / 18</td>
+</tr>
+<tr>
+<td>50% @ 2:1 (+18.30)</td>
+<td>99% / 0% / 0% / 17</td>
+<td>66% / 0%</td>
+<td>99% / 0% / 28</td>
+<td>98% / 2% / 14</td>
+</tr>
+<tr>
+<td>Zero expectancy (34.9% @ 2:1) (+0.00)</td>
+<td>14% / 0% / 62% / 30</td>
+<td>0% / 1%</td>
+<td>5% / 33% / 48</td>
+<td>24% / 72% / 29</td>
+</tr>
+</tbody>
+</table>
+<p>Intraday trailing gives very similar numbers in this model: the toolkit sizes from the drawdown you enter, and the excursions assumed here are modest. Full tables are below.</p>
+<h2>4. Full results</h2>
+<h4>Evaluation, EOD trailing</h4>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th style="text-align: right;">Net $ per trade per MNQ</th>
+<th>Sizing</th>
+<th style="text-align: right;">Pass</th>
+<th style="text-align: right;">Breach (fail)</th>
+<th style="text-align: right;">Parked by LOCK</th>
+<th style="text-align: right;">Still trading at horizon</th>
+<th style="text-align: right;">Median days to pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>40% @ 1.5:1</td>
+<td style="text-align: right;">-1.80</td>
+<td>Toolkit defaults</td>
+<td style="text-align: right;">5.4%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">69.3%</td>
+<td style="text-align: right;">25.3%</td>
+<td style="text-align: right;">36</td>
+</tr>
+<tr>
+<td>40% @ 1.5:1</td>
+<td style="text-align: right;">-1.80</td>
+<td>Fixed 1 MNQ</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">1.4%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">98.6%</td>
+<td style="text-align: right;">-</td>
+</tr>
+<tr>
+<td>40% @ 1.5:1</td>
+<td style="text-align: right;">-1.80</td>
+<td>Fixed 2 MNQ</td>
+<td style="text-align: right;">0.6%</td>
+<td style="text-align: right;">38.4%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">61.0%</td>
+<td style="text-align: right;">48</td>
+</tr>
+<tr>
+<td>40% @ 1.5:1</td>
+<td style="text-align: right;">-1.80</td>
+<td>Fixed 4 MNQ</td>
+<td style="text-align: right;">10.8%</td>
+<td style="text-align: right;">81.9%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">7.3%</td>
+<td style="text-align: right;">34</td>
+</tr>
+<tr>
+<td>45% @ 1.5:1</td>
+<td style="text-align: right;">+3.25</td>
+<td>Toolkit defaults</td>
+<td style="text-align: right;">31.2%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">26.2%</td>
+<td style="text-align: right;">42.5%</td>
+<td style="text-align: right;">35</td>
+</tr>
+<tr>
+<td>45% @ 1.5:1</td>
+<td style="text-align: right;">+3.25</td>
+<td>Fixed 1 MNQ</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">51</td>
+</tr>
+<tr>
+<td>45% @ 1.5:1</td>
+<td style="text-align: right;">+3.25</td>
+<td>Fixed 2 MNQ</td>
+<td style="text-align: right;">11.7%</td>
+<td style="text-align: right;">7.3%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">81.0%</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr>
+<td>45% @ 1.5:1</td>
+<td style="text-align: right;">+3.25</td>
+<td>Fixed 4 MNQ</td>
+<td style="text-align: right;">47.8%</td>
+<td style="text-align: right;">41.5%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">10.8%</td>
+<td style="text-align: right;">32</td>
+</tr>
+<tr>
+<td>50% @ 1.5:1</td>
+<td style="text-align: right;">+8.30</td>
+<td>Toolkit defaults</td>
+<td style="text-align: right;">75.8%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">4.1%</td>
+<td style="text-align: right;">20.1%</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr>
+<td>50% @ 1.5:1</td>
+<td style="text-align: right;">+8.30</td>
+<td>Fixed 1 MNQ</td>
+<td style="text-align: right;">1.5%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">98.5%</td>
+<td style="text-align: right;">58</td>
+</tr>
+<tr>
+<td>50% @ 1.5:1</td>
+<td style="text-align: right;">+8.30</td>
+<td>Fixed 2 MNQ</td>
+<td style="text-align: right;">54.9%</td>
+<td style="text-align: right;">0.6%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">44.5%</td>
+<td style="text-align: right;">45</td>
+</tr>
+<tr>
+<td>50% @ 1.5:1</td>
+<td style="text-align: right;">+8.30</td>
+<td>Fixed 4 MNQ</td>
+<td style="text-align: right;">85.3%</td>
+<td style="text-align: right;">11.3%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">3.5%</td>
+<td style="text-align: right;">26</td>
+</tr>
+<tr>
+<td>40% @ 2:1</td>
+<td style="text-align: right;">+6.20</td>
+<td>Toolkit defaults</td>
+<td style="text-align: right;">52.6%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">21.1%</td>
+<td style="text-align: right;">26.3%</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr>
+<td>40% @ 2:1</td>
+<td style="text-align: right;">+6.20</td>
+<td>Fixed 1 MNQ</td>
+<td style="text-align: right;">1.1%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">98.9%</td>
+<td style="text-align: right;">57</td>
+</tr>
+<tr>
+<td>40% @ 2:1</td>
+<td style="text-align: right;">+6.20</td>
+<td>Fixed 2 MNQ</td>
+<td style="text-align: right;">37.8%</td>
+<td style="text-align: right;">5.7%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">56.4%</td>
+<td style="text-align: right;">45</td>
+</tr>
+<tr>
+<td>40% @ 2:1</td>
+<td style="text-align: right;">+6.20</td>
+<td>Fixed 4 MNQ</td>
+<td style="text-align: right;">65.2%</td>
+<td style="text-align: right;">32.1%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">2.7%</td>
+<td style="text-align: right;">26</td>
+</tr>
+<tr>
+<td>45% @ 2:1</td>
+<td style="text-align: right;">+12.25</td>
+<td>Toolkit defaults</td>
+<td style="text-align: right;">89.3%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">3.1%</td>
+<td style="text-align: right;">7.6%</td>
+<td style="text-align: right;">23</td>
+</tr>
+<tr>
+<td>45% @ 2:1</td>
+<td style="text-align: right;">+12.25</td>
+<td>Fixed 1 MNQ</td>
+<td style="text-align: right;">18.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">82.0%</td>
+<td style="text-align: right;">55</td>
+</tr>
+<tr>
+<td>45% @ 2:1</td>
+<td style="text-align: right;">+12.25</td>
+<td>Fixed 2 MNQ</td>
+<td style="text-align: right;">83.9%</td>
+<td style="text-align: right;">0.4%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">15.7%</td>
+<td style="text-align: right;">37</td>
+</tr>
+<tr>
+<td>45% @ 2:1</td>
+<td style="text-align: right;">+12.25</td>
+<td>Fixed 4 MNQ</td>
+<td style="text-align: right;">91.0%</td>
+<td style="text-align: right;">8.7%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">0.4%</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<td>50% @ 2:1</td>
+<td style="text-align: right;">+18.30</td>
+<td>Toolkit defaults</td>
+<td style="text-align: right;">99.1%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.4%</td>
+<td style="text-align: right;">0.5%</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr>
+<td>50% @ 2:1</td>
+<td style="text-align: right;">+18.30</td>
+<td>Fixed 1 MNQ</td>
+<td style="text-align: right;">66.2%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">33.8%</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr>
+<td>50% @ 2:1</td>
+<td style="text-align: right;">+18.30</td>
+<td>Fixed 2 MNQ</td>
+<td style="text-align: right;">99.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">1.0%</td>
+<td style="text-align: right;">28</td>
+</tr>
+<tr>
+<td>50% @ 2:1</td>
+<td style="text-align: right;">+18.30</td>
+<td>Fixed 4 MNQ</td>
+<td style="text-align: right;">98.2%</td>
+<td style="text-align: right;">1.8%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr>
+<td>Zero expectancy (34.9% @ 2:1)</td>
+<td style="text-align: right;">+0.00</td>
+<td>Toolkit defaults</td>
+<td style="text-align: right;">14.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">62.4%</td>
+<td style="text-align: right;">23.6%</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr>
+<td>Zero expectancy (34.9% @ 2:1)</td>
+<td style="text-align: right;">+0.00</td>
+<td>Fixed 1 MNQ</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">1.3%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">98.7%</td>
+<td style="text-align: right;">58</td>
+</tr>
+<tr>
+<td>Zero expectancy (34.9% @ 2:1)</td>
+<td style="text-align: right;">+0.00</td>
+<td>Fixed 2 MNQ</td>
+<td style="text-align: right;">4.5%</td>
+<td style="text-align: right;">33.3%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">62.2%</td>
+<td style="text-align: right;">48</td>
+</tr>
+<tr>
+<td>Zero expectancy (34.9% @ 2:1)</td>
+<td style="text-align: right;">+0.00</td>
+<td>Fixed 4 MNQ</td>
+<td style="text-align: right;">24.0%</td>
+<td style="text-align: right;">71.9%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">4.1%</td>
+<td style="text-align: right;">29</td>
+</tr>
+</tbody>
+</table>
+<h4>Evaluation, Intraday trailing</h4>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th style="text-align: right;">Net $ per trade per MNQ</th>
+<th>Sizing</th>
+<th style="text-align: right;">Pass</th>
+<th style="text-align: right;">Breach (fail)</th>
+<th style="text-align: right;">Parked by LOCK</th>
+<th style="text-align: right;">Still trading at horizon</th>
+<th style="text-align: right;">Median days to pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>40% @ 1.5:1</td>
+<td style="text-align: right;">-1.80</td>
+<td>Toolkit defaults</td>
+<td style="text-align: right;">4.4%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">73.2%</td>
+<td style="text-align: right;">22.3%</td>
+<td style="text-align: right;">34</td>
+</tr>
+<tr>
+<td>40% @ 1.5:1</td>
+<td style="text-align: right;">-1.80</td>
+<td>Fixed 1 MNQ</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">1.7%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">98.3%</td>
+<td style="text-align: right;">-</td>
+</tr>
+<tr>
+<td>40% @ 1.5:1</td>
+<td style="text-align: right;">-1.80</td>
+<td>Fixed 2 MNQ</td>
+<td style="text-align: right;">0.6%</td>
+<td style="text-align: right;">41.6%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">57.9%</td>
+<td style="text-align: right;">48</td>
+</tr>
+<tr>
+<td>40% @ 1.5:1</td>
+<td style="text-align: right;">-1.80</td>
+<td>Fixed 4 MNQ</td>
+<td style="text-align: right;">10.3%</td>
+<td style="text-align: right;">84.2%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">5.5%</td>
+<td style="text-align: right;">34</td>
+</tr>
+<tr>
+<td>45% @ 1.5:1</td>
+<td style="text-align: right;">+3.25</td>
+<td>Toolkit defaults</td>
+<td style="text-align: right;">28.3%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">30.1%</td>
+<td style="text-align: right;">41.6%</td>
+<td style="text-align: right;">35</td>
+</tr>
+<tr>
+<td>45% @ 1.5:1</td>
+<td style="text-align: right;">+3.25</td>
+<td>Fixed 1 MNQ</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">99.9%</td>
+<td style="text-align: right;">51</td>
+</tr>
+<tr>
+<td>45% @ 1.5:1</td>
+<td style="text-align: right;">+3.25</td>
+<td>Fixed 2 MNQ</td>
+<td style="text-align: right;">11.7%</td>
+<td style="text-align: right;">8.6%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">79.7%</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr>
+<td>45% @ 1.5:1</td>
+<td style="text-align: right;">+3.25</td>
+<td>Fixed 4 MNQ</td>
+<td style="text-align: right;">45.6%</td>
+<td style="text-align: right;">45.9%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">8.5%</td>
+<td style="text-align: right;">32</td>
+</tr>
+<tr>
+<td>50% @ 1.5:1</td>
+<td style="text-align: right;">+8.30</td>
+<td>Toolkit defaults</td>
+<td style="text-align: right;">73.4%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">5.3%</td>
+<td style="text-align: right;">21.2%</td>
+<td style="text-align: right;">31</td>
+</tr>
+<tr>
+<td>50% @ 1.5:1</td>
+<td style="text-align: right;">+8.30</td>
+<td>Fixed 1 MNQ</td>
+<td style="text-align: right;">1.5%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">98.5%</td>
+<td style="text-align: right;">58</td>
+</tr>
+<tr>
+<td>50% @ 1.5:1</td>
+<td style="text-align: right;">+8.30</td>
+<td>Fixed 2 MNQ</td>
+<td style="text-align: right;">54.9%</td>
+<td style="text-align: right;">0.7%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">44.4%</td>
+<td style="text-align: right;">45</td>
+</tr>
+<tr>
+<td>50% @ 1.5:1</td>
+<td style="text-align: right;">+8.30</td>
+<td>Fixed 4 MNQ</td>
+<td style="text-align: right;">83.3%</td>
+<td style="text-align: right;">13.9%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">2.8%</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr>
+<td>40% @ 2:1</td>
+<td style="text-align: right;">+6.20</td>
+<td>Toolkit defaults</td>
+<td style="text-align: right;">48.4%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">25.4%</td>
+<td style="text-align: right;">26.2%</td>
+<td style="text-align: right;">31</td>
+</tr>
+<tr>
+<td>40% @ 2:1</td>
+<td style="text-align: right;">+6.20</td>
+<td>Fixed 1 MNQ</td>
+<td style="text-align: right;">1.1%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">98.9%</td>
+<td style="text-align: right;">57</td>
+</tr>
+<tr>
+<td>40% @ 2:1</td>
+<td style="text-align: right;">+6.20</td>
+<td>Fixed 2 MNQ</td>
+<td style="text-align: right;">37.8%</td>
+<td style="text-align: right;">7.1%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">55.1%</td>
+<td style="text-align: right;">45</td>
+</tr>
+<tr>
+<td>40% @ 2:1</td>
+<td style="text-align: right;">+6.20</td>
+<td>Fixed 4 MNQ</td>
+<td style="text-align: right;">61.2%</td>
+<td style="text-align: right;">37.0%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">1.8%</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr>
+<td>45% @ 2:1</td>
+<td style="text-align: right;">+12.25</td>
+<td>Toolkit defaults</td>
+<td style="text-align: right;">87.1%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">4.5%</td>
+<td style="text-align: right;">8.4%</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr>
+<td>45% @ 2:1</td>
+<td style="text-align: right;">+12.25</td>
+<td>Fixed 1 MNQ</td>
+<td style="text-align: right;">18.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">82.0%</td>
+<td style="text-align: right;">55</td>
+</tr>
+<tr>
+<td>45% @ 2:1</td>
+<td style="text-align: right;">+12.25</td>
+<td>Fixed 2 MNQ</td>
+<td style="text-align: right;">83.9%</td>
+<td style="text-align: right;">0.5%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">15.6%</td>
+<td style="text-align: right;">37</td>
+</tr>
+<tr>
+<td>45% @ 2:1</td>
+<td style="text-align: right;">+12.25</td>
+<td>Fixed 4 MNQ</td>
+<td style="text-align: right;">88.2%</td>
+<td style="text-align: right;">11.6%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">0.2%</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr>
+<td>50% @ 2:1</td>
+<td style="text-align: right;">+18.30</td>
+<td>Toolkit defaults</td>
+<td style="text-align: right;">98.8%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.5%</td>
+<td style="text-align: right;">0.7%</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<td>50% @ 2:1</td>
+<td style="text-align: right;">+18.30</td>
+<td>Fixed 1 MNQ</td>
+<td style="text-align: right;">66.2%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">33.8%</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr>
+<td>50% @ 2:1</td>
+<td style="text-align: right;">+18.30</td>
+<td>Fixed 2 MNQ</td>
+<td style="text-align: right;">98.9%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">1.0%</td>
+<td style="text-align: right;">28</td>
+</tr>
+<tr>
+<td>50% @ 2:1</td>
+<td style="text-align: right;">+18.30</td>
+<td>Fixed 4 MNQ</td>
+<td style="text-align: right;">97.0%</td>
+<td style="text-align: right;">3.0%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr>
+<td>Zero expectancy (34.9% @ 2:1)</td>
+<td style="text-align: right;">+0.00</td>
+<td>Toolkit defaults</td>
+<td style="text-align: right;">11.9%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">68.0%</td>
+<td style="text-align: right;">20.1%</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr>
+<td>Zero expectancy (34.9% @ 2:1)</td>
+<td style="text-align: right;">+0.00</td>
+<td>Fixed 1 MNQ</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">1.6%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">98.4%</td>
+<td style="text-align: right;">58</td>
+</tr>
+<tr>
+<td>Zero expectancy (34.9% @ 2:1)</td>
+<td style="text-align: right;">+0.00</td>
+<td>Fixed 2 MNQ</td>
+<td style="text-align: right;">4.5%</td>
+<td style="text-align: right;">37.5%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">58.0%</td>
+<td style="text-align: right;">48</td>
+</tr>
+<tr>
+<td>Zero expectancy (34.9% @ 2:1)</td>
+<td style="text-align: right;">+0.00</td>
+<td>Fixed 4 MNQ</td>
+<td style="text-align: right;">21.8%</td>
+<td style="text-align: right;">75.8%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">2.4%</td>
+<td style="text-align: right;">27</td>
+</tr>
+</tbody>
+</table>
+<h4>Funded, EOD trailing</h4>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th style="text-align: right;">Net $ per trade per MNQ</th>
+<th>Sizing</th>
+<th style="text-align: right;">Pass</th>
+<th style="text-align: right;">Breach (fail)</th>
+<th style="text-align: right;">Parked by LOCK</th>
+<th style="text-align: right;">Still trading at horizon</th>
+<th style="text-align: right;">Median days to pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>40% @ 1.5:1</td>
+<td style="text-align: right;">-1.80</td>
+<td>Toolkit defaults</td>
+<td style="text-align: right;">2.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">75.5%</td>
+<td style="text-align: right;">22.5%</td>
+<td style="text-align: right;">82</td>
+</tr>
+<tr>
+<td>40% @ 1.5:1</td>
+<td style="text-align: right;">-1.80</td>
+<td>Fixed 1 MNQ</td>
+<td style="text-align: right;">0.1%</td>
+<td style="text-align: right;">17.8%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">82.2%</td>
+<td style="text-align: right;">86</td>
+</tr>
+<tr>
+<td>40% @ 1.5:1</td>
+<td style="text-align: right;">-1.80</td>
+<td>Fixed 2 MNQ</td>
+<td style="text-align: right;">4.8%</td>
+<td style="text-align: right;">72.5%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">22.7%</td>
+<td style="text-align: right;">79</td>
+</tr>
+<tr>
+<td>40% @ 1.5:1</td>
+<td style="text-align: right;">-1.80</td>
+<td>Fixed 4 MNQ</td>
+<td style="text-align: right;">16.1%</td>
+<td style="text-align: right;">83.8%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">0.1%</td>
+<td style="text-align: right;">32</td>
+</tr>
+<tr>
+<td>45% @ 1.5:1</td>
+<td style="text-align: right;">+3.25</td>
+<td>Toolkit defaults</td>
+<td style="text-align: right;">35.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">19.5%</td>
+<td style="text-align: right;">45.5%</td>
+<td style="text-align: right;">77</td>
+</tr>
+<tr>
+<td>45% @ 1.5:1</td>
+<td style="text-align: right;">+3.25</td>
+<td>Fixed 1 MNQ</td>
+<td style="text-align: right;">9.0%</td>
+<td style="text-align: right;">0.4%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">90.6%</td>
+<td style="text-align: right;">104</td>
+</tr>
+<tr>
+<td>45% @ 1.5:1</td>
+<td style="text-align: right;">+3.25</td>
+<td>Fixed 2 MNQ</td>
+<td style="text-align: right;">54.5%</td>
+<td style="text-align: right;">15.8%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">29.7%</td>
+<td style="text-align: right;">72</td>
+</tr>
+<tr>
+<td>45% @ 1.5:1</td>
+<td style="text-align: right;">+3.25</td>
+<td>Fixed 4 MNQ</td>
+<td style="text-align: right;">57.4%</td>
+<td style="text-align: right;">42.5%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">0.1%</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr>
+<td>50% @ 1.5:1</td>
+<td style="text-align: right;">+8.30</td>
+<td>Toolkit defaults</td>
+<td style="text-align: right;">90.7%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">1.2%</td>
+<td style="text-align: right;">8.1%</td>
+<td style="text-align: right;">59</td>
+</tr>
+<tr>
+<td>50% @ 1.5:1</td>
+<td style="text-align: right;">+8.30</td>
+<td>Fixed 1 MNQ</td>
+<td style="text-align: right;">70.2%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">29.8%</td>
+<td style="text-align: right;">90</td>
+</tr>
+<tr>
+<td>50% @ 1.5:1</td>
+<td style="text-align: right;">+8.30</td>
+<td>Fixed 2 MNQ</td>
+<td style="text-align: right;">97.2%</td>
+<td style="text-align: right;">0.9%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">1.9%</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr>
+<td>50% @ 1.5:1</td>
+<td style="text-align: right;">+8.30</td>
+<td>Fixed 4 MNQ</td>
+<td style="text-align: right;">88.9%</td>
+<td style="text-align: right;">11.1%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr>
+<td>40% @ 2:1</td>
+<td style="text-align: right;">+6.20</td>
+<td>Toolkit defaults</td>
+<td style="text-align: right;">64.9%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">12.5%</td>
+<td style="text-align: right;">22.6%</td>
+<td style="text-align: right;">64</td>
+</tr>
+<tr>
+<td>40% @ 2:1</td>
+<td style="text-align: right;">+6.20</td>
+<td>Fixed 1 MNQ</td>
+<td style="text-align: right;">43.7%</td>
+<td style="text-align: right;">0.2%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">56.0%</td>
+<td style="text-align: right;">93</td>
+</tr>
+<tr>
+<td>40% @ 2:1</td>
+<td style="text-align: right;">+6.20</td>
+<td>Fixed 2 MNQ</td>
+<td style="text-align: right;">83.1%</td>
+<td style="text-align: right;">8.9%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">8.1%</td>
+<td style="text-align: right;">56</td>
+</tr>
+<tr>
+<td>40% @ 2:1</td>
+<td style="text-align: right;">+6.20</td>
+<td>Fixed 4 MNQ</td>
+<td style="text-align: right;">69.1%</td>
+<td style="text-align: right;">30.9%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr>
+<td>45% @ 2:1</td>
+<td style="text-align: right;">+12.25</td>
+<td>Toolkit defaults</td>
+<td style="text-align: right;">98.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.7%</td>
+<td style="text-align: right;">1.3%</td>
+<td style="text-align: right;">43</td>
+</tr>
+<tr>
+<td>45% @ 2:1</td>
+<td style="text-align: right;">+12.25</td>
+<td>Fixed 1 MNQ</td>
+<td style="text-align: right;">95.8%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">4.2%</td>
+<td style="text-align: right;">69</td>
+</tr>
+<tr>
+<td>45% @ 2:1</td>
+<td style="text-align: right;">+12.25</td>
+<td>Fixed 2 MNQ</td>
+<td style="text-align: right;">99.4%</td>
+<td style="text-align: right;">0.5%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">0.1%</td>
+<td style="text-align: right;">35</td>
+</tr>
+<tr>
+<td>45% @ 2:1</td>
+<td style="text-align: right;">+12.25</td>
+<td>Fixed 4 MNQ</td>
+<td style="text-align: right;">91.7%</td>
+<td style="text-align: right;">8.3%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr>
+<td>50% @ 2:1</td>
+<td style="text-align: right;">+18.30</td>
+<td>Toolkit defaults</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr>
+<td>50% @ 2:1</td>
+<td style="text-align: right;">+18.30</td>
+<td>Fixed 1 MNQ</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">48</td>
+</tr>
+<tr>
+<td>50% @ 2:1</td>
+<td style="text-align: right;">+18.30</td>
+<td>Fixed 2 MNQ</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr>
+<td>50% @ 2:1</td>
+<td style="text-align: right;">+18.30</td>
+<td>Fixed 4 MNQ</td>
+<td style="text-align: right;">98.3%</td>
+<td style="text-align: right;">1.7%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td>Zero expectancy (34.9% @ 2:1)</td>
+<td style="text-align: right;">+0.00</td>
+<td>Toolkit defaults</td>
+<td style="text-align: right;">9.6%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">64.6%</td>
+<td style="text-align: right;">25.8%</td>
+<td style="text-align: right;">70</td>
+</tr>
+<tr>
+<td>Zero expectancy (34.9% @ 2:1)</td>
+<td style="text-align: right;">+0.00</td>
+<td>Fixed 1 MNQ</td>
+<td style="text-align: right;">1.8%</td>
+<td style="text-align: right;">11.6%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">86.6%</td>
+<td style="text-align: right;">102</td>
+</tr>
+<tr>
+<td>Zero expectancy (34.9% @ 2:1)</td>
+<td style="text-align: right;">+0.00</td>
+<td>Fixed 2 MNQ</td>
+<td style="text-align: right;">20.4%</td>
+<td style="text-align: right;">59.0%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">20.6%</td>
+<td style="text-align: right;">68</td>
+</tr>
+<tr>
+<td>Zero expectancy (34.9% @ 2:1)</td>
+<td style="text-align: right;">+0.00</td>
+<td>Fixed 4 MNQ</td>
+<td style="text-align: right;">29.3%</td>
+<td style="text-align: right;">70.7%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">26</td>
+</tr>
+</tbody>
+</table>
+<h4>Funded, Intraday trailing</h4>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th style="text-align: right;">Net $ per trade per MNQ</th>
+<th>Sizing</th>
+<th style="text-align: right;">Pass</th>
+<th style="text-align: right;">Breach (fail)</th>
+<th style="text-align: right;">Parked by LOCK</th>
+<th style="text-align: right;">Still trading at horizon</th>
+<th style="text-align: right;">Median days to pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>40% @ 1.5:1</td>
+<td style="text-align: right;">-1.80</td>
+<td>Toolkit defaults</td>
+<td style="text-align: right;">1.7%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">77.7%</td>
+<td style="text-align: right;">20.5%</td>
+<td style="text-align: right;">81</td>
+</tr>
+<tr>
+<td>40% @ 1.5:1</td>
+<td style="text-align: right;">-1.80</td>
+<td>Fixed 1 MNQ</td>
+<td style="text-align: right;">0.1%</td>
+<td style="text-align: right;">19.2%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">80.7%</td>
+<td style="text-align: right;">86</td>
+</tr>
+<tr>
+<td>40% @ 1.5:1</td>
+<td style="text-align: right;">-1.80</td>
+<td>Fixed 2 MNQ</td>
+<td style="text-align: right;">4.8%</td>
+<td style="text-align: right;">74.9%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">20.3%</td>
+<td style="text-align: right;">79</td>
+</tr>
+<tr>
+<td>40% @ 1.5:1</td>
+<td style="text-align: right;">-1.80</td>
+<td>Fixed 4 MNQ</td>
+<td style="text-align: right;">15.0%</td>
+<td style="text-align: right;">85.0%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr>
+<td>45% @ 1.5:1</td>
+<td style="text-align: right;">+3.25</td>
+<td>Toolkit defaults</td>
+<td style="text-align: right;">33.3%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">22.0%</td>
+<td style="text-align: right;">44.8%</td>
+<td style="text-align: right;">78</td>
+</tr>
+<tr>
+<td>45% @ 1.5:1</td>
+<td style="text-align: right;">+3.25</td>
+<td>Fixed 1 MNQ</td>
+<td style="text-align: right;">9.0%</td>
+<td style="text-align: right;">0.4%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">90.6%</td>
+<td style="text-align: right;">104</td>
+</tr>
+<tr>
+<td>45% @ 1.5:1</td>
+<td style="text-align: right;">+3.25</td>
+<td>Fixed 2 MNQ</td>
+<td style="text-align: right;">54.3%</td>
+<td style="text-align: right;">17.9%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">27.9%</td>
+<td style="text-align: right;">72</td>
+</tr>
+<tr>
+<td>45% @ 1.5:1</td>
+<td style="text-align: right;">+3.25</td>
+<td>Fixed 4 MNQ</td>
+<td style="text-align: right;">53.8%</td>
+<td style="text-align: right;">46.2%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">29</td>
+</tr>
+<tr>
+<td>50% @ 1.5:1</td>
+<td style="text-align: right;">+8.30</td>
+<td>Toolkit defaults</td>
+<td style="text-align: right;">89.7%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">1.5%</td>
+<td style="text-align: right;">8.8%</td>
+<td style="text-align: right;">60</td>
+</tr>
+<tr>
+<td>50% @ 1.5:1</td>
+<td style="text-align: right;">+8.30</td>
+<td>Fixed 1 MNQ</td>
+<td style="text-align: right;">70.2%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">29.8%</td>
+<td style="text-align: right;">90</td>
+</tr>
+<tr>
+<td>50% @ 1.5:1</td>
+<td style="text-align: right;">+8.30</td>
+<td>Fixed 2 MNQ</td>
+<td style="text-align: right;">97.1%</td>
+<td style="text-align: right;">1.0%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">1.9%</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr>
+<td>50% @ 1.5:1</td>
+<td style="text-align: right;">+8.30</td>
+<td>Fixed 4 MNQ</td>
+<td style="text-align: right;">86.3%</td>
+<td style="text-align: right;">13.7%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr>
+<td>40% @ 2:1</td>
+<td style="text-align: right;">+6.20</td>
+<td>Toolkit defaults</td>
+<td style="text-align: right;">61.9%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">15.3%</td>
+<td style="text-align: right;">22.8%</td>
+<td style="text-align: right;">65</td>
+</tr>
+<tr>
+<td>40% @ 2:1</td>
+<td style="text-align: right;">+6.20</td>
+<td>Fixed 1 MNQ</td>
+<td style="text-align: right;">43.7%</td>
+<td style="text-align: right;">0.2%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">56.0%</td>
+<td style="text-align: right;">93</td>
+</tr>
+<tr>
+<td>40% @ 2:1</td>
+<td style="text-align: right;">+6.20</td>
+<td>Fixed 2 MNQ</td>
+<td style="text-align: right;">82.2%</td>
+<td style="text-align: right;">10.6%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">7.2%</td>
+<td style="text-align: right;">55</td>
+</tr>
+<tr>
+<td>40% @ 2:1</td>
+<td style="text-align: right;">+6.20</td>
+<td>Fixed 4 MNQ</td>
+<td style="text-align: right;">64.3%</td>
+<td style="text-align: right;">35.7%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr>
+<td>45% @ 2:1</td>
+<td style="text-align: right;">+12.25</td>
+<td>Toolkit defaults</td>
+<td style="text-align: right;">97.5%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.9%</td>
+<td style="text-align: right;">1.5%</td>
+<td style="text-align: right;">44</td>
+</tr>
+<tr>
+<td>45% @ 2:1</td>
+<td style="text-align: right;">+12.25</td>
+<td>Fixed 1 MNQ</td>
+<td style="text-align: right;">95.8%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">4.2%</td>
+<td style="text-align: right;">69</td>
+</tr>
+<tr>
+<td>45% @ 2:1</td>
+<td style="text-align: right;">+12.25</td>
+<td>Fixed 2 MNQ</td>
+<td style="text-align: right;">99.3%</td>
+<td style="text-align: right;">0.6%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">0.1%</td>
+<td style="text-align: right;">35</td>
+</tr>
+<tr>
+<td>45% @ 2:1</td>
+<td style="text-align: right;">+12.25</td>
+<td>Fixed 4 MNQ</td>
+<td style="text-align: right;">88.8%</td>
+<td style="text-align: right;">11.2%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr>
+<td>50% @ 2:1</td>
+<td style="text-align: right;">+18.30</td>
+<td>Toolkit defaults</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr>
+<td>50% @ 2:1</td>
+<td style="text-align: right;">+18.30</td>
+<td>Fixed 1 MNQ</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">48</td>
+</tr>
+<tr>
+<td>50% @ 2:1</td>
+<td style="text-align: right;">+18.30</td>
+<td>Fixed 2 MNQ</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr>
+<td>50% @ 2:1</td>
+<td style="text-align: right;">+18.30</td>
+<td>Fixed 4 MNQ</td>
+<td style="text-align: right;">97.1%</td>
+<td style="text-align: right;">2.9%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td>Zero expectancy (34.9% @ 2:1)</td>
+<td style="text-align: right;">+0.00</td>
+<td>Toolkit defaults</td>
+<td style="text-align: right;">8.8%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">68.1%</td>
+<td style="text-align: right;">23.1%</td>
+<td style="text-align: right;">71</td>
+</tr>
+<tr>
+<td>Zero expectancy (34.9% @ 2:1)</td>
+<td style="text-align: right;">+0.00</td>
+<td>Fixed 1 MNQ</td>
+<td style="text-align: right;">1.8%</td>
+<td style="text-align: right;">12.9%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">85.3%</td>
+<td style="text-align: right;">102</td>
+</tr>
+<tr>
+<td>Zero expectancy (34.9% @ 2:1)</td>
+<td style="text-align: right;">+0.00</td>
+<td>Fixed 2 MNQ</td>
+<td style="text-align: right;">20.1%</td>
+<td style="text-align: right;">62.4%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">17.5%</td>
+<td style="text-align: right;">67</td>
+</tr>
+<tr>
+<td>Zero expectancy (34.9% @ 2:1)</td>
+<td style="text-align: right;">+0.00</td>
+<td>Fixed 4 MNQ</td>
+<td style="text-align: right;">26.2%</td>
+<td style="text-align: right;">73.8%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">24</td>
+</tr>
+</tbody>
+</table>
+<h4>Funded: v1.0 vs v1.1 Payout-phase formula (toolkit defaults only)</h4>
+<table>
+<thead>
+<tr>
+<th>Drawdown</th>
+<th>Scenario</th>
+<th style="text-align: right;">v1.0 first payout</th>
+<th style="text-align: right;">v1.0 parked</th>
+<th style="text-align: right;">v1.1 first payout</th>
+<th style="text-align: right;">v1.1 parked</th>
+<th style="text-align: right;">v1.1 median days</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EOD trailing</td>
+<td>40% @ 1.5:1</td>
+<td style="text-align: right;">0.2%</td>
+<td style="text-align: right;">79.8%</td>
+<td style="text-align: right;">2.0%</td>
+<td style="text-align: right;">75.5%</td>
+<td style="text-align: right;">82</td>
+</tr>
+<tr>
+<td>EOD trailing</td>
+<td>45% @ 1.5:1</td>
+<td style="text-align: right;">3.1%</td>
+<td style="text-align: right;">64.0%</td>
+<td style="text-align: right;">35.0%</td>
+<td style="text-align: right;">19.5%</td>
+<td style="text-align: right;">77</td>
+</tr>
+<tr>
+<td>EOD trailing</td>
+<td>50% @ 1.5:1</td>
+<td style="text-align: right;">9.8%</td>
+<td style="text-align: right;">86.2%</td>
+<td style="text-align: right;">90.7%</td>
+<td style="text-align: right;">1.2%</td>
+<td style="text-align: right;">59</td>
+</tr>
+<tr>
+<td>EOD trailing</td>
+<td>40% @ 2:1</td>
+<td style="text-align: right;">9.5%</td>
+<td style="text-align: right;">76.8%</td>
+<td style="text-align: right;">64.9%</td>
+<td style="text-align: right;">12.5%</td>
+<td style="text-align: right;">64</td>
+</tr>
+<tr>
+<td>EOD trailing</td>
+<td>45% @ 2:1</td>
+<td style="text-align: right;">18.7%</td>
+<td style="text-align: right;">80.6%</td>
+<td style="text-align: right;">98.0%</td>
+<td style="text-align: right;">0.7%</td>
+<td style="text-align: right;">43</td>
+</tr>
+<tr>
+<td>EOD trailing</td>
+<td>50% @ 2:1</td>
+<td style="text-align: right;">24.8%</td>
+<td style="text-align: right;">75.2%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr>
+<td>EOD trailing</td>
+<td>Zero expectancy (34.9% @ 2:1)</td>
+<td style="text-align: right;">1.2%</td>
+<td style="text-align: right;">78.8%</td>
+<td style="text-align: right;">9.6%</td>
+<td style="text-align: right;">64.6%</td>
+<td style="text-align: right;">70</td>
+</tr>
+<tr>
+<td>Intraday trailing</td>
+<td>40% @ 1.5:1</td>
+<td style="text-align: right;">0.2%</td>
+<td style="text-align: right;">81.5%</td>
+<td style="text-align: right;">1.7%</td>
+<td style="text-align: right;">77.7%</td>
+<td style="text-align: right;">81</td>
+</tr>
+<tr>
+<td>Intraday trailing</td>
+<td>45% @ 1.5:1</td>
+<td style="text-align: right;">2.8%</td>
+<td style="text-align: right;">64.8%</td>
+<td style="text-align: right;">33.3%</td>
+<td style="text-align: right;">22.0%</td>
+<td style="text-align: right;">78</td>
+</tr>
+<tr>
+<td>Intraday trailing</td>
+<td>50% @ 1.5:1</td>
+<td style="text-align: right;">9.8%</td>
+<td style="text-align: right;">85.7%</td>
+<td style="text-align: right;">89.7%</td>
+<td style="text-align: right;">1.5%</td>
+<td style="text-align: right;">60</td>
+</tr>
+<tr>
+<td>Intraday trailing</td>
+<td>40% @ 2:1</td>
+<td style="text-align: right;">8.9%</td>
+<td style="text-align: right;">77.1%</td>
+<td style="text-align: right;">61.9%</td>
+<td style="text-align: right;">15.3%</td>
+<td style="text-align: right;">65</td>
+</tr>
+<tr>
+<td>Intraday trailing</td>
+<td>45% @ 2:1</td>
+<td style="text-align: right;">18.5%</td>
+<td style="text-align: right;">80.9%</td>
+<td style="text-align: right;">97.5%</td>
+<td style="text-align: right;">0.9%</td>
+<td style="text-align: right;">44</td>
+</tr>
+<tr>
+<td>Intraday trailing</td>
+<td>50% @ 2:1</td>
+<td style="text-align: right;">25.5%</td>
+<td style="text-align: right;">74.5%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr>
+<td>Intraday trailing</td>
+<td>Zero expectancy (34.9% @ 2:1)</td>
+<td style="text-align: right;">1.1%</td>
+<td style="text-align: right;">81.1%</td>
+<td style="text-align: right;">8.8%</td>
+<td style="text-align: right;">68.1%</td>
+<td style="text-align: right;">71</td>
+</tr>
+</tbody>
+</table>
+<h4>Stress: 10% of losing trades gap 15 points past the stop (v1.1)</h4>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Drawdown</th>
+<th>Scenario</th>
+<th>Sizing</th>
+<th style="text-align: right;">Pass</th>
+<th style="text-align: right;">Breach</th>
+<th style="text-align: right;">Parked</th>
+<th style="text-align: right;">Median days</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Evaluation</td>
+<td>EOD trailing</td>
+<td>45% @ 2:1</td>
+<td>Toolkit defaults</td>
+<td style="text-align: right;">79.9%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">8.5%</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>EOD trailing</td>
+<td>45% @ 2:1</td>
+<td>Fixed 2 MNQ</td>
+<td style="text-align: right;">74.7%</td>
+<td style="text-align: right;">1.3%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">39</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>EOD trailing</td>
+<td>45% @ 2:1</td>
+<td>Fixed 4 MNQ</td>
+<td style="text-align: right;">83.7%</td>
+<td style="text-align: right;">15.5%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>EOD trailing</td>
+<td>Zero expectancy (34.9% @ 2:1)</td>
+<td>Toolkit defaults</td>
+<td style="text-align: right;">8.2%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">77.7%</td>
+<td style="text-align: right;">27</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>EOD trailing</td>
+<td>Zero expectancy (34.9% @ 2:1)</td>
+<td>Fixed 2 MNQ</td>
+<td style="text-align: right;">1.9%</td>
+<td style="text-align: right;">49.8%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">46</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>EOD trailing</td>
+<td>Zero expectancy (34.9% @ 2:1)</td>
+<td>Fixed 4 MNQ</td>
+<td style="text-align: right;">14.6%</td>
+<td style="text-align: right;">83.0%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">27</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>Intraday trailing</td>
+<td>45% @ 2:1</td>
+<td>Toolkit defaults</td>
+<td style="text-align: right;">76.6%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">11.3%</td>
+<td style="text-align: right;">26</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>Intraday trailing</td>
+<td>45% @ 2:1</td>
+<td>Fixed 2 MNQ</td>
+<td style="text-align: right;">74.6%</td>
+<td style="text-align: right;">1.8%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">39</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>Intraday trailing</td>
+<td>45% @ 2:1</td>
+<td>Fixed 4 MNQ</td>
+<td style="text-align: right;">80.3%</td>
+<td style="text-align: right;">19.2%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>Intraday trailing</td>
+<td>Zero expectancy (34.9% @ 2:1)</td>
+<td>Toolkit defaults</td>
+<td style="text-align: right;">6.8%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">81.8%</td>
+<td style="text-align: right;">28</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>Intraday trailing</td>
+<td>Zero expectancy (34.9% @ 2:1)</td>
+<td>Fixed 2 MNQ</td>
+<td style="text-align: right;">1.9%</td>
+<td style="text-align: right;">54.2%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">46</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>Intraday trailing</td>
+<td>Zero expectancy (34.9% @ 2:1)</td>
+<td>Fixed 4 MNQ</td>
+<td style="text-align: right;">13.4%</td>
+<td style="text-align: right;">85.2%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr>
+<td>Funded</td>
+<td>EOD trailing</td>
+<td>45% @ 2:1</td>
+<td>Toolkit defaults</td>
+<td style="text-align: right;">93.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">2.7%</td>
+<td style="text-align: right;">48</td>
+</tr>
+<tr>
+<td>Funded</td>
+<td>EOD trailing</td>
+<td>45% @ 2:1</td>
+<td>Fixed 2 MNQ</td>
+<td style="text-align: right;">97.9%</td>
+<td style="text-align: right;">1.7%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">39</td>
+</tr>
+<tr>
+<td>Funded</td>
+<td>EOD trailing</td>
+<td>45% @ 2:1</td>
+<td>Fixed 4 MNQ</td>
+<td style="text-align: right;">85.2%</td>
+<td style="text-align: right;">14.8%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr>
+<td>Funded</td>
+<td>EOD trailing</td>
+<td>Zero expectancy (34.9% @ 2:1)</td>
+<td>Toolkit defaults</td>
+<td style="text-align: right;">4.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">83.4%</td>
+<td style="text-align: right;">66</td>
+</tr>
+<tr>
+<td>Funded</td>
+<td>EOD trailing</td>
+<td>Zero expectancy (34.9% @ 2:1)</td>
+<td>Fixed 2 MNQ</td>
+<td style="text-align: right;">9.3%</td>
+<td style="text-align: right;">79.4%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">68</td>
+</tr>
+<tr>
+<td>Funded</td>
+<td>EOD trailing</td>
+<td>Zero expectancy (34.9% @ 2:1)</td>
+<td>Fixed 4 MNQ</td>
+<td style="text-align: right;">19.1%</td>
+<td style="text-align: right;">80.9%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">23</td>
+</tr>
+<tr>
+<td>Funded</td>
+<td>Intraday trailing</td>
+<td>45% @ 2:1</td>
+<td>Toolkit defaults</td>
+<td style="text-align: right;">91.9%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">3.5%</td>
+<td style="text-align: right;">49</td>
+</tr>
+<tr>
+<td>Funded</td>
+<td>Intraday trailing</td>
+<td>45% @ 2:1</td>
+<td>Fixed 2 MNQ</td>
+<td style="text-align: right;">97.3%</td>
+<td style="text-align: right;">2.3%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">39</td>
+</tr>
+<tr>
+<td>Funded</td>
+<td>Intraday trailing</td>
+<td>45% @ 2:1</td>
+<td>Fixed 4 MNQ</td>
+<td style="text-align: right;">81.5%</td>
+<td style="text-align: right;">18.5%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr>
+<td>Funded</td>
+<td>Intraday trailing</td>
+<td>Zero expectancy (34.9% @ 2:1)</td>
+<td>Toolkit defaults</td>
+<td style="text-align: right;">3.6%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">85.7%</td>
+<td style="text-align: right;">66</td>
+</tr>
+<tr>
+<td>Funded</td>
+<td>Intraday trailing</td>
+<td>Zero expectancy (34.9% @ 2:1)</td>
+<td>Fixed 2 MNQ</td>
+<td style="text-align: right;">9.1%</td>
+<td style="text-align: right;">81.5%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">67</td>
+</tr>
+<tr>
+<td>Funded</td>
+<td>Intraday trailing</td>
+<td>Zero expectancy (34.9% @ 2:1)</td>
+<td>Fixed 4 MNQ</td>
+<td style="text-align: right;">17.2%</td>
+<td style="text-align: right;">82.8%</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">21</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Sensitivity of the defaults (EOD trailing, toolkit only; pass / parked / median days)</h2>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Setting</th>
+<th style="text-align: right;">Value</th>
+<th>45% @ 1.5:1 pass / parked / days</th>
+<th>40% @ 2:1 pass / parked / days</th>
+<th>45% @ 2:1 pass / parked / days</th>
+<th>Zero expectancy pass / parked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Evaluation</td>
+<td>EvalRisk</td>
+<td style="text-align: right;">5%</td>
+<td>3% / 7% / 52</td>
+<td>15% / 5% / 48</td>
+<td>58% / 0% / 43</td>
+<td>1% / 30%</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>EvalRisk</td>
+<td style="text-align: right;">8%</td>
+<td>23% / 12% / 41</td>
+<td>45% / 10% / 36</td>
+<td>86% / 1% / 29</td>
+<td>9% / 43%</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>EvalRisk</td>
+<td style="text-align: right;">10% (default)</td>
+<td>31% / 26% / 35</td>
+<td>53% / 21% / 30</td>
+<td>89% / 3% / 23</td>
+<td>14% / 62%</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>EvalRisk</td>
+<td style="text-align: right;">15%</td>
+<td>38% / 58% / 19</td>
+<td>51% / 48% / 17</td>
+<td>81% / 18% / 14</td>
+<td>19% / 80%</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>EvalRisk</td>
+<td style="text-align: right;">20%</td>
+<td>37% / 59% / 19</td>
+<td>50% / 48% / 16</td>
+<td>81% / 18% / 14</td>
+<td>19% / 80%</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>RedAt</td>
+<td style="text-align: right;">15%</td>
+<td>31% / 19% / 35</td>
+<td>53% / 15% / 30</td>
+<td>90% / 2% / 24</td>
+<td>14% / 54%</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>RedAt</td>
+<td style="text-align: right;">25% (default)</td>
+<td>31% / 26% / 35</td>
+<td>53% / 21% / 30</td>
+<td>89% / 3% / 23</td>
+<td>14% / 62%</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>RedAt</td>
+<td style="text-align: right;">35%</td>
+<td>30% / 51% / 34</td>
+<td>49% / 41% / 28</td>
+<td>85% / 11% / 23</td>
+<td>13% / 80%</td>
+</tr>
+<tr>
+<td>Funded</td>
+<td>FundedRisk</td>
+<td style="text-align: right;">4%</td>
+<td>6% / 18% / 104</td>
+<td>32% / 13% / 95</td>
+<td>91% / 1% / 75</td>
+<td>1% / 61%</td>
+</tr>
+<tr>
+<td>Funded</td>
+<td>FundedRisk</td>
+<td style="text-align: right;">6% (default)</td>
+<td>35% / 20% / 77</td>
+<td>65% / 12% / 64</td>
+<td>98% / 1% / 43</td>
+<td>10% / 65%</td>
+</tr>
+<tr>
+<td>Funded</td>
+<td>FundedRisk</td>
+<td style="text-align: right;">8%</td>
+<td>48% / 26% / 61</td>
+<td>72% / 16% / 49</td>
+<td>98% / 1% / 31</td>
+<td>18% / 70%</td>
+</tr>
+<tr>
+<td>Funded</td>
+<td>FundedRisk</td>
+<td style="text-align: right;">10%</td>
+<td>51% / 39% / 48</td>
+<td>70% / 26% / 37</td>
+<td>97% / 3% / 25</td>
+<td>21% / 77%</td>
+</tr>
+<tr>
+<td>Funded</td>
+<td>PayoutRisk</td>
+<td style="text-align: right;">3%</td>
+<td>35% / 20% / 78</td>
+<td>66% / 12% / 64</td>
+<td>98% / 1% / 43</td>
+<td>10% / 64%</td>
+</tr>
+<tr>
+<td>Funded</td>
+<td>PayoutRisk</td>
+<td style="text-align: right;">4% (default)</td>
+<td>35% / 20% / 77</td>
+<td>65% / 12% / 64</td>
+<td>98% / 1% / 43</td>
+<td>10% / 65%</td>
+</tr>
+<tr>
+<td>Funded</td>
+<td>PayoutRisk</td>
+<td style="text-align: right;">6%</td>
+<td>35% / 20% / 77</td>
+<td>65% / 12% / 64</td>
+<td>98% / 1% / 43</td>
+<td>10% / 65%</td>
+</tr>
+</tbody>
+</table>
+<p>Breach rate was 0.0% in every cell of this grid.</p>
+<p>Reading it:
+- <strong>EvalRisk.</strong> 5% to 8% is slower and passes less within 60 sessions. At 15% to 20% the median time to pass roughly halves, but parked evaluations double or triple (for example 21% → 48% at 40% / 2:1), and the 45% / 2:1 pass rate falls. Above about 15%, the 2-stop-out daily-stop rule and the firm DLL cap the size anyway, so 15% and 20% behave alike. <strong>10% is a reasonable middle. It is not an optimum.</strong>
+- <strong>RedAt.</strong> 15% parks fewer accounts here with the same pass rate, but this model has no fat-tail gaps beyond the stress test. It would let a trader keep risking an account down to about $300 of cushion. That is not clearly better in real markets, so 25% stays.
+- <strong>FundedRisk.</strong> 8% reaches the first payout faster and more often for marginal strategies. It also parks more accounts at zero expectancy. A funded account is worth more than an evaluation, so the more conservative 6% stays. Traders with a proven record can raise it on the Settings tab.
+- <strong>PayoutRisk.</strong> It barely matters once the v1.1 fix is in, because the daily stop and the buffer-share cap bind first.</p>
+<h2>6. Stress and limitations</h2>
+<ul>
+<li><strong>No defaults breach is partly structural, not a promise.</strong> Under the defaults one trade risks at most about 10% of the remaining drawdown (6% when funded), and the day stops after 2 full stop-outs. With hard stops, the account cannot lose its whole cushion in one day. The stress test (10% of losing trades gap 15 points past the stop) still showed 0 breaches. Real breaches can still happen through larger gaps, platform or data outages, a stop that is not placed, several accounts copied into one bad fill, or <strong>trading on after the plan says LOCK</strong>.</li>
+<li>Win rates are assumed, constant and independent. Real strategies have streaks, regime shifts and serial correlation, which make every sizing rule look worse than shown here.</li>
+<li>One stop size (20 points) and one account size (50K) were tested. Other stops change the contract counts through the rounding.</li>
+<li>The excursion model is a simple assumption. Intraday trailing can be harsher with strategies that give back a lot of open profit.</li>
+<li>The time limits (60 and 120 sessions) are a modelling choice. Most firms have no time limit, but monthly fees make long evaluations costly.</li>
+<li>Firm rules were stylised (target, trailing floor with a +$100 lock, soft DLL, 50% consistency). No real firm was simulated exactly. Check yours.</li>
+<li>Fixed-size baselines did not use the toolkit's daily stop or profit cap, so the comparison is "toolkit plan vs. firm rules only".</li>
+<li>Not tested here: Microsoft Excel itself, live trading, NinjaTrader, multi-account correlation.</li>
+</ul><p><em>Simulated results have inherent limitations and do not represent actual trading. Education only, not financial advice.</em></p></main></body></html>
