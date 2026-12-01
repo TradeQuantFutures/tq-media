@@ -49,3 +49,10 @@ At most 1 in 4 posts mentions an offer directly; the rest end with "Follow for m
 Use mcp__Buffer__get_aggregated_post_metrics for the last 7 days per channel and mcp__Buffer__list_posts for sent posts.
 Append a WEEKLY section to posts/LOG.md: best and worst posts, by pillar; which pillar to do more or less of next week.
 The daily run reads this and biases topic choice toward winners. Report only; never spend.
+
+## YouTube growth rules (Shorts)
+- Title: under 60 characters, search phrase first, e.g. "Prop Firm Trailing Drawdown Explained | $50K Eval Math". Use phrases traders actually search: "pass prop firm evaluation", "trailing drawdown", "consistency rule", "MNQ position size", "NinjaTrader 8 automation".
+- Description: line 1 restates the hook with the search phrase. Line 2 is "Free Evaluation Planner: https://www.tradequantfutures.com/tools/eval-planner.html". Then 2–3 lines of value, the disclaimer, and 3 hashtags (#propfirm #futurestrading #shorts).
+- The first 2 seconds must show the hook text on screen. Keep Shorts at 15–35 s. One idea per Short.
+- Series naming for binge-watching: "Prop Math #N", "Prop Pass Experiment Ep N", "$200 AI Business Day N".
+- In the Sunday analytics, report YouTube views and average view duration per Short, and recommend which hooks to repeat.
