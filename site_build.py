@@ -472,4 +472,5 @@ if not os.path.exists(fp):
                "Fields: name, acct, ddt (eod|intraday|static), dd, dl, tg, cr (consistency %), lock (bool), source_url, verified_on. "
                "A separate agent maintains this list; never fill it from memory.", "firms": []}, open(fp, "w"), indent=2)
 open(os.path.join(ROOT, ".nojekyll"), "w").close()
+open(os.path.join(ROOT, "CNAME"), "w").write("www.tradequantfutures.com\n")
 print("built")
