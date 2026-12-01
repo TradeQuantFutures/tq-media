@@ -813,7 +813,7 @@ load();run();
 # ---------------- LEGAL ----------------
 LEGAL_DESC = {
     "terms.html": "Terms of use for the TradeQuant Futures website, free tools and products: educational purpose, no guarantees, licenses and liability.",
-    "privacy.html": "How TradeQuant Futures handles your data: browser-only calculators, no tracking cookies, and checkout through our storefront provider.",
+    "privacy.html": "How TradeQuant Futures handles your data: browser-only calculators, Google Analytics, and checkout through our storefront provider.",
     "risk-disclosure.html": "Futures trading risk and hypothetical performance disclosure for TradeQuant Futures tools, simulations and research.",
     "refunds.html": "TradeQuant Futures refund policy for digital products, custom NinjaTrader 8 strategy builds and preorders.",
     "affiliate-disclosure.html": "How TradeQuant Futures discloses affiliate links and commissions in its website and content.",
@@ -834,7 +834,7 @@ legal("terms.html", "Terms of Use", f"""
 <h2>Contact</h2><p><a href="mailto:{EMAIL}">{EMAIL}</a></p>""")
 
 legal("privacy.html", "Privacy Policy", f"""
-<p>This site is static and sets no tracking cookies of its own. The free calculators run entirely in your browser; your inputs are not sent to us. A shared plan link keeps your inputs in the link itself.</p>
+<p>This site uses Google Analytics (via Google Tag Manager) to understand how visitors use the site, such as pages viewed and links clicked. Google may set cookies for this purpose; you can block them in your browser or with Google's opt-out add-on (tools.google.com/dlpage/gaoptout). The free calculators run entirely in your browser; your inputs are not sent to us. A shared plan link keeps your inputs in the link itself.</p>
 <h2>Purchases</h2><p>Checkout is handled by our storefront provider (Stan) and its payment processor. They collect the information needed to complete your order under their own privacy policies. We receive your name, email and order details to deliver the product and support you.</p>
 <h2>Email</h2><p>If you join our email list, we use your address to send the content you requested and occasional product updates. You can unsubscribe at any time.</p>
 <h2>Third-party services</h2><p>This site is hosted on GitHub Pages, which may log basic technical data such as IP addresses.</p>
