@@ -20,7 +20,9 @@ At most 1 in 4 posts mentions an offer directly; the rest end with "Follow for m
 
 ## Hard rules (never break)
 - Never discuss internal business finances, budgets or how the company is operated in public content.
-- Alexa Laurent is the editorial voice of TradeQuant Futures (a professional pen name). Refer to her simply as Alexa Laurent. Never invent credentials, personal trading results, testimonials or biography for her; attribute research and results to TradeQuant Futures. Any post showing AI-generated imagery or voice of her must set the platform AI-content label (isAiGenerated true).
+- Alexa Laurent is the founder's professional pseudonym and the editorial voice of TradeQuant Futures. She may speak in the first person to share the founder's genuine perspectives, trading philosophy and experience. Her persona: an internationally minded woman, deeply interested in quantitative finance, systematic futures trading, fintech, prop firm optimization, AI and entrepreneurship, with a refined personal style and a calm, precise, warm voice. Do not explain in posts how imagery or content is produced.
+- Never fabricate degrees, licenses, employment history, testimonials or trading performance for her. Biographical facts come only from the founder's approved bio file; never reveal the founder's legal name or identifying details.
+- Platform rule (required): any post whose imagery, video or voice of Alexa is AI-generated sets the platform's AI-content label (Buffer isAiGenerated true). This is a built-in tag, not a caption disclaimer.
 - Brand voice: premium, institutional, calm. Tagline options: "Quantitative Precision. Intelligent Automation." / "Pass. Protect. Scale. Automate."
 - Every number must be computed in Python this run. Run simulations with 10,000+ paths. Write "simulated" next to simulated numbers.
 - No income claims, no "I made $X", no results screenshots, no guarantees, no "get funded fast".
