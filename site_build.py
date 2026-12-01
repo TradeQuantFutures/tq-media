@@ -32,7 +32,7 @@ FOUNDER_BIO_DRAFT = (  # DRAFT, pending founder approval of every fact. Not rend
     "who builds, tests and runs her own NinjaTrader 8 strategies under prop firm rules. [PENDING: name, photo, credentials, "
     "markets traded, any registrations or affiliations.]")
 
-NAV = [("index.html", "Home"), ("tools/eval-planner.html", "Eval Planner"), ("products.html", "Products"),
+NAV = [("index.html", "Home"), ("tools/index.html", "Tools"), ("products.html", "Products"),
        ("case-studies.html", "Case Studies"), ("research.html", "Research"),
        ("prop-pass-experiment.html", "Prop Pass Experiment"), ("about.html", "About")]
 
@@ -42,10 +42,12 @@ def page(path, title, desc, body, extra_head="", scripts=""):
     url = SITE + "/" + ("" if path == "index.html" else path)
     SITEMAP.append(path)
     title, desc = _html.escape(title, quote=True), _html.escape(desc, quote=True)
-    nav = "".join(f'<a href="{r}{h}"{" aria-current=page" if h == path else ""}>{t}</a>' for h, t in NAV)
+    nav = "".join(f'<a href="{r}{h}"{" aria-current=page" if h == path or (h == "tools/index.html" and path.startswith("tools/")) else ""}>{t}</a>' for h, t in NAV)
     html = f"""<!doctype html>
 <html lang="en">
 <head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-53M3VQ74"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
@@ -83,7 +85,7 @@ def page(path, title, desc, body, extra_head="", scripts=""):
 <p>{TAGLINE}<br>{JOURNEY_LINE}</p>
 <p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
 <div><h4>Explore</h4>
-<a href="{r}tools/eval-planner.html">Evaluation Planner</a><a href="{r}tools/position-size.html">Position Size Calculator</a>
+<a href="{r}tools/index.html">Trading Calculators</a><a href="{r}tools/eval-planner.html">Evaluation Planner</a><a href="{r}tools/position-size.html">Position Size Calculator</a>
 <a href="{r}products.html">Products</a><a href="{r}case-studies.html">Case Studies</a>
 <a href="{r}research.html">Research</a><a href="{r}prop-pass-experiment.html">Prop Pass Experiment</a><a href="{r}about.html">About</a></div>
 <div><h4>Legal</h4>
@@ -698,39 +700,7 @@ page("about.html", "About — TradeQuant Futures",
 
 
 # ---------------- POSITION SIZE ----------------
-page("tools/position-size.html", "Prop Firm Position Size Calculator — TradeQuant",
-"Free futures position size calculator for prop firm evaluations: contracts, risk per trade and losses to failure.", """
-<section class="hero dark" style="padding-bottom:56px"><div class="wrap narrow"><p class="eyebrow">Free tool</p>
-<h1>Position Size Calculator</h1><p class="lead">How many contracts can your drawdown actually support?</p></div></section>
-<section><div class="wrap calc">
-<form id="ps" onsubmit="return false">
-<label for="dd">Max drawdown ($)</label><input id="dd" type="number" value="2000" min="1" inputmode="decimal">
-<label for="dl">Daily loss limit ($, 0 if none)</label><input id="dl" type="number" value="1000" min="0" inputmode="decimal">
-<label for="ins">Instrument</label><select id="ins"><option value="2">MNQ: $2/pt</option><option value="20">NQ: $20/pt</option><option value="5">MES: $5/pt</option><option value="50">ES: $50/pt</option><option value="10">MGC: $10/pt</option><option value="100">GC: $100/pt</option></select>
-<label for="st">Stop (points)</label><input id="st" type="number" value="20" min="0.25" step="0.25" inputmode="decimal">
-<label for="fe">Round-trip fees per contract ($)</label><input id="fe" type="number" value="2.48" min="0" step="0.01" inputmode="decimal">
-<label for="ls">Losses in a row to survive</label><input id="ls" type="number" value="12" min="1" inputmode="numeric">
-</form>
-<div class="results" aria-live="polite">
-<div class="row key"><span>Max contracts</span><b id="o_c">–</b></div>
-<div class="row"><span>Risk per trade</span><b id="o_r">–</b></div>
-<div class="row"><span>Losses to daily limit</span><b id="o_d">–</b></div>
-<div class="row"><span>Losses to account failure</span><b id="o_f">–</b></div>
-<p id="o_w" class="warn"></p>
-<p class="small" style="margin-top:18px">Educational estimates. Verify current rules with your firm.</p>
-<div class="btns"><a class="btn ghost" href="eval-planner.html">Full evaluation plan →</a></div>
-</div></div></section>
-""", scripts="""<script>
-(function(){var $=function(i){return document.getElementById(i)};
-function f(v){return '$'+v.toLocaleString(undefined,{maximumFractionDigits:0})}
-function calc(){var dd=+$('dd').value,dl=+$('dl').value,pv=+$('ins').value,st=+$('st').value,fe=+$('fe').value,ls=Math.max(1,+$('ls').value);
-var per=st*pv+fe;if(!(per>0&&dd>0)){return}
-var c=Math.floor(dd/(ls*per));$('o_w').textContent='';
-if(c<1){$('o_w').textContent='Even 1 contract cannot survive '+ls+' straight losses at this stop. Tighten the stop, use micros, or accept fewer losses.';c=1}
-var r=c*per;$('o_c').textContent=c;$('o_r').textContent=f(r);
-$('o_d').textContent=dl>0?Math.floor(dl/r):'—';$('o_f').textContent=Math.floor(dd/r)}
-document.querySelectorAll('#ps input,#ps select').forEach(function(e){e.addEventListener('input',calc)});calc()})();
-</script>""")
+# Generated by build_tools.py (Trading Calculators), called after the firm presets are written.
 
 # ---------------- EVAL PLANNER ----------------
 page("tools/eval-planner.html", "Free Prop Firm Evaluation Planner — Sizing, Daily Stops & Pass Odds | TradeQuant",
@@ -950,6 +920,8 @@ json.dump({"_comment": "Evaluation-stage firm presets for the Evaluation Planner
            "tq-hq/research/prop_rules.json (firm-owned pages only). Only plans with verified profit target, drawdown type "
            "and amount, daily loss limit and consistency are included. Sorted alphabetically by firm. Never fill from memory.",
            "verified_on": VERIFIED, "firms": FIRMS}, open(os.path.join(ROOT, "data", "firms.json"), "w"), indent=2)
+
+import build_tools; build_tools.build(page)  # Trading Calculators hub + tools (reads data/firms.json)
 
 for _p in RETIRED_PAGES:  # delete only the exact retired files; nothing else is ever removed
     _f = os.path.join(ROOT, _p)

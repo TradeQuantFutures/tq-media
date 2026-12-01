@@ -1,0 +1,264 @@
+{
+ "paths": 10000,
+ "drawdown": {
+  "edge": {
+   "static": {
+    "pass": 0.4803,
+    "breach": 0.1005,
+    "timeout": 0.4192,
+    "median_days": 19.0
+   },
+   "eod": {
+    "pass": 0.4726,
+    "breach": 0.2235,
+    "timeout": 0.3039,
+    "median_days": 19.0
+   },
+   "intraday": {
+    "pass": 0.4615,
+    "breach": 0.2848,
+    "timeout": 0.2537,
+    "median_days": 19.0
+   },
+   "win_rate": 0.4098144444444444,
+   "ev_per_trade": 26.790933333333342,
+   "floor_gap_mean": 152.52011348674372,
+   "floor_gap_p90": 382.364096871177
+  },
+  "zero": {
+   "static": {
+    "pass": 0.0934,
+    "breach": 0.4463,
+    "timeout": 0.4603,
+    "median_days": 20.0
+   },
+   "eod": {
+    "pass": 0.0912,
+    "breach": 0.6462,
+    "timeout": 0.2626,
+    "median_days": 20.0
+   },
+   "intraday": {
+    "pass": 0.0885,
+    "breach": 0.7174,
+    "timeout": 0.1941,
+    "median_days": 19.0
+   },
+   "win_rate": 0.33958222222222223,
+   "ev_per_trade": -6.920533333333337,
+   "floor_gap_mean": 187.96683086939407,
+   "floor_gap_p90": 405.63148576000094
+  },
+  "examples": {
+   "A": {
+    "peak_open": 600,
+    "close_pnl": -300,
+    "end_balance": 49700,
+    "static_floor": 48000,
+    "eod_floor": 48000,
+    "intraday_floor": 48600,
+    "static_room": 1700,
+    "eod_room": 1700,
+    "intraday_room": 1100
+   },
+   "B": [
+    {
+     "closed": 1000,
+     "open_hi": 1000,
+     "balance": 51000,
+     "static_room": 3000,
+     "eod_room": 2000,
+     "intraday_room": 2000
+    },
+    {
+     "closed": -400,
+     "open_hi": 0,
+     "balance": 50600,
+     "static_room": 2600,
+     "eod_room": 1600,
+     "intraday_room": 1600
+    },
+    {
+     "closed": 100,
+     "open_hi": 600,
+     "balance": 50700,
+     "static_room": 2700,
+     "eod_room": 1700,
+     "intraday_room": 1500
+    }
+   ]
+  },
+  "assumptions": {
+   "account": 50000,
+   "mll": 2000,
+   "target": 3000,
+   "contracts": 4,
+   "instrument": "MNQ",
+   "ppv": 8,
+   "stop": 20,
+   "tgt": 40,
+   "fees_rt": 2.48,
+   "trades_per_day": 3,
+   "days": 30,
+   "step_sd": 2.0
+  }
+ },
+ "consistency": {
+  "math": {
+   "target": 3000,
+   "rows": [
+    {
+     "c": 0.2,
+     "max_best_day_at_target": 600.0,
+     "min_days": 5,
+     "hero_1500_total_needed": 7500.0,
+     "hero_1500_extra": 4500.0,
+     "hero_2000_total_needed": 10000.0,
+     "hero_2000_extra": 7000.0
+    },
+    {
+     "c": 0.3,
+     "max_best_day_at_target": 900.0,
+     "min_days": 4,
+     "hero_1500_total_needed": 5000.0,
+     "hero_1500_extra": 2000.0,
+     "hero_2000_total_needed": 6666.666666666667,
+     "hero_2000_extra": 3666.666666666667
+    },
+    {
+     "c": 0.4,
+     "max_best_day_at_target": 1200.0,
+     "min_days": 3,
+     "hero_1500_total_needed": 3750.0,
+     "hero_1500_extra": 750.0,
+     "hero_2000_total_needed": 5000.0,
+     "hero_2000_extra": 2000.0
+    },
+    {
+     "c": 0.5,
+     "max_best_day_at_target": 1500.0,
+     "min_days": 2,
+     "hero_1500_total_needed": 3000,
+     "hero_1500_extra": 0,
+     "hero_2000_total_needed": 4000.0,
+     "hero_2000_extra": 1000.0
+    }
+   ],
+   "topstep_55_cap": 1650.0000000000002
+  },
+  "edge": {
+   "none": {
+    "pass": 0.7734,
+    "breach": 0.2258,
+    "timeout": 0.0008000000000000229,
+    "median_days": 13.0,
+    "delayed_share_of_passes": 0.0,
+    "median_extra_days_when_delayed": null,
+    "target_hit_then_failed": 0.0
+   },
+   "50": {
+    "pass": 0.772,
+    "breach": 0.2267,
+    "timeout": 0.0012999999999999678,
+    "median_days": 14.0,
+    "delayed_share_of_passes": 0.08847150259067357,
+    "median_extra_days_when_delayed": 2.0,
+    "target_hit_then_failed": 0.0009
+   },
+   "40": {
+    "pass": 0.7658,
+    "breach": 0.231,
+    "timeout": 0.003199999999999953,
+    "median_days": 15.0,
+    "delayed_share_of_passes": 0.3423870462261687,
+    "median_extra_days_when_delayed": 3.0,
+    "target_hit_then_failed": 0.0052
+   },
+   "30": {
+    "pass": 0.743,
+    "breach": 0.2387,
+    "timeout": 0.01830000000000001,
+    "median_days": 20.0,
+    "delayed_share_of_passes": 0.8154777927321669,
+    "median_extra_days_when_delayed": 5.0,
+    "target_hit_then_failed": 0.0129
+   },
+   "20": {
+    "pass": 0.6388,
+    "breach": 0.2456,
+    "timeout": 0.11559999999999995,
+    "median_days": 32.0,
+    "delayed_share_of_passes": 0.9981214777708203,
+    "median_extra_days_when_delayed": 17.0,
+    "target_hit_then_failed": 0.0198
+   }
+  },
+  "zero": {
+   "none": {
+    "pass": 0.3295,
+    "breach": 0.6672,
+    "timeout": 0.0032999999999999696,
+    "median_days": 16.0,
+    "delayed_share_of_passes": 0.0,
+    "median_extra_days_when_delayed": null,
+    "target_hit_then_failed": 0.0
+   },
+   "50": {
+    "pass": 0.3239,
+    "breach": 0.6715,
+    "timeout": 0.0045999999999999375,
+    "median_days": 16.0,
+    "delayed_share_of_passes": 0.07656684161778327,
+    "median_extra_days_when_delayed": 3.0,
+    "target_hit_then_failed": 0.0043
+   },
+   "40": {
+    "pass": 0.303,
+    "breach": 0.6867,
+    "timeout": 0.010300000000000087,
+    "median_days": 17.0,
+    "delayed_share_of_passes": 0.3112211221122112,
+    "median_extra_days_when_delayed": 3.0,
+    "target_hit_then_failed": 0.0195
+   },
+   "30": {
+    "pass": 0.2408,
+    "breach": 0.7237,
+    "timeout": 0.035499999999999976,
+    "median_days": 22.0,
+    "delayed_share_of_passes": 0.760797342192691,
+    "median_extra_days_when_delayed": 5.0,
+    "target_hit_then_failed": 0.0565
+   },
+   "20": {
+    "pass": 0.1132,
+    "breach": 0.7567,
+    "timeout": 0.1301,
+    "median_days": 34.0,
+    "delayed_share_of_passes": 0.9946996466431095,
+    "median_extra_days_when_delayed": 17.0,
+    "target_hit_then_failed": 0.0895
+   }
+  },
+  "assumptions": {
+   "sigma": 600,
+   "mu_edge": 150,
+   "dll": 1000,
+   "days": 60,
+   "target": 3000,
+   "mll": 2000
+  }
+ },
+ "automation": {
+  "alpha_10_trading_days_calendar": 14,
+  "tradeify_week_days": 7,
+  "mff_calendar_days": 7,
+  "lucid_calendar_days": 30,
+  "alpha_hft_trades_per_day": 100,
+  "alpha_hft_trades_per_hour_6_5h": 15.4,
+  "lucid_micro_seconds": 5,
+  "lucid_micro_share": 0.5,
+  "tradeify_micro_seconds": 10,
+  "tradeify_micro_share": 0.5
+ }
+}

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-53M3VQ74"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prop Firm Payout Eligibility Checker | TradeQuant</title>
+<meta name="description" content="Free prop firm payout eligibility checker: trading days, profit days, buffer, minimum request and consistency in one ready / not-ready checklist.">
+<meta property="og:title" content="Prop Firm Payout Eligibility Checker | TradeQuant">
+<meta property="og:description" content="Free prop firm payout eligibility checker: trading days, profit days, buffer, minimum request and consistency in one ready / not-ready checklist.">
+<link rel="canonical" href="https://www.tradequantfutures.com/tools/payout-eligibility.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.tradequantfutures.com/tools/payout-eligibility.html">
+<meta property="og:site_name" content="TradeQuant Futures">
+<meta property="og:image" content="https://www.tradequantfutures.com/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Prop Firm Payout Eligibility Checker | TradeQuant">
+<meta name="twitter:description" content="Free prop firm payout eligibility checker: trading days, profit days, buffer, minimum request and consistency in one ready / not-ready checklist.">
+<meta name="twitter:image" content="https://www.tradequantfutures.com/assets/og.jpg">
+<meta name="theme-color" content="#15171A">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/tools.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When am I eligible for a prop firm payout?","acceptedAnswer":{"@type":"Answer","text":"When every condition on your plan is met at once: trading or profit days, balance above any buffer, a request at or above the minimum, and any consistency rule. The checker lists each one."}},{"@type":"Question","name":"What is a payout buffer?","acceptedAnswer":{"@type":"Answer","text":"An amount your balance must keep above the starting balance after the withdrawal. Only the profit above Start + Buffer is withdrawable."}},{"@type":"Question","name":"How much profit do I need to pass a consistency check?","acceptedAnswer":{"@type":"Answer","text":"Divide your best day by the rule percentage. A $1,100 best day under a 50% rule needs $2,200 of cycle profit."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Payout Eligibility Checker","applicationCategory":"FinanceApplication","operatingSystem":"Any (browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://www.tradequantfutures.com/tools/payout-eligibility.html"}</script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="../index.html">TradeQuant</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">Menu</button>
+<nav class="nav" id="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../tools/index.html" aria-current=page>Tools</a><a href="../products.html">Products</a><a href="../case-studies.html">Case Studies</a><a href="../research.html">Research</a><a href="../prop-pass-experiment.html">Prop Pass Experiment</a><a href="../about.html">About</a></nav>
+</div></header>
+<main>
+
+<section class="hero dark tq-hero"><div class="wrap narrow"><p class="eyebrow"><a href="index.html">Trading Calculators</a> · Payout</p>
+<h1>Payout Eligibility Checker</h1><p class="lead">Enter your plan's payout conditions and your numbers. Get a ready or not-ready checklist with every gap spelled out.</p></div></section>
+<section class="tq-tool"><div class="wrap calc">
+<form id="f" novalidate><label for="start">Starting balance ($)</label><input id="start" name="start" type="number" value="50000" step="any" min="0" inputmode="decimal"><label for="bal">Current balance ($)</label><input id="bal" name="bal" type="number" value="52600" step="any" min="0" inputmode="decimal"><label for="buffer">Required buffer above start ($)</label><input id="buffer" name="buffer" type="number" value="2100" step="any" min="0" inputmode="decimal"><p class="hint">Balance that must remain after the payout, above the start. 0 if none.</p><label for="req">Payout you want to request ($)</label><input id="req" name="req" type="number" value="500" step="any" min="0" inputmode="decimal"><label for="minReq">Minimum payout request ($, 0 if none)</label><input id="minReq" name="minReq" type="number" value="500" step="any" min="0" inputmode="decimal"><label for="daysNeed">Trading days required</label><input id="daysNeed" name="daysNeed" type="number" value="5" step="1" min="0" inputmode="numeric"><label for="daysHave">Trading days completed</label><input id="daysHave" name="daysHave" type="number" value="6" step="1" min="0" inputmode="numeric"><label for="pdNeed">Qualifying profit days required</label><input id="pdNeed" name="pdNeed" type="number" value="5" step="1" min="0" inputmode="numeric"><label for="pdHave">Qualifying profit days completed</label><input id="pdHave" name="pdHave" type="number" value="4" step="1" min="0" inputmode="numeric"><p class="hint">Days that met your firm's minimum daily profit.</p><label for="pct">Consistency rule (%, 0 if none)</label><input id="pct" name="pct" type="number" value="50" step="any" min="0" inputmode="decimal"><label for="cycle">Profit this payout cycle ($)</label><input id="cycle" name="cycle" type="number" value="2600" step="any" inputmode="decimal"><label for="best">Best day this cycle ($)</label><input id="best" name="best" type="number" value="1100" step="any" min="0" inputmode="decimal"></form>
+<div class="tq-out">
+<div class="results" id="res" aria-live="polite"></div>
+<div class="tq-actions"><button type="button" class="btn solid" id="copy">Copy results</button><button type="button" class="btn ghost" id="link">Copy link</button></div>
+<p class="tq-disc">Educational estimates. Verify rules with your firm. Not financial advice.</p>
+<div class="tq-cta"><p class="eyebrow">Go further</p><p>The Hybrid Method Toolkit's Consistency &amp; Payout Planner tracks these conditions for up to 10 accounts.</p><a class="btn ghost" href="../products.html#hybrid-toolkit">Hybrid Method Toolkit, $97 →</a></div>
+</div></div></section>
+<section class="tq-explain paper"><div class="wrap narrow">
+<article><h2>How the payout checker works</h2>
+<p>Funded accounts usually attach several conditions to a payout. Missing one delays the request, so the checker tests each condition you enter and lists the exact gap for any that fail.</p>
+<div class="formula">Buffer level = Start + Required buffer<br>Max withdrawable = max(0, Balance − Buffer level)<br>Days gap = Required − Completed<br>Consistency passes when Best day ≤ X% × Cycle profit<br>Cycle profit needed = Best day ÷ X%</div>
+<p><b>Trading days and profit days.</b> Many firms count total trading days, and some also count winning days above a minimum, such as $150 or more. Enter only days that meet your firm's definition.</p>
+<p><b>Buffer.</b> Some plans require the balance to stay a set amount above the start after the withdrawal. On a $50,000 account with a $2,100 buffer, nothing is withdrawable below $52,100. At $52,600 the most you can take is $500.</p>
+<p><b>Minimum request.</b> If the withdrawable amount is below the firm's minimum, you are not ready, even if every other check passes.</p>
+<p><b>Consistency.</b> With a 50% rule and a $1,100 best day, the cycle needs at least $2,200 of profit. At $2,600 it passes.</p>
+<p>The example on this page fails one check: four qualifying days out of five. One more qualifying day makes it ready.</p>
+<p>Rules vary widely: some firms cap each payout, limit how often you can request, or count calendar days instead of trading days. Treat this as a checklist, then confirm eligibility on your firm's dashboard before you request.</p></article>
+<h2 class="tq-faq-h">Questions</h2><details><summary>When am I eligible for a prop firm payout?</summary><p>When every condition on your plan is met at once: trading or profit days, balance above any buffer, a request at or above the minimum, and any consistency rule. The checker lists each one.</p></details><details><summary>What is a payout buffer?</summary><p>An amount your balance must keep above the starting balance after the withdrawal. Only the profit above Start + Buffer is withdrawable.</p></details><details><summary>How much profit do I need to pass a consistency check?</summary><p>Divide your best day by the rule percentage. A $1,100 best day under a 50% rule needs $2,200 of cycle profit.</p></details>
+<p class="tq-disc" style="margin-top:28px">Educational estimates. Verify rules with your firm. Not financial advice.</p>
+<p class="small"><a href="index.html">← All trading calculators</a></p>
+</div></section>
+
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="../index.html">TradeQuant</a>
+<p>Quantitative Precision. Intelligent Automation.<br>Pass. Protect. Scale. Automate.</p>
+<p><a href="mailto:tradequantfutures@gmail.com">tradequantfutures@gmail.com</a></p></div>
+<div><h4>Explore</h4>
+<a href="../tools/index.html">Trading Calculators</a><a href="../tools/eval-planner.html">Evaluation Planner</a><a href="../tools/position-size.html">Position Size Calculator</a>
+<a href="../products.html">Products</a><a href="../case-studies.html">Case Studies</a>
+<a href="../research.html">Research</a><a href="../prop-pass-experiment.html">Prop Pass Experiment</a><a href="../about.html">About</a></div>
+<div><h4>Legal</h4>
+<a href="../legal/terms.html">Terms</a><a href="../legal/privacy.html">Privacy</a>
+<a href="../legal/risk-disclosure.html">Risk Disclosure</a><a href="../legal/refunds.html">Refunds</a>
+<a href="../legal/affiliate-disclosure.html">Affiliate Disclosure</a></div>
+</div>
+<p class="risk">Trading futures involves substantial risk of loss and is not suitable for every investor. Education only, not financial advice.
+Hypothetical and simulated results have inherent limitations and do not represent actual trading. TradeQuant Futures is not affiliated with,
+endorsed by, or sponsored by any proprietary trading firm or by NinjaTrader. © 2026 TradeQuant Futures.</p>
+</div></footer>
+<script src="../assets/tools.js"></script>
+<script src="../assets/tools-ui.js"></script>
+<script>
+(function(){var T=window.TQTools;TQUI.init({compute:function(v){return T.views.pay(v)}});})();
+</script>
+</body>
+</html>
