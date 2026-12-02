@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-53M3VQ74"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TradeQuant OS: Whole-Fleet Prop Manager (In Development)</title>
+<meta name="description" content="TradeQuant OS is a planned whole-fleet view for traders with many prop accounts: correlated risk, net cash, payout dates, dated rules. In development.">
+<meta name="theme-color" content="#142039">
+<link rel="stylesheet" href="assets/tq.css">
+<link rel="stylesheet" href="assets/fx/fx.css">
+<style>
+/* Shared inner-page styles: algorithms, bespoke, support */
+.pg{background:linear-gradient(180deg,#F6F4EF 0%,#EEF1F5 100%);padding:40px 0 104px;overflow:hidden}
+.pg.dark{background:radial-gradient(900px 520px at 75% -10%,#24395F 0%,rgba(36,57,95,0) 70%),linear-gradient(180deg,#142039 0%,#101A30 100%);color:#C9D0DC}
+.pg.cine{position:relative;padding-bottom:120px;background:radial-gradient(1000px 600px at 78% 10%,#22375E 0%,rgba(34,55,94,0) 65%),radial-gradient(700px 500px at 0% 100%,#16284A 0%,rgba(22,40,74,0) 65%),linear-gradient(180deg,#0E172A 0%,#0A1222 100%)}
+.pg.cine>.wrap{position:relative;z-index:1}
+.pg.cine::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(189,167,128,.5),transparent)}
+.pg.cine .fx-illus{position:absolute;right:40px;bottom:22px;z-index:1}
+.crumb{font-size:15px;color:var(--mute);margin-bottom:56px}
+.crumb a{color:var(--mute);text-decoration:none}.crumb a:hover{color:var(--midnight)}
+.pg.dark .crumb,.pg.dark .crumb a{color:#A7B3C6}.pg.dark .crumb a:hover{color:#fff}
+.pg .grid12{align-items:center}
+.pg-copy{grid-column:1/span 6}
+.pg-copy.wide{grid-column:1/span 8}
+.pg h1{font-size:76px;line-height:1.02;margin:20px 0 22px;letter-spacing:-.01em}
+.pg.dark h1{color:#F6F4EF}
+.pg .lead{max-width:600px}
+.pg.dark .lead{color:#C9D0DC}
+.pg .btn-row{margin-top:32px}
+.pg-vis{grid-column:8/span 5}
+.pg-vis .photo{aspect-ratio:4/5}
+.pg-vis .photo img{object-position:50% 28%}
+.pg-meta{display:flex;gap:20px;flex-wrap:wrap;margin-top:30px;font-size:14.5px;color:var(--mute)}
+.pg.dark .pg-meta{color:#A7B3C6}
+.pg-meta span{display:inline-flex;gap:8px;align-items:center}
+.pg-meta span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--champagne)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card h3{font:500 30px/1.1 var(--serif);color:var(--midnight);margin-bottom:10px}
+.on-dark .card h3{color:#F4F1EA}
+.card p{color:#4A505B}
+.on-dark .card p{color:#C3CBD8}
+.rl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:0;border-top:1px solid var(--line-d)}
+.rl li{padding:22px 18px 0 0}
+.rl b{display:block;font:500 15px/1 var(--sans);color:var(--champagne);margin-bottom:10px}
+.rl strong{display:block;font:600 16.5px/1.3 var(--sans);color:#F4F1EA;margin-bottom:6px}
+.rl span{font-size:14.5px;line-height:1.45;color:#B7C0CF;display:block}
+.callout{border:1px solid var(--line);border-left:3px solid var(--champagne);border-radius:16px;background:#fff;padding:24px 28px;color:#41464F}
+.callout b{color:var(--midnight)}
+.final{text-align:center}
+.final h2{max-width:760px;margin:0 auto}
+.final .lead{max-width:620px;margin:18px auto 0}
+.final .btn-row{justify-content:center;margin-top:30px}
+@media (max-width:1180px){.pg-copy{grid-column:1/span 7}.pg-vis{grid-column:8/span 5}.rl{grid-template-columns:repeat(3,1fr);gap:8px 16px}}
+@media (max-width:900px){
+  .pg{padding:24px 0 64px}
+  .crumb{margin-bottom:28px}
+  .pg .grid12{display:block}
+  .pg h1{font-size:46px;margin:14px 0 16px}
+  .pg .btn-row{flex-direction:column;align-items:stretch}
+  .pg-vis{margin-top:36px}
+  .pg-vis .photo{aspect-ratio:4/3}
+  .g2,.g3{grid-template-columns:1fr;gap:14px}
+  .rl{grid-template-columns:1fr 1fr}
+  .callout{padding:20px}
+  .final .btn-row .btn{width:100%}
+}
+</style>
+
+<style>
+.mods{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.mod{display:flex;flex-direction:column;gap:12px}
+.mod .pill{align-self:flex-start}
+.mod h3{margin:4px 0 0}
+.mod p{margin:0;font-size:16px;line-height:1.55}
+.mod .lim{font-size:14.5px;color:var(--mute)}
+.gap4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.gap4 .card h3{font-size:26px}
+.gap4 .card p{font-size:15.5px;line-height:1.55;margin:0}
+@media (max-width:1180px){.gap4{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.gap4{grid-template-columns:1fr;gap:14px}}
+.mod.now{grid-column:1/-1;border:1px solid rgba(91,190,147,.45)}
+.mod.now .btn-row{margin-top:6px}
+.won .check li{color:#41464F}
+@media (max-width:900px){.mods{grid-template-columns:1fr;gap:14px}.mod.now .btn{width:100%}}
+</style>
+<link rel="canonical" href="https://www.tradequantfutures.com/os.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TradeQuant Futures">
+<meta property="og:title" content="TradeQuant OS: Whole-Fleet Prop Manager (In Development)">
+<meta property="og:description" content="TradeQuant OS is a planned whole-fleet view for traders with many prop accounts: correlated risk, net cash, payout dates, dated rules. In development.">
+<meta property="og:url" content="https://www.tradequantfutures.com/os.html">
+<meta property="og:image" content="https://www.tradequantfutures.com/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TradeQuant OS: Whole-Fleet Prop Manager (In Development)">
+<meta name="twitter:description" content="TradeQuant OS is a planned whole-fleet view for traders with many prop accounts: correlated risk, net cash, payout dates, dated rules. In development.">
+<meta name="twitter:image" content="https://www.tradequantfutures.com/assets/og.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I use TradeQuant OS now?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is in development with no release date. Morning Plan, its first module, is available today."}}, {"@type": "Question", "name": "What does joining the waitlist cost?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing. Joining is free, no payment is taken and you are not committing to buy anything. We ask three short questions, including what you would pay, to decide whether and how to build it."}}, {"@type": "Question", "name": "How much will it cost?", "acceptedAnswer": {"@type": "Answer", "text": "No price has been set. In-development products on this site carry no price until they are available."}}, {"@type": "Question", "name": "Will it connect to my broker, prop firm or NinjaTrader?", "acceptedAnswer": {"@type": "Answer", "text": "No. The planned design is manual entry: you type your balances, fees and payouts. It will never ask for logins, passwords or API keys, and it will never place or change trades."}}, {"@type": "Question", "name": "Will it tell me what to trade?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is planned as record-keeping, rule arithmetic and labelled simulations based on settings you choose. It is not financial advice."}}, {"@type": "Question", "name": "What happens to my email?", "acceptedAnswer": {"@type": "Answer", "text": "We use it to tell you about TradeQuant OS and its beta. You can unsubscribe at any time. See our privacy policy."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="TradeQuant Futures home"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#142039"/><path d="M8 24.5h4.2l4-7 3.6 4.2L26 10" fill="none" stroke="#BDA780" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="10" r="2.2" fill="#BDA780"/></svg><span class="brand-name">TradeQuant</span><span class="brand-sub">Futures</span></a>
+  <nav class="nav" aria-label="Main"><a href="index.html#products">Products</a><a href="bespoke.html">Custom Algorithms</a><a href="https://www.tradequantfutures.com/tools/">Prop Tools (free)</a><a href="performance-lab.html">Performance Lab</a><a href="support.html">Support</a></nav>
+  <div class="hdr-cta"><a class="btn btn-primary btn-sm" href="product-morning-plan.html#buy">Buy · $39</a></div>
+  <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+</div></header>
+<div class="sheet" role="dialog" aria-label="Menu"><div class="sheet-top"><a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#142039"/><path d="M8 24.5h4.2l4-7 3.6 4.2L26 10" fill="none" stroke="#BDA780" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="10" r="2.2" fill="#BDA780"/></svg><span class="brand-name">TradeQuant</span></a><button class="menu-btn sheet-close" style="display:inline-flex" aria-label="Close menu"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <nav aria-label="Mobile"><a href="index.html#products">Products</a><a href="bespoke.html">Custom Algorithms</a><a href="https://www.tradequantfutures.com/tools/">Prop Tools (free)</a><a href="performance-lab.html">Performance Lab</a><a href="support.html">Support</a></nav>
+  <div class="btn-row"><a class="btn btn-primary" href="product-morning-plan.html#buy">Buy Morning Plan · $39</a><a class="btn btn-ghost" href="index.html#selector">Find your tool</a></div>
+</div>
+<main id="main">
+
+<section class="pg dark on-dark cine fx-scene" data-fx-scene>
+  <canvas class="fx-market fx-fade-y" data-fx-market data-theme="dark" data-seed="61" data-opacity=".14" data-layers="3" aria-hidden="true"></canvas>
+  <span class="fx-illus on-d">Background chart: illustrative synthetic data</span>
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> &nbsp;/&nbsp; TradeQuant OS</nav>
+    <div class="pg-copy wide">
+      <span class="pill pill-dev">In development · no release date</span>
+      <h1>Your whole prop fleet, on one screen.</h1>
+      <p class="lead">TradeQuant OS (working name) is a planned browser-based manager for traders running many prop accounts. It is being designed to show the fleet as a whole, not one account at a time. Nothing below is available yet except Morning Plan.</p>
+      <div class="btn-row stack-m"><a class="btn btn-light" data-os href="https://stan.store/tradequantfutures">Join the free waitlist</a><a class="btn btn-line-light" href="product-morning-plan.html">Morning Plan · available now</a></div>
+      <div class="pg-meta"><span>Browser and mobile</span><span>You enter the numbers</span><span>No broker credentials</span><span>No trade execution</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec bg-white" id="gap">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="kicker">The gap it is designed for</div><h2>Four questions no single-account tool answers.</h2></div>
+      <p class="lead">Planned, in development, no release date. Every figure would come from numbers you enter and firm rules we link to; nothing connects to your accounts.</p>
+    </div>
+    <div class="gap4">
+      <div class="card"><span class="pill pill-dev">Planned</span><h3 style="margin-top:14px">Correlated risk</h3><p>When several accounts run the same strategy or instrument, one bad day can hit all of them at once. See how many share that exposure.</p></div>
+      <div class="card"><span class="pill pill-dev">Planned</span><h3 style="margin-top:14px">Monthly net cash</h3><p>A low-to-high range for the whole fleet after every evaluation fee, reset and activation fee, built from your own entries. An estimate, not a forecast.</p></div>
+      <div class="card"><span class="pill pill-dev">Planned</span><h3 style="margin-top:14px">Payout dates</h3><p>For each account, the earliest date it could meet its firm’s payout conditions, calculated from your entries and the published rules.</p></div>
+      <div class="card"><span class="pill pill-dev">Planned</span><h3 style="margin-top:14px">Rules with history</h3><p>Every firm rule linked to the firm’s own page, with the date we checked it and a log of what changed and when.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec bg-ivory" id="modules">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="kicker">Modules</div><h2>One module ships today. Four are planned.</h2></div>
+      <p class="lead">Morning Plan is the first module and is on sale now. The other four are planned: they are not built, have no price and may change or be dropped based on what waitlist members tell us.</p>
+    </div>
+    <div class="mods">
+      <article class="card mod now">
+        <span class="pill pill-live">Available now · first module</span>
+        <h3>Morning Plan</h3>
+        <p>Each morning, contracts and a daily lockout for every account, from that account’s floor, daily limit and the risk settings you choose. Browser app, one-time $39.</p>
+        <div class="btn-row stack-m"><a class="btn btn-primary" data-buy href="product-morning-plan.html#buy">Buy Morning Plan · $39</a><a class="btn btn-ghost" href="product-morning-plan.html">How it works</a></div>
+      </article>
+      <article class="card mod">
+        <span class="pill pill-dev">Planned</span>
+        <h3>Account Lifecycle</h3>
+        <p>Every account by stage: evaluation, funded, payout. Balance, drawdown floor and stage history in one list.</p>
+        <p class="lim">Manual entry. Nothing syncs from your broker or firm.</p>
+      </article>
+      <article class="card mod">
+        <span class="pill pill-dev">Planned</span>
+        <h3>Capital Intelligence</h3>
+        <p>Evaluation fees, resets, activation fees and payouts for each account and in total, with a monthly net-cash range for the whole fleet.</p>
+        <p class="lim">Calculated only from the figures you enter.</p>
+      </article>
+      <article class="card mod">
+        <span class="pill pill-dev">Planned</span>
+        <h3>Compliance Intelligence</h3>
+        <p>Firm rules, each linked to the firm’s own page with the date we checked it and a change history, plus payout-eligibility dates per account.</p>
+        <p class="lim">Arithmetic on published rules. Firms make the final call; confirm on their page.</p>
+      </article>
+      <article class="card mod">
+        <span class="pill pill-dev">Planned</span>
+        <h3>Allocation &amp; Scenario Lab</h3>
+        <p>Sizing across accounts from risk settings you choose, Monte Carlo stress tests of losing streaks, and correlated-failure risk when accounts share a strategy or instrument.</p>
+        <p class="lim">Simulations, labelled as simulations. Not predictions and not recommendations.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec bg-white" id="limits">
+  <div class="wrap g2">
+    <div>
+      <div class="kicker">Design principles</div>
+      <h2 style="margin-bottom:28px">Built to stay out of your accounts.</h2>
+      <ul class="check">
+        <li>Runs in a browser on desktop or phone</li>
+        <li>You type balances and costs yourself</li>
+        <li>Every firm rule shows its source link and the date it was checked</li>
+        <li>Every simulated figure is labelled as simulated</li>
+      </ul>
+    </div>
+    <div class="won">
+      <div class="kicker">What it will not do</div>
+      <h2 style="margin-bottom:28px">Clear limits.</h2>
+      <ul class="check cross">
+        <li>No broker, firm or NinjaTrader logins, passwords or API keys</li>
+        <li>No placing, changing or closing orders</li>
+        <li>No trade signals and no advice on what, when or how much to trade</li>
+        <li>No guarantee of an evaluation pass, a profit or a payout</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec bg-ivory" id="status">
+  <div class="wrap">
+    <div class="callout"><b>Where it stands today.</b> TradeQuant OS is at the specification stage and has no release date. Joining is free; no payment is taken; features are planned, not available. Waitlist members hear first when a beta opens, and their answers decide which module is built next.</div>
+  </div>
+</section>
+
+<section class="sec bg-mist" id="faq">
+  <div class="wrap" style="max-width:980px">
+    <div class="kicker">FAQ</div>
+    <h2 style="margin-bottom:36px">Questions, answered.</h2>
+    <div class="faq">
+      <details open><summary>Can I use TradeQuant OS now?</summary><p>No. It is in development with no release date. Morning Plan, its first module, is available today.</p></details>
+      <details><summary>What does joining the waitlist cost?</summary><p>Nothing. Joining is free, no payment is taken and you are not committing to buy anything. We ask three short questions, including what you would pay, to decide whether and how to build it.</p></details>
+      <details><summary>How much will it cost?</summary><p>No price has been set. In-development products on this site carry no price until they are available.</p></details>
+      <details><summary>Will it connect to my broker, prop firm or NinjaTrader?</summary><p>No. The planned design is manual entry: you type your balances, fees and payouts. It will never ask for logins, passwords or API keys, and it will never place or change trades.</p></details>
+      <details><summary>Will it tell me what to trade?</summary><p>No. It is planned as record-keeping, rule arithmetic and labelled simulations based on settings you choose. It is not financial advice.</p></details>
+      <details><summary>What happens to my email?</summary><p>We use it to tell you about TradeQuant OS and its beta. You can unsubscribe at any time. See our <a href="https://www.tradequantfutures.com/legal/privacy.html">privacy policy</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec bg-ivory final">
+  <div class="wrap">
+    <div class="kicker" style="justify-content:center">TradeQuant OS · in development</div>
+    <h2>Hear first when the beta opens.</h2>
+    <p class="lead">Joining is free; no payment is taken; features are planned, not available.</p>
+    <div class="btn-row stack-m"><a class="btn btn-primary" data-os href="https://stan.store/tradequantfutures">Join the free waitlist</a><a class="btn btn-ghost" href="product-morning-plan.html">Morning Plan · available now</a></div>
+  </div>
+</section>
+</main>
+<footer class="ftr"><div class="wrap">
+  <div class="ftr-top">
+    <div><a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#142039"/><path d="M8 24.5h4.2l4-7 3.6 4.2L26 10" fill="none" stroke="#BDA780" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="10" r="2.2" fill="#BDA780"/></svg><span class="brand-name">TradeQuant</span><span class="brand-sub">Futures</span></a>
+      <p style="margin-top:20px;max-width:340px">The Quant Prop Way. Quantitative intelligence and customized automation for futures prop traders on NinjaTrader&nbsp;8.</p>
+      <p style="margin-top:16px"><a href="mailto:tradequantfutures@gmail.com">tradequantfutures@gmail.com</a></p></div>
+    <div><h4>Products</h4><ul><li><a href="product-morning-plan.html">Morning Plan</a></li><li><a href="https://stan.store/tradequantfutures/p/prop-eval-risk-kit">Prop Eval Risk Kit</a></li><li><a href="https://stan.store/tradequantfutures/p/tradequant-hybrid-method-toolkit">Hybrid Method Toolkit</a></li><li><a href="algorithms.html">Algorithms · early access</a></li><li><a href="index.html#products">All products by stage</a></li><li><a href="performance-lab.html">Risk Engine · in development</a></li><li><a href="os.html">TradeQuant OS · in development</a></li></ul></div>
+    <div><h4>Development</h4><ul><li><a href="customize.html">Customize My Algorithm</a></li><li><a href="bespoke.html">TradeQuant Bespoke</a></li><li><a href="performance-lab.html">How we test</a></li></ul></div>
+    <div><h4>Free tools</h4><ul><li><a href="https://www.tradequantfutures.com/intel/compare.html">Prop Finder</a></li><li><a href="https://www.tradequantfutures.com/tools/prop-firm-matcher.html">Prop firm matcher</a></li><li><a href="https://www.tradequantfutures.com/tools/">All calculators</a></li><li><a href="https://www.tradequantfutures.com/research.html">Quant Research</a></li><li><a href="support.html">Support</a></li><li><a href="help.html">Help center</a></li><li><a href="performance-lab.html">Performance Lab</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="https://www.tradequantfutures.com/legal/risk-disclosure.html">Risk disclosure</a></li><li><a href="https://www.tradequantfutures.com/legal/terms.html">Terms</a></li><li><a href="https://www.tradequantfutures.com/legal/privacy.html">Privacy</a></li><li><a href="https://www.tradequantfutures.com/legal/refunds.html">Refunds</a></li><li><a href="https://www.tradequantfutures.com/legal/affiliate-disclosure.html">Affiliate disclosure</a></li></ul></div>
+  </div>
+  <div class="risk"><h4>Risk disclosure</h4><div>
+    <p>Futures trading involves substantial risk of loss and is not suitable for every investor. You can lose more than your initial deposit. TradeQuant Futures provides software, tools and education. Nothing on this site is a recommendation to trade: it is not financial advice or investment advice. We do not manage money or place trades for you.</p>
+    <p>Simulated or hypothetical results have inherent limitations and do not represent actual trading. No product, algorithm or custom build is guaranteed to pass an evaluation, earn a profit or qualify for a payout. Prop firm rules change; confirm every rule on the firm’s own page.</p>
+    <p>NinjaTrader is a registered trademark of NinjaTrader Group, LLC. TradeQuant Futures is not affiliated with NinjaTrader or with any prop firm named on this site. People pictured are AI-generated fictional brand characters.</p>
+  </div></div>
+  <div class="ftr-bot"><span>© 2026 TradeQuant Futures</span><nav aria-label="Legal"><a href="https://www.tradequantfutures.com/legal/risk-disclosure.html">Risk disclosure</a><a href="https://www.tradequantfutures.com/legal/terms.html">Terms</a><a href="https://www.tradequantfutures.com/legal/privacy.html">Privacy</a><a href="https://www.tradequantfutures.com/legal/refunds.html">Refunds</a></nav></div>
+</div></footer>
+<script src="assets/engine.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/fx/market.js"></script>
+<script src="assets/fx/fx.js"></script>
+</body>
+</html>

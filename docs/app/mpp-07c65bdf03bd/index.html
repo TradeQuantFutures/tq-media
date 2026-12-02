@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Morning Plan Pro · TradeQuant</title>
+<style>
+/* VOICE: a calm trading-desk instrument: exact, quiet, trustworthy.
+   IDEA: the printed morning run-sheet a desk hands each trader before the open.
+   PICTURE: the plan table itself — one row per account, contracts and lockout large.
+   COLOUR and TYPE: TradeQuant ivory/midnight/French blue; Inter Tight + JetBrains Mono numbers.
+   LAYOUT: plan first; accounts and settings below; firm rules with sources. */
+:root{color-scheme:light dark;--bg:light-dark(#FBF9F5,#10172A);--card:light-dark(#FFFDF9,#161F36);--ink:light-dark(#15213B,#EEE9DF);--ink2:light-dark(#4A5163,#C0C4CF);--mute:light-dark(#7C7A78,#9599A6);--line:light-dark(#E5DED2,#2A3452);--fb:#5C7EA8;--ok:#3E8E6A;--rd:#B7832F;--lk:#B5473A}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",Inter,system-ui,sans-serif;overflow-x:clip}
+.mono,td.n{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+.band{padding:clamp(18px,3vw,36px) max(4vw,14px)}
+.in{max-width:1200px;margin:0 auto}
+header .in{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:baseline;justify-content:space-between}
+h1{font-family:"Bodoni Moda",Georgia,serif;font-weight:400;font-size:clamp(30px,4vw,44px);line-height:1.05;margin:4px 0}
+h2{font-size:19px;margin:0 0 12px}
+.k{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--fb)}
+.sub{color:var(--ink2);margin:4px 0 0}
+.date{font-family:"JetBrains Mono",monospace;color:var(--ink2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.plan{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--mute);font-weight:600;white-space:nowrap}
+td.n,th.n{text-align:right;white-space:nowrap}
+.big{font-size:26px;font-weight:500}
+.st{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.06em;border-radius:5px;padding:4px 8px}
+.TRADE{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.REDUCE{background:color-mix(in srgb,var(--rd) 15%,transparent);color:var(--rd)}
+.LOCK{background:color-mix(in srgb,var(--lk) 14%,transparent);color:var(--lk)}
+.notes{font-size:13px;color:var(--ink2);max-width:380px}
+.notes div+div{margin-top:3px}
+.tot td{font-weight:600;border-bottom:0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button,.btn{font:inherit;font-size:15px;font-weight:600;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button.p{background:#15213B;color:#F6F2EA;border-color:#15213B}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--fb);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--ink2)}
+input,select{font:inherit;font-size:16px;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+input[type=checkbox]{width:20px;height:20px}
+.chk{flex-direction:row;align-items:center;gap:8px;padding-top:22px}
+.acct{padding:16px;margin-bottom:12px}
+.acct .top{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}
+.acct .top label{flex:1 1 200px}
+.src{font-size:12.5px;color:var(--mute);margin-top:10px}
+.src a{color:var(--fb)}
+details summary{cursor:pointer;font-size:14px;color:var(--fb);margin-top:6px}
+.empty{padding:28px;text-align:center;color:var(--ink2)}
+.foot{font-size:12.5px;color:var(--mute);line-height:1.6}
+.help{font-size:12.5px;color:var(--ink2);margin:10px 0 0;line-height:1.45}
+.nv{color:var(--rd);font-weight:600}
+.ver{font-size:12px;color:var(--mute);margin-top:2px}
+.ptab{overflow-x:auto;margin-top:12px}.ptab table{font-size:13px;min-width:860px}.ptab th,.ptab td{padding:8px 10px}.ptab td:first-child{min-width:200px}
+.lic{white-space:pre-wrap;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;color:var(--ink2);max-height:340px;overflow:auto;padding:12px;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#15213B;color:#F6F2EA;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+.cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+@media(max-width:640px){
+ .plan thead{display:none}.plan tr{display:grid;grid-template-columns:1fr 1fr;padding:12px 4px;border-bottom:1px solid var(--line)}
+ .plan td{border:0;padding:4px 10px}.plan td.n{text-align:left}
+ .plan td::before{content:attr(data-l);display:block;font-size:11.5px;color:var(--mute);font-family:"Inter Tight",sans-serif}
+ .plan td.notes,.plan td.name{grid-column:1/-1}.tot{display:none!important}
+}
+.pro{display:inline-block;font-family:"Inter Tight",sans-serif;font-size:13px;font-weight:700;letter-spacing:.12em;vertical-align:middle;border:1px solid var(--fb);color:var(--fb);border-radius:5px;padding:3px 7px;margin-left:10px}
+.ELIGIBLE{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.NOT_YET{background:color-mix(in srgb,var(--rd) 15%,transparent);color:var(--rd)}
+.UNVERIFIED{background:color-mix(in srgb,var(--mute) 18%,transparent);color:var(--ink2)}
+.payrow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
+.payrow .lbl{font-weight:600}.payrow .sum{color:var(--ink2);flex:1 1 220px}
+.pver{font-size:12px;color:var(--mute);margin-top:4px}
+.reqs{list-style:none;padding:0;margin:10px 0 0;font-size:13.5px}
+.reqs li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}
+.reqs .i{font-weight:700;text-align:center}.reqs .met{color:var(--ok)}.reqs .not_met,.reqs .missing{color:var(--rd)}.reqs .unverified,.reqs .info{color:var(--mute)}
+.reqs .nd{color:var(--ink2)}.reqs .s{font-size:12px;color:var(--mute)}.reqs .s a{color:var(--fb)}
+.pathh{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-top:12px}
+.pnotes{font-size:12.5px;color:var(--ink2);margin:10px 0 0;padding-left:18px}
+.chkl{list-style:none;padding:0;margin:0}
+.chkl label{flex-direction:row;align-items:center;gap:10px;font-size:14.5px;color:var(--ink);padding:8px 0;border-bottom:1px solid var(--line);min-height:44px}
+.chkl input{flex:0 0 auto}
+.chkl input:checked+span{color:var(--mute);text-decoration:line-through}
+textarea{font:inherit;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;min-height:44px;resize:vertical}
+@media print{.noprint{display:none!important}body{background:#fff}.card{border:0}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+ <div><div class="k">TradeQuant · Pro edition</div><h1>Morning Plan<span class="pro">PRO</span></h1><p class="sub">Every account, its own contracts, its own lockout and its payout status. Decided before the open.</p></div>
+ <div class="date" id="date"></div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="in">
+ <section class="card plan" aria-label="Today’s plan">
+  <table id="plan"><thead><tr><th>Account</th><th>Status</th><th class="n">Contracts</th><th class="n">Lockout today</th><th class="n">Risk / trade</th><th class="n">Floor</th><th>Notes</th></tr></thead><tbody></tbody></table>
+ </section>
+ <div class="bar noprint"><button class="p" id="copy">Copy plan</button><button id="csv">Download CSV</button><button onclick="window.print()">Print</button></div>
+
+ <div class="cols" style="margin-top:28px">
+  <section class="noprint">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0">Accounts</h2><button class="p" id="add">Add account</button></div>
+   <p class="sub" style="font-size:14px;margin:6px 0 14px">Update balance, peak and today’s P&amp;L each morning. Everything is saved in this browser only.</p>
+   <div id="accts"></div>
+  </section>
+  <div>
+  <section class="card" style="padding:18px;margin-bottom:18px" aria-label="Pre-session checklist" id="checklist">
+   <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><h2 style="margin:0">Pre-session checklist</h2><span class="mono" id="chkCount" style="font-size:13px;color:var(--ink2)"></span></div>
+   <p class="foot" style="margin:6px 0 8px">Tick each item before the open. Saved in this browser; it clears itself each new day.</p>
+   <ul class="chkl" id="chkl"></ul>
+   <div class="bar noprint" style="margin-top:10px"><button id="chkClear">Clear checklist</button></div>
+  </section>
+  <section class="card noprint" style="padding:18px">
+   <h2>Today’s settings</h2>
+   <div class="grid" style="grid-template-columns:1fr 1fr">
+    <label>Instrument<select id="instrument"></select></label>
+    <label>Stop (ticks)<input id="stopTicks" type="number" min="1" inputmode="numeric"></label>
+    <label>Trades per day<input id="tradesPerDay" type="number" min="1" inputmode="numeric"></label>
+    <label>Daily risk, % of room<input id="dailyPct" type="number" min="1" max="100" inputmode="decimal"></label>
+    <label>Safety buffer $<input id="buffer" type="number" min="0" inputmode="decimal"></label>
+    <label>Your max contracts<input id="userMax" type="number" min="0" inputmode="numeric"></label>
+    <label>Commission $/contract RT<input id="commission" type="number" min="0" step="0.01" inputmode="decimal"></label>
+    <label>Slippage (ticks)<input id="slippage" type="number" min="0" inputmode="numeric"></label>
+   </div>
+   <p class="foot" style="margin-top:12px">Lockout = the smallest of the firm’s daily loss limit and your daily % of the room above the floor (after the buffer). Contracts = lockout ÷ trades per day ÷ risk per contract (stop + slippage + commission), capped by the plan and by you. Zero is a valid answer.</p>
+   <p class="foot"><b>Status rule.</b> TRADE = full size. REDUCE = when the room above the floor is under 40% of the max drawdown, or today’s P&amp;L is negative: half the full size (after plan and user caps), rounded down. If half rounds to 0 (full size was 1), the account shows LOCK with 0 contracts, because zero contracts is never a trade. LOCK = no new trades today (inside the buffer, lockout reached, a contract is too big for the allowance, or an input is missing).</p>
+  </section>
+  </div>
+ </div>
+
+ <section class="card noprint" style="padding:18px;margin-top:28px" aria-label="Firm presets">
+  <details><summary style="font-size:16px;font-weight:600;color:var(--ink);margin:0">Firm presets and the date each was verified</summary>
+   <p class="foot" style="margin-top:8px">Copied from each firm’s own pages on the date shown. “Not verified” means the figure was not stated on the firm pages we read: enter your own value from your account dashboard.</p>
+   <div class="ptab"><table id="ptab"><thead><tr><th>Plan</th><th class="n">Max drawdown</th><th>Type</th><th>Trail stops at</th><th class="n">Daily limit</th><th class="n">Target</th><th class="n">Consistency</th><th>Firm rules verified on</th><th>Source</th></tr></thead><tbody></tbody></table></div>
+  </details>
+ </section>
+
+ <section class="card noprint" style="padding:18px;margin-top:18px" aria-label="Payout rules">
+  <details><summary style="font-size:16px;font-weight:600;color:var(--ink);margin:0">Payout rules, sources and the date each was checked</summary>
+   <p class="foot" style="margin-top:8px">Payout rules are copied only from each firm’s own help center. “Check with your firm” means the firm’s page did not state that rule for this plan or size, so the app will not guess it. Firms change payout rules often: confirm on the firm’s page before you request a payout.</p>
+   <div class="ptab"><table id="rtab"><thead><tr><th>Firm</th><th>Payout rules</th><th>Rule set for these presets</th><th>Sources (page date · checked)</th></tr></thead><tbody></tbody></table></div>
+  </details>
+ </section>
+
+ <p class="foot" style="margin-top:30px">Firm presets are copied from each firm’s own pages, with the verified date shown. Firms change rules, so confirm on the firm’s page before trading. Contract caps are defaults to confirm. This is a planning tool, not financial advice, and it does not place trades. Futures trading involves substantial risk of loss. © TradeQuant Futures. Morning Plan Pro v1.0 (engine 1.1). Payout status is an estimate from the numbers you type and the firm rules shown with their dates; it is not a guarantee that a firm will approve a payout. The app does not connect to NinjaTrader or to any firm.</p>
+ <div class="foot"><b>License:</b> single-user license. One person may use this file; no sharing, resale or redistribution. Educational and planning tool only; not financial advice; provided “as is” with no warranty. <details style="display:inline"><summary style="display:inline">Read the full license</summary><div class="card lic" id="lic"></div></details></div>
+</div></main>
+<div class="toast" id="toast"></div>
+<script>// TradeQuant Morning Plan — planning engine (pure functions, no DOM).
+// Same principles as the TradeQuant Risk Engine core: size only from remaining room,
+// zero is a valid answer, losses can never increase size, unknown/invalid inputs => LOCK.
+var TQ_INSTRUMENTS = {
+  MNQ: { tick: 0.5, micro: true }, NQ: { tick: 5, micro: false },
+  MES: { tick: 1.25, micro: true }, ES: { tick: 12.5, micro: false },
+  MYM: { tick: 0.5, micro: true }, YM: { tick: 5, micro: false },
+  MGC: { tick: 1, micro: true }, GC: { tick: 10, micro: false },
+  MCL: { tick: 1, micro: true }, CL: { tick: 10, micro: false }
+};
+
+function tqFloor(a) {
+  var start = +a.start, dd = +a.dd, peak = Math.max(+a.peak || start, start);
+  var floor = (a.ddt === 'static') ? start - dd : peak - dd;
+  if (a.lock && a.ddt !== 'static') { var lockAt = (a.lockAt === '' || a.lockAt == null) ? start : +a.lockAt; if (floor > lockAt) floor = lockAt; }
+  return floor;
+}
+
+function tqPlan(a, s) {
+  var out = { status: 'LOCK', qty: 0, fullQty: 0, lockout: 0, riskPerTrade: 0, perContract: 0, floor: null, room: 0, profitCap: null, notes: [] };
+  var ins = TQ_INSTRUMENTS[s.instrument];
+  var nums = [a.start, a.dd, a.balance, s.stopTicks, s.tradesPerDay, s.dailyPct, s.buffer, s.commission, s.slippage];
+  for (var i = 0; i < nums.length; i++) { if (nums[i] === '' || nums[i] == null || isNaN(+nums[i])) { out.notes.push('Missing or invalid input — fill every field.'); return out; } }
+  if (!ins) { out.notes.push('Unknown instrument.'); return out; }
+  if (+a.start <= 0 || +a.dd <= 0 || +a.balance <= 0 || +s.stopTicks <= 0 || +s.tradesPerDay < 1 || +s.dailyPct <= 0 || +s.dailyPct > 100 || +s.buffer < 0 || +s.commission < 0 || +s.slippage < 0) { out.notes.push('An input is zero, negative or out of range.'); return out; }
+  if (+a.peak && +a.peak < +a.balance && a.ddt !== 'static') out.notes.push('Peak is below today’s balance — using the balance as the new peak.');
+  var acct = {}; for (var k in a) acct[k] = a[k];
+  if (+acct.peak < +acct.balance) acct.peak = acct.balance;
+
+  var floor = tqFloor(acct); out.floor = floor;
+  var pnl = +(a.pnlToday || 0);
+  var room = +a.balance - floor - (+s.buffer); out.room = room;
+  if (room <= 0) { out.notes.push('At or inside the safety buffer above the drawdown floor. No new trades.'); return out; }
+
+  // Today's lockout: the smallest of the firm daily limit, your daily % of remaining room, and the room itself.
+  var lock = room * (+s.dailyPct) / 100;
+  if (+a.dl > 0 && +a.dl < lock) lock = +a.dl;
+  if (+a.dl > 0) out.notes.push('Firm daily loss limit $' + (+a.dl).toFixed(0) + '.');
+  var left = lock + Math.min(pnl, 0);            // a loss today reduces what's left; a gain never increases it
+  out.lockout = Math.max(0, Math.floor(lock));
+  if (left <= 0) { out.notes.push('Today’s lockout reached. Done for the day.'); return out; }
+
+  var per = (+s.stopTicks + (+s.slippage)) * ins.tick + (+s.commission); out.perContract = per;
+  var rpt = left / Math.max(1, Math.floor(+s.tradesPerDay)); out.riskPerTrade = rpt;
+  var q = Math.floor(rpt / per);
+  var cap = ins.micro ? +(a.maxMicros || 0) : +(a.maxMinis || 0);
+  if (cap > 0 && q > cap) { q = cap; out.notes.push('Capped at the plan’s ' + cap + ' ' + (ins.micro ? 'micros' : 'minis') + '.'); }
+  if (+s.userMax > 0 && q > +s.userMax) { q = +s.userMax; out.notes.push('Capped at your max of ' + s.userMax + '.'); }
+  out.qty = Math.max(0, q);
+
+  if (a.phase === 'eval' && +a.cr > 0 && +a.tg > 0) {
+    out.profitCap = Math.floor(+a.tg * (+a.cr) / 100);
+    out.notes.push('Consistency ' + a.cr + '%: keep any single day under about $' + out.profitCap + ' (check your firm’s exact rule).');
+  }
+  if (a.automated && a.autoProhibited) out.notes.push('Warning: this firm prohibits bots/automation on this account type.');
+  if (a.automated && a.autoConditional) out.notes.push('Check: this firm allows automation only with conditions (e.g. you must own the bot).');
+  if (out.qty === 0) { out.notes.push('One contract would risk $' + per.toFixed(2) + ', more than the $' + Math.floor(rpt) + ' per trade allowed. Size is zero.'); out.status = 'LOCK'; return out; }
+  // REDUCE (v1.1): when room is below 40% of the max drawdown, or today's P&L is negative,
+  // trade half of the full size, rounded down (after the firm and user caps). If half rounds to 0,
+  // the existing zero-size rule applies: zero contracts is never a trade, so the status is LOCK.
+  out.fullQty = out.qty;
+  if (room < +a.dd * 0.4 || pnl < 0) {
+    var half = Math.floor(out.qty / 2);
+    var why = room < +a.dd * 0.4 ? 'room above the floor is under 40% of the max drawdown' : 'today’s P&L is negative';
+    out.qty = Math.max(0, half);
+    if (half === 0) { out.notes.push('Reduce: ' + why + '. Half of ' + out.fullQty + ' rounds to 0, so no trade on this account today.'); out.status = 'LOCK'; return out; }
+    out.notes.push('Reduce: ' + why + '. Half size: ' + out.fullQty + ' → ' + half + '.');
+    out.status = 'REDUCE';
+    return out;
+  }
+  out.status = 'TRADE';
+  return out;
+}
+
+
+// ---- Pro: payout eligibility (pure, deterministic, no network) ----
+// tqPayout(account, rules, history)
+//   account: { start, balance, dd, size, phase }   size = the plan's account size (e.g. 50000)
+//   rules:   one ruleset from payout_rules.json (or null when none is verified)
+//   history: { daily: [P&L per day this cycle] (optional; overrides the counts below),
+//              winDays, tradingDays, cycleProfit, largestDay, payoutsTaken, daysSinceFirstTrade, payoutsThisMonth }
+// Returns { status: 'ELIGIBLE'|'NOT_YET'|'UNVERIFIED', paths: [{ name, status, reqs: [{ type, label, status, need, src }] }], derived, notes }
+// Requirement status: 'met' | 'not_met' | 'missing' (an input is blank) | 'unverified' (firm page did not state it) | 'info'.
+function tqNum(v) { return (v === '' || v == null || (typeof v === 'number' && isNaN(v)) || isNaN(+v)) ? null : +v; }
+function tqMoney(v) { var n = Math.round(v); return (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US'); }
+function tqPctTxt(x) { return (Math.round(x * 10) / 10).toString().replace(/\.0$/, '') + '%'; }
+// Resolve a rule value: number | { '<size>': v } | { first, later } | { n1_3, n4_5 } | { from: 'dd' }. Returns null when not stated.
+function tqVal(v, size, k, acct) {
+  if (v == null) return null;
+  if (typeof v === 'number') return v;
+  if (v.from === 'dd') return tqNum(acct.dd);
+  if (Object.prototype.hasOwnProperty.call(v, 'first')) return tqVal(k === 0 ? v.first : v.later, size, k, acct);
+  if (Object.prototype.hasOwnProperty.call(v, 'n1_3')) return tqVal(k < 3 ? v.n1_3 : v.n4_5, size, k, acct);
+  var key = String(size);
+  return Object.prototype.hasOwnProperty.call(v, key) ? tqVal(v[key], size, k, acct) : null;
+}
+function tqPayoutDerive(h) {
+  h = h || {};
+  var list = Array.isArray(h.daily) ? h.daily.map(tqNum).filter(function (x) { return x !== null; }) : [];
+  if (list.length) {
+    var sum = 0, mx = 0;
+    for (var i = 0; i < list.length; i++) { sum += list[i]; if (list[i] > mx) mx = list[i]; }
+    return { fromList: true, list: list, tradingDays: list.length, cycleProfit: Math.round(sum * 100) / 100, largestDay: mx, winDays: null };
+  }
+  return { fromList: false, list: null, tradingDays: tqNum(h.tradingDays), cycleProfit: tqNum(h.cycleProfit), largestDay: tqNum(h.largestDay), winDays: tqNum(h.winDays) };
+}
+function tqPayoutReq(q, acct, size, d, h, k) {
+  var r = { type: q.type, label: q.label || '', status: 'met', need: '', src: q.src };
+  var miss = function (what) { r.status = 'missing'; r.need = 'Enter ' + what + '.'; return r; };
+  var unv = function (why) { r.status = 'unverified'; r.need = why || 'Check with your firm.'; return r; };
+  var profit = (tqNum(acct.balance) === null || tqNum(acct.start) === null) ? null : tqNum(acct.balance) - tqNum(acct.start);
+  var P = d.cycleProfit, L = d.largestDay;
+  var noSize = 'No figure for a ' + tqMoney(size) + ' account on the firm’s page. Check with your firm.';
+  switch (q.type) {
+    case 'win_days': {
+      var T = tqVal(q.threshold, size, k, acct); r.label = r.label || (q.count + ' winning days of ' + (T == null ? '$?' : tqMoney(T)) + '+ this cycle');
+      if (T == null) return unv(noSize);
+      var w = d.fromList ? d.list.filter(function (x) { return x >= T; }).length : d.winDays;
+      if (w === null) return miss('winning days this cycle (or your daily P&L list)');
+      r.have = w;
+      if (w < q.count) { r.status = 'not_met'; r.need = (q.count - w) + ' more winning day' + (q.count - w === 1 ? '' : 's') + ' of ' + tqMoney(T) + '+ (' + w + ' of ' + q.count + ').'; }
+      else r.need = w + ' of ' + q.count + ' winning days.';
+      return r;
+    }
+    case 'trading_days': {
+      r.label = r.label || (q.count + ' trading days this cycle');
+      if (d.tradingDays === null) return miss('trading days this cycle');
+      if (d.tradingDays < q.count) { r.status = 'not_met'; r.need = (q.count - d.tradingDays) + ' more trading day' + (q.count - d.tradingDays === 1 ? '' : 's') + ' (' + d.tradingDays + ' of ' + q.count + ').'; }
+      else r.need = d.tradingDays + ' of ' + q.count + ' trading days.';
+      return r;
+    }
+    case 'consistency': {
+      r.label = r.label || ('Consistency: largest day ≤ ' + q.pct + '% of profit this cycle');
+      if (P === null) return miss('total profit this cycle');
+      if (L === null) return miss('your largest single day this cycle');
+      if (P <= 0) { r.status = 'not_met'; r.need = 'Profit this cycle is ' + tqMoney(P) + '; it must be above $0 before consistency can pass.'; return r; }
+      var Lp = Math.max(0, L);
+      if (Lp > P) { r.status = 'not_met'; }
+      var ratio = Lp / P * 100; r.ratio = ratio;
+      if (Lp * 100 <= q.pct * P + 1e-9) { r.status = 'met'; r.need = 'Largest day is ' + tqPctTxt(ratio) + ' of profit (limit ' + q.pct + '%).'; return r; }
+      var add = Math.ceil(Lp * 100 / q.pct - P - 1e-7); r.status = 'not_met'; r.add = add;
+      r.need = 'Largest day is ' + tqPctTxt(ratio) + ' of profit; needs ≤' + q.pct + '% — add ' + tqMoney(add) + ' total profit on other days (without a new bigger day).';
+      return r;
+    }
+    case 'cycle_profit_min': {
+      var A = tqVal(q.amount, size, k, acct); r.label = r.label || 'Profit this cycle';
+      if (A == null) return unv(noSize);
+      r.label += ' ≥ ' + tqMoney(A);
+      if (P === null) return miss('total profit this cycle');
+      if (P < A) { r.status = 'not_met'; r.need = 'Add ' + tqMoney(A - P) + ' profit this cycle (' + tqMoney(P) + ' of ' + tqMoney(A) + ').'; }
+      else r.need = tqMoney(P) + ' of ' + tqMoney(A) + '.';
+      return r;
+    }
+    case 'cycle_positive': {
+      r.label = r.label || 'Net profit this cycle above $0';
+      if (P === null) return miss('total profit this cycle');
+      if (!(P > 0)) { r.status = 'not_met'; r.need = 'Profit this cycle is ' + tqMoney(P) + '; it must be above $0.'; }
+      else r.need = 'Profit this cycle ' + tqMoney(P) + '.';
+      return r;
+    }
+    case 'buffer': {
+      var B = tqVal(q.amount, size, k, acct); r.label = (r.label || 'Buffer cleared');
+      if (B == null) return unv(noSize);
+      r.label += ': profit above start ≥ ' + tqMoney(B);
+      if (profit === null) return miss('starting balance and balance');
+      if (profit < B) { r.status = 'not_met'; r.need = 'Add ' + tqMoney(B - profit) + ' (balance must reach ' + tqMoney(+acct.start + B) + '; profit above start now ' + tqMoney(profit) + ').'; }
+      else r.need = 'Profit above start ' + tqMoney(profit) + '.';
+      return r;
+    }
+    case 'withdrawable': {
+      var mn = tqVal(q.min, size, k, acct), cap = q.cap == null ? null : tqVal(q.cap, size, k, acct);
+      if (mn == null || (q.cap != null && cap == null)) return unv(noSize);
+      r.label = r.label || ('Payout request ≥ ' + tqMoney(mn) + (q.basis === 'pct_profit' ? ' (' + q.pct + '% of profit' + (cap != null ? ', max ' + tqMoney(cap) : '') + ')' : ''));
+      if (profit === null) return miss('starting balance and balance');
+      var W;
+      if (q.basis === 'pct_profit') W = Math.max(0, profit) * q.pct / 100;
+      else if (q.basis === 'above_buffer') { var bb = tqVal(q.buffer, size, k, acct); if (bb == null) return unv(noSize); W = profit - bb; }
+      else if (q.basis === 'daily') { var bd = tqVal(q.buffer, size, k, acct); if (bd == null) return unv(noSize); if (P === null) return miss('total profit this cycle'); W = Math.min(profit - bd, (q.mult || 1) * Math.max(0, P)); }
+      else return unv();
+      if (cap != null) W = Math.min(W, cap);
+      W = Math.floor(W * 100) / 100; r.withdrawable = W;
+      if (W < mn) {
+        r.status = 'not_met';
+        if (q.basis === 'pct_profit') r.need = 'Add ' + tqMoney(Math.ceil(mn * 100 / q.pct - Math.max(0, profit))) + ' profit above start (' + q.pct + '% of profit must reach ' + tqMoney(mn) + ').';
+        else if (q.basis === 'above_buffer') r.need = 'Add ' + tqMoney(Math.ceil(mn - W)) + ' profit (need ' + tqMoney(mn) + ' above the buffer).';
+        else r.need = 'Withdrawable now ' + tqMoney(Math.max(0, W)) + '; minimum request ' + tqMoney(mn) + '.';
+      } else r.need = 'Estimated max request ' + tqMoney(W) + ' (before the firm’s split).';
+      return r;
+    }
+    case 'cap_info': {
+      var c2 = tqVal(q.cap, size, k, acct), m2 = tqVal(q.min, size, k, acct);
+      r.status = 'info'; r.label = r.label || 'Payout size';
+      r.need = c2 == null ? 'Maximum not stated for this size.' : 'Minimum ' + tqMoney(m2) + ', maximum ' + tqMoney(c2) + ' for payout #' + (k + 1) + '.';
+      return r;
+    }
+    case 'days_since_first_trade': {
+      r.label = r.label || (q.days + ' days since your first funded trade');
+      var ds = tqNum(h.daysSinceFirstTrade);
+      if (ds === null) return miss('days since your first funded trade');
+      if (ds < q.days) { r.status = 'not_met'; r.need = (q.days - ds) + ' more day' + (q.days - ds === 1 ? '' : 's') + ' (' + ds + ' of ' + q.days + ').'; }
+      else r.need = ds + ' days since first trade.';
+      return r;
+    }
+    case 'max_payouts': {
+      r.label = r.label || ('Up to ' + q.count + ' payouts on this account');
+      if (k >= q.count) { r.status = 'not_met'; r.need = k + ' payouts taken; this account allows ' + q.count + '. Check with your firm about the next stage.'; }
+      else r.need = k + ' of ' + q.count + ' payouts taken.';
+      return r;
+    }
+    case 'max_per_month': {
+      r.label = r.label || ('Up to ' + q.count + ' payouts per month');
+      var pm = tqNum(h.payoutsThisMonth);
+      if (pm === null) return miss('payouts taken this month');
+      if (pm >= q.count) { r.status = 'not_met'; r.need = pm + ' payouts this month; the limit is ' + q.count + '. Wait for next month.'; }
+      else r.need = pm + ' of ' + q.count + ' this month.';
+      return r;
+    }
+    default: return unv(q.label ? 'Not stated on the firm’s page. Check with your firm.' : 'Check with your firm.');
+  }
+}
+function tqPayout(account, rules, history) {
+  var a = account || {}, h = history || {};
+  var out = { status: 'UNVERIFIED', paths: [], derived: null, notes: [] };
+  if (!rules || !rules.paths || !rules.paths.length) { out.notes.push('No verified payout rules for this plan. Check with your firm.'); return out; }
+  var size = tqNum(a.size) || tqNum(a.start);
+  var k = tqNum(h.payoutsTaken); if (k === null || k < 0) k = 0; k = Math.floor(k);
+  var d = tqPayoutDerive(h); out.derived = d;
+  if (rules.sizes && rules.sizes.indexOf(size) < 0) out.notes.push('The firm’s pages give no payout figures for a ' + tqMoney(size) + ' account.');
+  var anyElig = false, anyUnv = false;
+  for (var p = 0; p < rules.paths.length; p++) {
+    var path = rules.paths[p], reqs = [];
+    for (var j = 0; j < path.reqs.length; j++) {
+      var q = path.reqs[j];
+      if (q.when === 'first' && k > 0) continue;
+      if (q.when === 'later' && k === 0) continue;
+      var rr = tqPayoutReq(q, a, size, d, h, k);
+      if (rr.src === 'size') rr.src = rules.srcBySize ? rules.srcBySize[String(size)] : 0;
+      reqs.push(rr);
+    }
+    var bad = reqs.some(function (x) { return x.status === 'not_met' || x.status === 'missing'; });
+    var unv = reqs.some(function (x) { return x.status === 'unverified'; });
+    var ps = bad ? 'NOT_YET' : unv ? 'UNVERIFIED' : 'ELIGIBLE';
+    if (ps === 'ELIGIBLE') anyElig = true; if (ps === 'UNVERIFIED') anyUnv = true;
+    out.paths.push({ name: path.name, status: ps, reqs: reqs });
+  }
+  out.status = anyElig ? 'ELIGIBLE' : anyUnv ? 'UNVERIFIED' : 'NOT_YET';
+  if (a.phase === 'eval') { out.status = 'NOT_YET'; out.notes.unshift('Evaluation account: these are the funded-account payout rules. Payouts start after you are funded.'); }
+  return out;
+}
+
+if (typeof module !== 'undefined') module.exports = { tqPlan: tqPlan, tqFloor: tqFloor, TQ_INSTRUMENTS: TQ_INSTRUMENTS, tqPayout: tqPayout, tqPayoutDerive: tqPayoutDerive, tqVal: tqVal };
+</script>
+<script>
+{
+const PRESETS = [{"id": "alpha-futures-advanced-50k", "name": "Alpha Futures: Advanced 50K", "firm": "Alpha Futures", "plan": "Advanced", "acct": 50000, "ddt": "eod", "dd": 1750, "dl": 0, "tg": 4000, "cr": 40, "lock": null, "automation": "Firm prohibits bots/algos. Signal indicators are allowed only with manual execution.", "source_url": "https://alpha-futures.com/how-it-works", "verified_on": "2026-12-01", "lock_offset": null, "phase": null, "max_minis": null, "max_micros": null, "unverified": [], "preset_note": "Where trailing stops is not confirmed on the firm's page, so the box is unchecked (conservative)."}, {"id": "alpha-futures-standard-50k", "name": "Alpha Futures: Standard 50K", "firm": "Alpha Futures", "plan": "Standard", "acct": 50000, "ddt": "eod", "dd": 2000, "dl": 0, "tg": 3000, "cr": 50, "lock": true, "automation": "Firm prohibits bots/algos. Signal indicators are allowed only with manual execution.", "source_url": "https://alpha-futures.com/how-it-works", "verified_on": "2026-12-01", "lock_offset": null, "phase": null, "max_minis": null, "max_micros": null, "unverified": [], "preset_note": null}, {"id": "alpha-futures-standard-100k", "name": "Alpha Futures: Standard 100K", "firm": "Alpha Futures", "plan": "Standard", "acct": 100000, "ddt": "eod", "dd": 3000, "dl": 0, "tg": 6000, "cr": 50, "lock": true, "automation": "Firm prohibits bots/algos. Signal indicators are allowed only with manual execution.", "source_url": "https://alpha-futures.com/how-it-works", "verified_on": "2026-12-01", "lock_offset": null, "phase": null, "max_minis": null, "max_micros": null, "unverified": [], "preset_note": null}, {"id": "alpha-futures-standard-150k", "name": "Alpha Futures: Standard 150K", "firm": "Alpha Futures", "plan": "Standard", "acct": 150000, "ddt": "eod", "dd": 4500, "dl": 0, "tg": 9000, "cr": 50, "lock": true, "automation": "Firm prohibits bots/algos. Signal indicators are allowed only with manual execution.", "source_url": "https://alpha-futures.com/how-it-works", "verified_on": "2026-12-01", "lock_offset": null, "phase": null, "max_minis": null, "max_micros": null, "unverified": [], "preset_note": null}, {"id": "lucid-trading-luciddirect-25k", "name": "Lucid Trading: LucidDirect 25K", "firm": "Lucid Trading", "plan": "LucidDirect", "acct": 25000, "ddt": "eod", "dd": 1000, "dl": 0, "tg": 1500, "cr": 20, "lock": true, "automation": "Automated systems and trade copiers are permitted; high-frequency trading is prohibited.", "source_url": "https://support.lucidtrading.com/en/articles/12890148-luciddirect-funded-account", "verified_on": "2026-12-02", "lock_offset": 100, "phase": "funded", "max_minis": 2, "max_micros": 20, "unverified": [], "preset_note": "Straight to funded (no evaluation). Max loss is end-of-day trailing and locks at start + $100 once the balance exceeds start + drawdown + $100. No daily loss limit on 25K. Target = first-payout profit goal (later payouts use a lower goal). 20% consistency (largest day ÷ account profit) to request a payout."}, {"id": "lucid-trading-luciddirect-50k", "name": "Lucid Trading: LucidDirect 50K", "firm": "Lucid Trading", "plan": "LucidDirect", "acct": 50000, "ddt": "eod", "dd": 2000, "dl": 1200, "tg": 3000, "cr": 20, "lock": true, "automation": "Automated systems and trade copiers are permitted; high-frequency trading is prohibited.", "source_url": "https://support.lucidtrading.com/en/articles/12890148-luciddirect-funded-account", "verified_on": "2026-12-02", "lock_offset": 100, "phase": "funded", "max_minis": 4, "max_micros": 40, "unverified": [], "preset_note": "Straight to funded (no evaluation). Max loss is end-of-day trailing and locks at start + $100 once the balance exceeds start + drawdown + $100. Daily limit is the fixed amount until the account closes above the trail balance, then 60% of the highest end-of-day profit: update it yourself then. All Lucid daily limits are soft (no new trades until next session). Target = first-payout profit goal (later payouts use a lower goal). 20% consistency (largest day ÷ account profit) to request a payout."}, {"id": "lucid-trading-luciddirect-100k", "name": "Lucid Trading: LucidDirect 100K", "firm": "Lucid Trading", "plan": "LucidDirect", "acct": 100000, "ddt": "eod", "dd": 3500, "dl": 2100, "tg": 6000, "cr": 20, "lock": true, "automation": "Automated systems and trade copiers are permitted; high-frequency trading is prohibited.", "source_url": "https://support.lucidtrading.com/en/articles/12890148-luciddirect-funded-account", "verified_on": "2026-12-02", "lock_offset": 100, "phase": "funded", "max_minis": 6, "max_micros": 60, "unverified": [], "preset_note": "Straight to funded (no evaluation). Max loss is end-of-day trailing and locks at start + $100 once the balance exceeds start + drawdown + $100. Daily limit is the fixed amount until the account closes above the trail balance, then 60% of the highest end-of-day profit: update it yourself then. All Lucid daily limits are soft (no new trades until next session). Target = first-payout profit goal (later payouts use a lower goal). 20% consistency (largest day ÷ account profit) to request a payout."}, {"id": "lucid-trading-luciddirect-150k", "name": "Lucid Trading: LucidDirect 150K", "firm": "Lucid Trading", "plan": "LucidDirect", "acct": 150000, "ddt": "eod", "dd": 5000, "dl": 3000, "tg": 9000, "cr": 20, "lock": true, "automation": "Automated systems and trade copiers are permitted; high-frequency trading is prohibited.", "source_url": "https://support.lucidtrading.com/en/articles/12890148-luciddirect-funded-account", "verified_on": "2026-12-02", "lock_offset": 100, "phase": "funded", "max_minis": 10, "max_micros": 100, "unverified": [], "preset_note": "Straight to funded (no evaluation). Max loss is end-of-day trailing and locks at start + $100 once the balance exceeds start + drawdown + $100. Daily limit is the fixed amount until the account closes above the trail balance, then 60% of the highest end-of-day profit: update it yourself then. All Lucid daily limits are soft (no new trades until next session). Target = first-payout profit goal (later payouts use a lower goal). 20% consistency (largest day ÷ account profit) to request a payout. Lucid’s older general drawdown and daily-limit articles list $6,000 / $3,600 for 150K; the LucidDirect-specific pages list $5,000 / $3,000, used here (the smaller, safer figures)."}, {"id": "lucid-trading-lucidflex-eval-25k", "name": "Lucid Trading: LucidFlex Evaluation 25K", "firm": "Lucid Trading", "plan": "LucidFlex Evaluation", "acct": 25000, "ddt": "eod", "dd": 1000, "dl": null, "tg": 1250, "cr": 40, "lock": true, "automation": "Automated systems and trade copiers are permitted; high-frequency trading is prohibited.", "source_url": "https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account", "verified_on": "2026-12-02", "lock_offset": 100, "phase": "eval", "max_minis": 2, "max_micros": 20, "unverified": ["dl"], "preset_note": "Max loss is end-of-day trailing and locks at start + $100 once the balance closes above start + drawdown + $100. Consistency 40% (50% if bought as an add-on). Daily loss limit is an optional checkout add-on; its amount is not stated on Lucid’s pages, so enter yours if you bought it."}, {"id": "lucid-trading-lucidflex-eval-50k", "name": "Lucid Trading: LucidFlex Evaluation 50K", "firm": "Lucid Trading", "plan": "LucidFlex Evaluation", "acct": 50000, "ddt": "eod", "dd": 2000, "dl": null, "tg": 3000, "cr": 40, "lock": true, "automation": "Automated systems and trade copiers are permitted; high-frequency trading is prohibited.", "source_url": "https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account", "verified_on": "2026-12-02", "lock_offset": 100, "phase": "eval", "max_minis": 4, "max_micros": 40, "unverified": ["dl"], "preset_note": "Max loss is end-of-day trailing and locks at start + $100 once the balance closes above start + drawdown + $100. Consistency 40% (50% if bought as an add-on). Daily loss limit is an optional checkout add-on; its amount is not stated on Lucid’s pages, so enter yours if you bought it."}, {"id": "lucid-trading-lucidflex-eval-100k", "name": "Lucid Trading: LucidFlex Evaluation 100K", "firm": "Lucid Trading", "plan": "LucidFlex Evaluation", "acct": 100000, "ddt": "eod", "dd": 3000, "dl": null, "tg": 6000, "cr": 40, "lock": true, "automation": "Automated systems and trade copiers are permitted; high-frequency trading is prohibited.", "source_url": "https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account", "verified_on": "2026-12-02", "lock_offset": 100, "phase": "eval", "max_minis": 6, "max_micros": 60, "unverified": ["dl"], "preset_note": "Max loss is end-of-day trailing and locks at start + $100 once the balance closes above start + drawdown + $100. Consistency 40% (50% if bought as an add-on). Daily loss limit is an optional checkout add-on; its amount is not stated on Lucid’s pages, so enter yours if you bought it."}, {"id": "lucid-trading-lucidflex-eval-150k", "name": "Lucid Trading: LucidFlex Evaluation 150K", "firm": "Lucid Trading", "plan": "LucidFlex Evaluation", "acct": 150000, "ddt": "eod", "dd": 4500, "dl": null, "tg": 9000, "cr": 40, "lock": true, "automation": "Automated systems and trade copiers are permitted; high-frequency trading is prohibited.", "source_url": "https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account", "verified_on": "2026-12-02", "lock_offset": 100, "phase": "eval", "max_minis": 10, "max_micros": 100, "unverified": ["dl"], "preset_note": "Max loss is end-of-day trailing and locks at start + $100 once the balance closes above start + drawdown + $100. Consistency 40% (50% if bought as an add-on). Daily loss limit is an optional checkout add-on; its amount is not stated on Lucid’s pages, so enter yours if you bought it."}, {"id": "lucid-trading-lucidflex-funded-25k", "name": "Lucid Trading: LucidFlex Funded 25K", "firm": "Lucid Trading", "plan": "LucidFlex Funded", "acct": 25000, "ddt": "eod", "dd": 1000, "dl": null, "tg": null, "cr": 0, "lock": true, "automation": "Automated systems and trade copiers are permitted; high-frequency trading is prohibited.", "source_url": "https://support.lucidtrading.com/en/articles/12945795-lucidflex-funded-account", "verified_on": "2026-12-02", "lock_offset": 100, "phase": "funded", "max_minis": 2, "max_micros": 20, "unverified": ["dl", "tg"], "preset_note": "Same end-of-day max loss and $100 lock as the evaluation; no consistency percentage on funded. Daily loss limit is optional at purchase and its amount is not stated on Lucid’s pages: enter yours. Payout profit goal not stated on the page read."}, {"id": "lucid-trading-lucidflex-funded-50k", "name": "Lucid Trading: LucidFlex Funded 50K", "firm": "Lucid Trading", "plan": "LucidFlex Funded", "acct": 50000, "ddt": "eod", "dd": 2000, "dl": null, "tg": null, "cr": 0, "lock": true, "automation": "Automated systems and trade copiers are permitted; high-frequency trading is prohibited.", "source_url": "https://support.lucidtrading.com/en/articles/12945795-lucidflex-funded-account", "verified_on": "2026-12-02", "lock_offset": 100, "phase": "funded", "max_minis": 4, "max_micros": 40, "unverified": ["dl", "tg"], "preset_note": "Same end-of-day max loss and $100 lock as the evaluation; no consistency percentage on funded. Daily loss limit is optional at purchase and its amount is not stated on Lucid’s pages: enter yours. Payout profit goal not stated on the page read."}, {"id": "lucid-trading-lucidflex-funded-100k", "name": "Lucid Trading: LucidFlex Funded 100K", "firm": "Lucid Trading", "plan": "LucidFlex Funded", "acct": 100000, "ddt": "eod", "dd": 3000, "dl": null, "tg": null, "cr": 0, "lock": true, "automation": "Automated systems and trade copiers are permitted; high-frequency trading is prohibited.", "source_url": "https://support.lucidtrading.com/en/articles/12945795-lucidflex-funded-account", "verified_on": "2026-12-02", "lock_offset": 100, "phase": "funded", "max_minis": 6, "max_micros": 60, "unverified": ["dl", "tg"], "preset_note": "Same end-of-day max loss and $100 lock as the evaluation; no consistency percentage on funded. Daily loss limit is optional at purchase and its amount is not stated on Lucid’s pages: enter yours. Payout profit goal not stated on the page read."}, {"id": "lucid-trading-lucidflex-funded-150k", "name": "Lucid Trading: LucidFlex Funded 150K", "firm": "Lucid Trading", "plan": "LucidFlex Funded", "acct": 150000, "ddt": "eod", "dd": 4500, "dl": null, "tg": null, "cr": 0, "lock": true, "automation": "Automated systems and trade copiers are permitted; high-frequency trading is prohibited.", "source_url": "https://support.lucidtrading.com/en/articles/12945795-lucidflex-funded-account", "verified_on": "2026-12-02", "lock_offset": 100, "phase": "funded", "max_minis": 10, "max_micros": 100, "unverified": ["dl", "tg"], "preset_note": "Same end-of-day max loss and $100 lock as the evaluation; no consistency percentage on funded. Daily loss limit is optional at purchase and its amount is not stated on Lucid’s pages: enter yours. Payout profit goal not stated on the page read."}, {"id": "my-funded-futures-builder-25k", "name": "My Funded Futures: Builder 25K", "firm": "My Funded Futures", "plan": "Builder", "acct": 25000, "ddt": "eod", "dd": 1000, "dl": 600, "tg": 1500, "cr": 0, "lock": true, "automation": "Firm allows automated strategies. High-frequency trading is not allowed.", "source_url": "https://myfundedfutures.com/plans/builder", "verified_on": "2026-12-01", "lock_offset": 100, "phase": null, "max_minis": null, "max_micros": null, "unverified": [], "preset_note": "Trailing locks at start + $100; the planner rounds this to the starting balance. Daily limit is a soft pause."}, {"id": "my-funded-futures-builder-50k", "name": "My Funded Futures: Builder 50K", "firm": "My Funded Futures", "plan": "Builder", "acct": 50000, "ddt": "eod", "dd": 2000, "dl": 1000, "tg": 3000, "cr": 0, "lock": true, "automation": "Firm allows automated strategies. High-frequency trading is not allowed.", "source_url": "https://help.myfundedfutures.com/en/articles/14290805-builder-plan-50k-a-comprehensive-guide", "verified_on": "2026-12-01", "lock_offset": 100, "phase": null, "max_minis": null, "max_micros": null, "unverified": [], "preset_note": "Trailing locks at start + $100; the planner rounds this to the starting balance. Daily limit is a soft pause."}, {"id": "my-funded-futures-builder-100k", "name": "My Funded Futures: Builder 100K", "firm": "My Funded Futures", "plan": "Builder", "acct": 100000, "ddt": "eod", "dd": 3000, "dl": 1750, "tg": 6000, "cr": 0, "lock": true, "automation": "Firm allows automated strategies. High-frequency trading is not allowed.", "source_url": "https://myfundedfutures.com/plans/builder", "verified_on": "2026-12-01", "lock_offset": 100, "phase": null, "max_minis": null, "max_micros": null, "unverified": [], "preset_note": "Trailing locks at start + $100; the planner rounds this to the starting balance. Daily limit is a soft pause."}, {"id": "my-funded-futures-builder-150k", "name": "My Funded Futures: Builder 150K", "firm": "My Funded Futures", "plan": "Builder", "acct": 150000, "ddt": "eod", "dd": 4500, "dl": 2500, "tg": 9000, "cr": 0, "lock": true, "automation": "Firm allows automated strategies. High-frequency trading is not allowed.", "source_url": "https://myfundedfutures.com/plans/builder", "verified_on": "2026-12-01", "lock_offset": 100, "phase": null, "max_minis": null, "max_micros": null, "unverified": [], "preset_note": "Trailing locks at start + $100; the planner rounds this to the starting balance. Daily limit is a soft pause."}, {"id": "my-funded-futures-pro-50k", "name": "My Funded Futures: Pro 50K", "firm": "My Funded Futures", "plan": "Pro", "acct": 50000, "ddt": "eod", "dd": 2000, "dl": 0, "tg": 3000, "cr": 50, "lock": false, "automation": "Firm allows automated strategies. High-frequency trading is not allowed.", "source_url": "https://myfundedfutures.com/plans/pro", "verified_on": "2026-12-01", "lock_offset": null, "phase": null, "max_minis": null, "max_micros": null, "unverified": [], "preset_note": "Trailing locks only after the first funded payout, so it never stops during the evaluation."}, {"id": "my-funded-futures-rapid-25k", "name": "My Funded Futures: Rapid 25K", "firm": "My Funded Futures", "plan": "Rapid", "acct": 25000, "ddt": "eod", "dd": 1000, "dl": 0, "tg": 1500, "cr": 50, "lock": null, "automation": "Firm allows automated strategies. High-frequency trading is not allowed.", "source_url": "https://help.myfundedfutures.com/en/articles/11802636-traders-evaluation-simplified", "verified_on": "2026-12-01", "lock_offset": null, "phase": null, "max_minis": null, "max_micros": null, "unverified": [], "preset_note": "Where trailing stops is not confirmed on the firm's page, so the box is unchecked (conservative)."}, {"id": "my-funded-futures-rapid-50k", "name": "My Funded Futures: Rapid 50K", "firm": "My Funded Futures", "plan": "Rapid", "acct": 50000, "ddt": "eod", "dd": 2000, "dl": 0, "tg": 3000, "cr": 50, "lock": null, "automation": "Firm allows automated strategies. High-frequency trading is not allowed.", "source_url": "https://help.myfundedfutures.com/en/articles/13134709-rapid-plan-50k-a-comprehensive-look", "verified_on": "2026-12-01", "lock_offset": null, "phase": null, "max_minis": null, "max_micros": null, "unverified": [], "preset_note": "Where trailing stops is not confirmed on the firm's page, so the box is unchecked (conservative)."}, {"id": "my-funded-futures-rapid-100k", "name": "My Funded Futures: Rapid 100K", "firm": "My Funded Futures", "plan": "Rapid", "acct": 100000, "ddt": "eod", "dd": 3000, "dl": 0, "tg": 6000, "cr": 50, "lock": null, "automation": "Firm allows automated strategies. High-frequency trading is not allowed.", "source_url": "https://help.myfundedfutures.com/en/articles/11802636-traders-evaluation-simplified", "verified_on": "2026-12-01", "lock_offset": null, "phase": null, "max_minis": null, "max_micros": null, "unverified": [], "preset_note": "Where trailing stops is not confirmed on the firm's page, so the box is unchecked (conservative)."}, {"id": "my-funded-futures-rapid-150k", "name": "My Funded Futures: Rapid 150K", "firm": "My Funded Futures", "plan": "Rapid", "acct": 150000, "ddt": "eod", "dd": 4500, "dl": 0, "tg": 9000, "cr": 50, "lock": null, "automation": "Firm allows automated strategies. High-frequency trading is not allowed.", "source_url": "https://help.myfundedfutures.com/en/articles/11802636-traders-evaluation-simplified", "verified_on": "2026-12-01", "lock_offset": null, "phase": null, "max_minis": null, "max_micros": null, "unverified": [], "preset_note": "Where trailing stops is not confirmed on the firm's page, so the box is unchecked (conservative)."}, {"id": "take-profit-trader-classic-25k", "name": "Take Profit Trader: Classic 25K", "firm": "Take Profit Trader", "plan": "Classic", "acct": 25000, "ddt": "eod", "dd": 1000, "dl": 0, "tg": 1500, "cr": 50, "lock": null, "automation": "Firm prohibits bots/algos on all account types.", "source_url": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866438124957-Classic-Plan-Overview-Specifications", "verified_on": "2026-12-01", "lock_offset": null, "phase": null, "max_minis": null, "max_micros": null, "unverified": [], "preset_note": "Where trailing stops is not confirmed on the firm's page, so the box is unchecked (conservative)."}, {"id": "take-profit-trader-classic-50k", "name": "Take Profit Trader: Classic 50K", "firm": "Take Profit Trader", "plan": "Classic", "acct": 50000, "ddt": "eod", "dd": 2000, "dl": 0, "tg": 3000, "cr": 50, "lock": null, "automation": "Firm prohibits bots/algos on all account types.", "source_url": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866438124957-Classic-Plan-Overview-Specifications", "verified_on": "2026-12-01", "lock_offset": null, "phase": null, "max_minis": null, "max_micros": null, "unverified": [], "preset_note": "Where trailing stops is not confirmed on the firm's page, so the box is unchecked (conservative)."}, {"id": "take-profit-trader-classic-150k", "name": "Take Profit Trader: Classic 150K", "firm": "Take Profit Trader", "plan": "Classic", "acct": 150000, "ddt": "eod", "dd": 4500, "dl": 0, "tg": 9000, "cr": 50, "lock": null, "automation": "Firm prohibits bots/algos on all account types.", "source_url": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866438124957-Classic-Plan-Overview-Specifications", "verified_on": "2026-12-01", "lock_offset": null, "phase": null, "max_minis": null, "max_micros": null, "unverified": [], "preset_note": "Where trailing stops is not confirmed on the firm's page, so the box is unchecked (conservative)."}, {"id": "topstep-trading-combine-50k", "name": "Topstep: Trading Combine 50K", "firm": "Topstep", "plan": "Trading Combine", "acct": 50000, "ddt": "eod", "dd": 2000, "dl": 1000, "tg": 3000, "cr": 55, "lock": true, "automation": "Firm allows automated strategies. New accounts run on TopstepX, not NinjaTrader 8.", "source_url": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters", "verified_on": "2026-12-01", "lock_offset": null, "phase": null, "max_minis": null, "max_micros": null, "unverified": [], "preset_note": "Daily loss limit is optional at checkout; set it to 0 if you did not choose one. Consistency is 55% of the profit target."}, {"id": "topstep-trading-combine-100k", "name": "Topstep: Trading Combine 100K", "firm": "Topstep", "plan": "Trading Combine", "acct": 100000, "ddt": "eod", "dd": 3000, "dl": 2000, "tg": 6000, "cr": 55, "lock": true, "automation": "Firm allows automated strategies. New accounts run on TopstepX, not NinjaTrader 8.", "source_url": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters", "verified_on": "2026-12-01", "lock_offset": null, "phase": null, "max_minis": null, "max_micros": null, "unverified": [], "preset_note": "Daily loss limit is optional at checkout; set it to 0 if you did not choose one. Consistency is 55% of the profit target."}, {"id": "topstep-trading-combine-150k", "name": "Topstep: Trading Combine 150K", "firm": "Topstep", "plan": "Trading Combine", "acct": 150000, "ddt": "eod", "dd": 4500, "dl": 3000, "tg": 9000, "cr": 55, "lock": true, "automation": "Firm allows automated strategies. New accounts run on TopstepX, not NinjaTrader 8.", "source_url": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters", "verified_on": "2026-12-01", "lock_offset": null, "phase": null, "max_minis": null, "max_micros": null, "unverified": [], "preset_note": "Daily loss limit is optional at checkout; set it to 0 if you did not choose one. Consistency is 55% of the profit target."}, {"id": "tradeify-select-25k", "name": "Tradeify: Select 25K", "firm": "Tradeify", "plan": "Select", "acct": 25000, "ddt": "eod", "dd": 1000, "dl": 0, "tg": 1500, "cr": 40, "lock": null, "automation": "Firm allows bots only with conditions: sole ownership, Tradeify-only use, no HFT.", "source_url": "https://tradeify.co/select-plan", "verified_on": "2026-12-01", "lock_offset": null, "phase": null, "max_minis": null, "max_micros": null, "unverified": [], "preset_note": "Where trailing stops is not confirmed on the firm's page, so the box is unchecked (conservative)."}, {"id": "tradeify-select-50k", "name": "Tradeify: Select 50K", "firm": "Tradeify", "plan": "Select", "acct": 50000, "ddt": "eod", "dd": 2000, "dl": 0, "tg": 3000, "cr": 40, "lock": null, "automation": "Firm allows bots only with conditions: sole ownership, Tradeify-only use, no HFT.", "source_url": "https://tradeify.co/select-plan", "verified_on": "2026-12-01", "lock_offset": null, "phase": null, "max_minis": null, "max_micros": null, "unverified": [], "preset_note": "Where trailing stops is not confirmed on the firm's page, so the box is unchecked (conservative)."}, {"id": "tradeify-select-150k", "name": "Tradeify: Select 150K", "firm": "Tradeify", "plan": "Select", "acct": 150000, "ddt": "eod", "dd": 4500, "dl": 0, "tg": 9000, "cr": 40, "lock": null, "automation": "Firm allows bots only with conditions: sole ownership, Tradeify-only use, no HFT.", "source_url": "https://tradeify.co/select-plan", "verified_on": "2026-12-01", "lock_offset": null, "phase": null, "max_minis": null, "max_micros": null, "unverified": [], "preset_note": "Where trailing stops is not confirmed on the firm's page, so the box is unchecked (conservative)."}];
+const RULES = [{"id": "alpha", "name": "Alpha Futures", "auto": "prohibited", "auto_note": "Bots and full automation are prohibited on all account types."}, {"id": "apex", "name": "Apex Trader Funding", "auto": "prohibited", "auto_note": "Automation and algorithm use are prohibited."}, {"id": "lucid", "name": "Lucid Trading", "auto": "allowed", "auto_note": "Automated systems and trade copiers are permitted; high-frequency trading is prohibited."}, {"id": "mff", "name": "My Funded Futures", "auto": "allowed", "auto_note": "Automated strategies are allowed; high-frequency trading is not."}, {"id": "tpt", "name": "Take Profit Trader", "auto": "prohibited", "auto_note": "Bots, algos and automated execution are not permitted on any account."}, {"id": "topstep", "name": "Topstep", "auto": "allowed", "auto_note": "Automated strategies are allowed in the Trading Combine and funded accounts."}, {"id": "tradeify", "name": "Tradeify", "auto": "conditional", "auto_note": "Bots are allowed only if you are the sole owner, use them only at Tradeify, and they are not HFT."}];
+const PAYOUT = {"_comment": "Morning Plan Pro payout-eligibility rules. Copied ONLY from each firm's own help center on date_checked. Values keyed by account size ('25000') apply to that size only; a size with no figure on the firm's page is missing and shown as 'Check with your firm'. {first, later} = first payout vs later payouts. {from:'dd'} = equal to the account's max drawdown. Requirement type 'unverified' = something the page did not state that matters for eligibility. Nothing here is copied from one firm to another.", "date_checked": "2026-12-02", "rulesets": [{"id": "lucid-lucidflex-funded", "firm": "Lucid Trading", "name": "LucidFlex Funded", "presets": ["lucid-trading-lucidflex-eval-25k", "lucid-trading-lucidflex-eval-50k", "lucid-trading-lucidflex-eval-100k", "lucid-trading-lucidflex-eval-150k", "lucid-trading-lucidflex-funded-25k", "lucid-trading-lucidflex-funded-50k", "lucid-trading-lucidflex-funded-100k", "lucid-trading-lucidflex-funded-150k"], "sizes": [25000, 50000, 100000, 150000], "sources": [{"url": "https://support.lucidtrading.com/en/articles/12945796-lucidflex-payouts", "title": "LucidFlex Payouts", "page_date": "2026-07-28", "checked": "2026-12-02"}, {"url": "https://support.lucidtrading.com/en/articles/12945795-lucidflex-funded-account", "title": "LucidFlex Funded Account", "page_date": "2026-10-13", "checked": "2026-12-02"}], "paths": [{"name": "LucidFlex payout", "reqs": [{"type": "win_days", "count": 5, "threshold": {"25000": 100, "50000": 150, "100000": 200, "150000": 250}, "src": 0}, {"type": "cycle_positive", "src": 0, "label": "Positive net profit this payout cycle"}, {"type": "withdrawable", "basis": "pct_profit", "pct": 50, "min": 500, "cap": {"25000": 1000, "50000": 2000, "100000": 2500, "150000": 3000}, "src": 0}, {"type": "max_payouts", "count": 5, "src": 0, "label": "Up to 5 payouts per LucidFlex account, then moved live"}]}], "notes": ["No consistency rule on LucidFlex funded accounts (Lucid's funded-account page).", "No buffer balance has to be kept. A trade before the payout is processed that drops the balance below the required amount can get the request denied.", "Lucid's text says 50% of the account balance; its table says 50% of profit. The app uses the smaller: 50% of profit above the starting balance.", "Profit split 90/10. Requests are final once submitted. You must not have broken any trading rule."]}, {"id": "lucid-luciddirect", "firm": "Lucid Trading", "name": "LucidDirect", "presets": ["lucid-trading-luciddirect-25k", "lucid-trading-luciddirect-50k", "lucid-trading-luciddirect-100k", "lucid-trading-luciddirect-150k"], "sizes": [25000, 50000, 100000, 150000], "sources": [{"url": "https://support.lucidtrading.com/en/articles/12890164-luciddirect-payout-objectives", "title": "LucidDirect Payout Objectives", "page_date": "2026-08-26", "checked": "2026-12-02"}, {"url": "https://support.lucidtrading.com/en/articles/12890178-luciddirect-consistency-percentage", "title": "LucidDirect Consistency Percentage", "page_date": null, "checked": "2026-12-02"}], "paths": [{"name": "LucidDirect payout", "reqs": [{"type": "cycle_profit_min", "amount": {"25000": {"first": 1500, "later": 1250}, "50000": {"first": 3000, "later": 2500}, "100000": {"first": 6000, "later": 3500}, "150000": {"first": 9000, "later": 4500}}, "src": 0, "label": "Payout profit goal this cycle"}, {"type": "consistency", "pct": 20, "src": 1}, {"type": "cap_info", "cap": {"25000": {"n1_3": 1000, "n4_5": 1000}, "50000": {"n1_3": 2000, "n4_5": 2500}, "100000": {"n1_3": 2500, "n4_5": 3000}, "150000": {"n1_3": 3000, "n4_5": 3500}}, "min": 500, "src": 0, "label": "Payout size: minimum $500, maximum by payout number"}]}], "notes": ["Consistency: largest single-day profit ÷ profit this payout cycle must be 20% or less. It resets after each payout and no longer applies once moved live.", "Maximum payout: payouts 1–3 use the first figure, payouts 4–5 the second (Lucid's Payout Objectives table). Lucid's LucidDirect Funded Account page also says 'No simulated payout caps'; the app shows the table caps, which are smaller.", "Lucid states no minimum number of trading or winning days and no buffer for LucidDirect payouts.", "If a trade before processing drops you below the profit goal, the request may be denied. Profit split 90/10."]}, {"id": "mff-rapid", "firm": "My Funded Futures", "name": "MFF Rapid (Sim Funded)", "presets": ["my-funded-futures-rapid-25k", "my-funded-futures-rapid-50k", "my-funded-futures-rapid-100k", "my-funded-futures-rapid-150k"], "sizes": [25000, 50000, 100000, 150000], "sources": [{"url": "https://help.myfundedfutures.com/en/articles/14116402-rapid-plan-25k-a-comprehensive-look", "title": "Rapid Plan 25k – A Comprehensive Look", "page_date": "2026-08-14", "checked": "2026-12-02"}, {"url": "https://help.myfundedfutures.com/en/articles/13134709-rapid-plan-50k-a-comprehensive-look", "title": "Rapid Plan 50k – A Comprehensive Look", "page_date": "2026-08-24", "checked": "2026-12-02"}, {"url": "https://help.myfundedfutures.com/en/articles/13286542-rapid-plan-100k-a-comprehensive-look", "title": "Rapid Plan 100k – A Comprehensive Look", "page_date": "2026-07-01", "checked": "2026-12-02"}, {"url": "https://help.myfundedfutures.com/en/articles/13286582-rapid-plan-150k-a-comprehensive-look", "title": "Rapid Plan 150k – A Comprehensive Look", "page_date": "2026-07-01", "checked": "2026-12-02"}, {"url": "https://help.myfundedfutures.com/en/articles/13745661-payout-policy-overview-best-and-fastest-prop-firm-payouts", "title": "Payout Policy Overview", "page_date": null, "checked": "2026-12-02"}], "srcBySize": {"25000": 0, "50000": 1, "100000": 2, "150000": 3}, "paths": [{"name": "Rapid daily payout", "reqs": [{"type": "buffer", "amount": {"25000": 1100, "50000": 2100, "100000": 3100, "150000": 4600}, "src": "size", "label": "Realized profit buffer cleared"}, {"type": "withdrawable", "basis": "above_buffer", "buffer": {"25000": 1100, "50000": 2100, "100000": 3100, "150000": 4600}, "min": 500, "src": 4, "label": "Minimum withdrawal after the buffer"}, {"type": "days_since_first_trade", "days": 1, "when": "first", "src": "size", "label": "First payout: 24 hours after your first Sim Funded trade"}]}], "notes": ["No consistency rule for Rapid payouts. Payouts can be requested daily (every 24 hours).", "Keep at least $100 in the account at all times. Place at least one trade every 7 calendar days.", "MFF does not state a maximum payout for Rapid. Profit split 90/10."]}, {"id": "mff-builder", "firm": "My Funded Futures", "name": "MFF Builder (Sim Funded)", "presets": ["my-funded-futures-builder-25k", "my-funded-futures-builder-50k", "my-funded-futures-builder-100k", "my-funded-futures-builder-150k"], "sizes": [25000, 50000], "sources": [{"url": "https://help.myfundedfutures.com/en/articles/17036130-builder-plan-25k-dll-plan-a-comprehensive-look", "title": "Builder Plan 25k – A Comprehensive Look", "page_date": null, "checked": "2026-12-02"}, {"url": "https://help.myfundedfutures.com/en/articles/14290805-builder-plan-50k-a-comprehensive-guide", "title": "Builder Plan 50k – A Comprehensive Guide", "page_date": "2026-10-21", "checked": "2026-12-02"}, {"url": "https://help.myfundedfutures.com/en/articles/13745661-payout-policy-overview-best-and-fastest-prop-firm-payouts", "title": "Payout Policy Overview", "page_date": null, "checked": "2026-12-02"}], "srcBySize": {"25000": 0, "50000": 1}, "paths": [{"name": "Builder payout", "reqs": [{"type": "trading_days", "count": 2, "src": "size", "label": "Traded on at least 2 days this cycle"}, {"type": "consistency", "pct": 50, "src": "size"}, {"type": "buffer", "when": "first", "amount": {"25000": 1100, "50000": 2100}, "src": "size", "label": "Buffer cleared (MLL + $100)"}, {"type": "withdrawable", "when": "first", "basis": "above_buffer", "buffer": {"25000": 1100, "50000": 2100}, "min": {"25000": 250, "50000": 500}, "src": "size", "label": "First payout: net profit above the buffer"}, {"type": "cycle_profit_min", "when": "later", "amount": {"25000": 250, "50000": 500}, "src": "size", "label": "Later payouts: net profit since the last payout"}, {"type": "days_since_first_trade", "days": 2, "when": "first", "src": "size", "label": "First payout: 48 hours after your first trade"}, {"type": "max_payouts", "count": 5, "src": "size", "label": "Up to 5 Sim Funded payouts"}]}], "notes": ["Builder 50k buffer is $2,100 with the default drawdown option and $1,600 with the add-on; the app uses $2,100. Edit nothing here: if you bought the add-on, your buffer is lower — check with MFF.", "Maximum payout per cycle: $1,000 (25k), $2,000 (50k). Consistency resets after each approved payout. After the first payout the Max Loss Limit resets to $100.", "MFF's payout overview lists Builder only in 25k and 50k. No Builder 100k/150k payout figures were found on MFF's pages, so those sizes show 'Check with your firm'.", "Profit split 80/20."]}, {"id": "mff-pro", "firm": "My Funded Futures", "name": "MFF Pro (Sim Funded)", "presets": ["my-funded-futures-pro-50k"], "sizes": [50000, 100000, 150000], "sources": [{"url": "https://help.myfundedfutures.com/en/articles/17573707-comprehensive-look-into-redesigned-pro-plan", "title": "Comprehensive Look into Redesigned Pro Plan (effective Nov 23, 2026)", "page_date": null, "checked": "2026-12-02"}], "paths": [{"name": "Pro payout", "reqs": [{"type": "buffer", "amount": {"50000": 2100, "100000": 3100, "150000": 4600}, "src": 0, "label": "Buffer cleared"}, {"type": "days_since_first_trade", "days": 14, "src": 0, "label": "14 calendar days from the day of your first trade"}, {"type": "unverified", "src": 0, "label": "Minimum request $1,000 — MFF does not say whether it must be above the buffer"}]}], "notes": ["No consistency rule on Pro. Maximum $100,000 per user. Profit split 80/20. After the first payout the MLL moves to start + $100 and stays static.", "Conflict: MFF's older Payout Policy Overview says you can withdraw up to 60% of profits before clearing the buffer; the redesigned Pro Plan article (effective Nov 23, 2026) says the buffer must be cleared. The app uses the stricter rule."]}, {"id": "topstep-xfa", "firm": "Topstep", "name": "Topstep Express Funded Account", "presets": ["topstep-trading-combine-50k", "topstep-trading-combine-100k", "topstep-trading-combine-150k"], "sizes": [50000, 100000, 150000], "sources": [{"url": "https://help.topstep.com/en/articles/8284233-topstep-payout-policy", "title": "Topstep Payout Policy", "page_date": null, "checked": "2026-12-02"}], "paths": [{"name": "Standard path", "reqs": [{"type": "win_days", "count": 5, "threshold": 150, "src": 0}, {"type": "cycle_positive", "when": "later", "src": 0, "label": "At least $0.01 net profit since your last payout"}, {"type": "withdrawable", "basis": "pct_profit", "pct": 50, "min": 125, "cap": {"50000": 2000, "100000": 3000, "150000": 5000}, "src": 0}]}, {"name": "Consistency path", "reqs": [{"type": "trading_days", "count": 3, "src": 0, "label": "3 trading days with at least 1 trade each"}, {"type": "consistency", "pct": 40, "src": 0}, {"type": "withdrawable", "basis": "pct_profit", "pct": 50, "min": 125, "cap": {"50000": 3000, "100000": 4000, "150000": 6000}, "src": 0}]}], "notes": ["Eligible on either path. Each day locks at 4:00 PM CT. The day you request a payout does not count toward the next cycle; a request after 5:00 PM CT counts as the next trading day.", "Maximum per request is 50% of the account balance, capped by size. The app applies 50% to your profit above the starting balance, which is never more than Topstep's figure.", "Doubled caps apply to some accounts that added a Daily Loss Limit at Combine checkout (from June 2); the app shows the standard caps.", "After a payout the MLL resets to $0 permanently and the day count restarts."]}, {"id": "tradeify-select-flex", "firm": "Tradeify", "name": "Tradeify Select Flex (funded)", "presets": ["tradeify-select-25k", "tradeify-select-50k", "tradeify-select-150k"], "sizes": [25000, 50000, 100000, 150000], "sources": [{"url": "https://intercom.help/tradeify/en/articles/12853966-select-flex-and-select-daily-payout-policies", "title": "Select Flex and Select Daily Payout Policies", "page_date": null, "checked": "2026-12-02"}], "paths": [{"name": "Select Flex (5-day)", "reqs": [{"type": "win_days", "count": 5, "threshold": {"25000": 100, "50000": 150, "100000": 200, "150000": 250}, "src": 0}, {"type": "cycle_positive", "when": "later", "src": 0, "label": "Positive net profit this cycle (after the first payout)"}, {"type": "withdrawable", "basis": "pct_profit", "pct": 50, "min": 250, "cap": {"25000": 1250, "50000": 2500, "100000": 3500, "150000": 4500}, "src": 0}]}], "notes": ["No consistency rule and no minimum balance on Select Flex. One open payout request at a time.", "Caps shown are for accounts bought on/after Sep 1, 2026 (earlier: 50K $3,000, 100K $4,000, 150K $5,000). The 50% Consistency add-on has lower caps.", "After a payout, profit tracking resets to zero; the drawdown locks at start + $100."]}, {"id": "tradeify-select-daily", "firm": "Tradeify", "name": "Tradeify Select Daily (funded)", "presets": [], "sizes": [25000, 50000, 100000, 150000], "sources": [{"url": "https://intercom.help/tradeify/en/articles/12853966-select-flex-and-select-daily-payout-policies", "title": "Select Flex and Select Daily Payout Policies", "page_date": null, "checked": "2026-12-02"}], "paths": [{"name": "Select Daily", "reqs": [{"type": "cycle_positive", "src": 0, "label": "Profit above $0 since the last payout"}, {"type": "withdrawable", "basis": "daily", "buffer": {"25000": 1100, "50000": 2100, "100000": 2600, "150000": 3600}, "mult": 2, "min": 250, "cap": {"25000": 600, "50000": 1250, "100000": 1750, "150000": 2500}, "src": 0, "label": "Withdrawable above the buffer (max 2× cycle profit)"}]}], "notes": ["No consistency rule. You cannot withdraw profit that would bring the balance below the buffer; the app reads the buffer as profit above the starting balance.", "Caps shown are for accounts bought on/after Sep 1, 2026 (earlier: 50K $1,000, 100K $1,500). Next request only after the current one is processed."]}, {"id": "tpt-pro", "firm": "Take Profit Trader", "name": "Take Profit Trader PRO", "presets": ["take-profit-trader-classic-25k", "take-profit-trader-classic-50k", "take-profit-trader-classic-150k"], "sizes": [25000, 50000, 75000, 100000, 150000], "sources": [{"url": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15172219527581-PRO-Account-Profit-Split-Withdrawal-Rules", "title": "PRO Account Profit Split & Withdrawal Rules", "page_date": null, "checked": "2026-12-02"}], "paths": [{"name": "PRO withdrawal", "reqs": [{"type": "buffer", "amount": {"from": "dd"}, "src": 0, "label": "Buffer reached (buffer = your max drawdown)"}, {"type": "unverified", "src": 0, "label": "Minimum / maximum withdrawal amount — not stated on the page we read"}]}], "notes": ["You can withdraw from day one of the PRO account once the balance is above start + buffer (TPT example: 50K with $2,000 buffer → $52,000). Profit split 80/20.", "Withdrawing inside the buffer is only possible when the account is closed. No consistency or winning-day rule for PRO withdrawals was stated on the page we read."]}, {"id": "alpha-standard", "firm": "Alpha Futures", "name": "Alpha Futures Standard Qualified", "presets": ["alpha-futures-standard-50k", "alpha-futures-standard-100k", "alpha-futures-standard-150k"], "sizes": [50000, 100000, 150000], "sources": [{"url": "https://help.alpha-futures.com/en/articles/9492051-payout-policy", "title": "Payout Policy", "page_date": "2026-07-27", "checked": "2026-12-02"}, {"url": "https://help.alpha-futures.com/en/articles/9492048-consistency-rule", "title": "Consistency Rule", "page_date": null, "checked": "2026-12-02"}, {"url": "https://help.alpha-futures.com/en/articles/11632512-standard-account-overview", "title": "Standard Account Overview", "page_date": "2026-07-27", "checked": "2026-12-02"}], "paths": [{"name": "Standard withdrawal", "reqs": [{"type": "win_days", "count": 5, "threshold": 200, "src": 0}, {"type": "consistency", "pct": 40, "src": 1}, {"type": "withdrawable", "basis": "pct_profit", "pct": 50, "min": 500, "cap": {"50000": 3000, "100000": 4000, "150000": 5000}, "src": 0}, {"type": "max_per_month", "count": 4, "src": 0}]}], "notes": ["Consistency: no single day may be more than 40% of net profit since the last withdrawal request. Breaking it does not breach the account; keep trading until it is met.", "The 5 winning days ($200+) must be accumulated between each withdrawal request. Profit split 90%."]}, {"id": "alpha-advanced", "firm": "Alpha Futures", "name": "Alpha Futures Advanced Qualified", "presets": ["alpha-futures-advanced-50k"], "sizes": [50000, 100000, 150000], "sources": [{"url": "https://help.alpha-futures.com/en/articles/9492051-payout-policy", "title": "Payout Policy", "page_date": "2026-07-27", "checked": "2026-12-02"}, {"url": "https://help.alpha-futures.com/en/articles/11634907-advanced-account-overview", "title": "Advanced Account Overview", "page_date": "2026-07-22", "checked": "2026-12-02"}], "paths": [{"name": "Advanced withdrawal", "reqs": [{"type": "win_days", "count": 5, "threshold": 200, "src": 0}, {"type": "withdrawable", "basis": "pct_profit", "pct": 50, "min": 1000, "cap": 15000, "src": 0}, {"type": "max_per_month", "count": 4, "src": 0}]}], "notes": ["No consistency rule on Advanced Qualified accounts (40% applies to the evaluation only). Profit split 90%."]}]};
+const LICENSE = "TradeQuant Morning Plan v1.1 - Single-User License\nCopyright (c) 2026 TradeQuant Futures. All rights reserved.\n\n1. License. When you buy TradeQuant Morning Plan you receive a personal,\n   non-exclusive, non-transferable license for ONE person to use the file on\n   devices that person owns or controls.\n\n2. No redistribution. You may not share, resell, sublicense, upload, post,\n   publish or give away the file, or any copy or modified version of it, to\n   anyone else, in whole or in part. Teams, communities and firms need a\n   license for each user.\n\n3. Educational and planning tool only. Morning Plan is arithmetic on the\n   numbers you type in. It does not connect to any broker, platform or prop\n   firm, does not read your account and does not place or manage trades.\n\n4. Not financial advice. Nothing in the file is investment, financial, tax or\n   trading advice, or a recommendation to buy or sell any instrument. You alone\n   decide whether and how to trade. Futures trading involves substantial risk of\n   loss and is not suitable for everyone. Past results do not guarantee future\n   results.\n\n5. Firm rules can change. Firm presets were copied from each firm's own pages\n   on the date shown next to each preset. Firms change their rules without\n   notice. Items marked \"Not verified\" were not stated on the pages we read.\n   Always confirm the current rules on your firm's own pages before trading.\n\n6. No warranty. The file is provided \"AS IS\", without warranty of any kind,\n   express or implied, including merchantability, fitness for a particular\n   purpose, accuracy and non-infringement.\n\n7. Limitation of liability. To the maximum extent permitted by law, TradeQuant\n   Futures is not liable for any trading losses, account breaches, lost\n   profits, evaluation or reset fees, or any direct, indirect, incidental or\n   consequential damages arising from use of, or inability to use, the file.\n\n8. Your data. Everything you enter is saved only in your own browser\n   (localStorage). The file makes no network requests with your data.\n\n9. Termination. This license ends automatically if you break these terms. You\n   must then delete all copies of the file.\n\nBy opening or using the file you accept these terms.\n";
+const KEY = 'tq-morning-plan-pro-v1', KEY_V1 = 'tq-morning-plan-v1', CKEY = 'tq-morning-plan-pro-checklist';
+const DEF_S = { instrument: 'MNQ', stopTicks: 80, tradesPerDay: 2, dailyPct: 30, buffer: 200, commission: 1.0, slippage: 2, userMax: 0 };
+const blankAcct = () => ({ id: Math.random().toString(36).slice(2, 9), nick: '', preset: '', phase: 'eval', start: 50000, balance: 50000, peak: 50000, pnlToday: 0, dd: 2000, ddt: 'eod', dl: 0, tg: 3000, cr: 0, lock: true, lockAt: '', maxMinis: 4, maxMicros: 40, automated: false, autoProhibited: false, src: '', verified: '', autoNote: '', size: 50000, payRule: '', pay: blankPay() });
+function blankPay() { return { daily: '', winDays: '', tradingDays: '', cycleProfit: '', largestDay: '', payoutsTaken: 0, daysSinceFirstTrade: '', payoutsThisMonth: '' }; }
+let st;
+try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) { st = null; }
+// First Pro run: bring over accounts saved by Morning Plan v1.1 in this browser (read only; v1.1 data is not changed).
+if (!st) { try { const v1 = JSON.parse(localStorage.getItem(KEY_V1)); if (v1 && v1.accts && v1.accts.length && !v1.example) { st = v1; st.imported = true; } } catch (e) {} }
+if (st && st.accts) st.accts.forEach(a => { if (!a.pay) a.pay = blankPay(); if (a.size == null) { const p = PRESETS.find(x => x.id === a.preset); a.size = p ? p.acct : a.start; } if (a.payRule == null || a.payRule === '') a.payRule = defaultRule(a.preset); });
+if (!st || !st.accts) {
+  st = { s: Object.assign({}, DEF_S), accts: [] };
+  const ex = [['my-funded-futures-rapid-50k', 'Example · MFF Rapid', 51050, 51300], ['tradeify-select-50k', 'Example · Tradeify Select', 50420, 50900], ['topstep-trading-combine-50k', 'Example · Topstep', 48700, 50000]];
+  ex.forEach(([pid, nick, bal, peak]) => { const p = PRESETS.find(x => x.id === pid) || PRESETS[0]; const a = fromPreset(blankAcct(), p.id); a.nick = nick; a.balance = bal; a.peak = peak; st.accts.push(a); });
+  { const a = fromPreset(blankAcct(), 'lucid-trading-luciddirect-50k'); a.nick = 'Example · LucidDirect funded'; a.phase = 'funded'; a.balance = 52700; a.peak = 52700; a.pay.daily = '650 400 520 380 450 300'; st.accts.push(a); }
+  st.example = true;
+}
+function defaultRule(presetId) { const r = PAYOUT.rulesets.find(x => x.presets.indexOf(presetId) >= 0); return r ? r.id : ''; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function money(v) { return v == null || isNaN(v) ? '—' : '$' + Math.round(v).toLocaleString('en-US'); }
+function fromPreset(a, id) {
+  const p = PRESETS.find(x => x.id === id); a.preset = id; if (!p) return a;
+  a.size = p.acct; a.payRule = defaultRule(id);
+  Object.assign(a, { start: p.acct, dd: p.dd, ddt: p.ddt, dl: p.dl || 0, tg: p.tg == null ? '' : p.tg, cr: p.cr || 0, lock: !!p.lock, lockAt: p.lock_offset != null ? p.acct + p.lock_offset : '', src: p.source_url, verified: p.verified_on, unverified: (p.unverified || []).slice(), presetNote: p.preset_note || '' });
+  if (p.phase) a.phase = p.phase;
+  if (p.max_minis != null) a.maxMinis = p.max_minis;
+  if (p.max_micros != null) a.maxMicros = p.max_micros;
+  const r = RULES.find(x => x.name.toLowerCase() === p.firm.toLowerCase()) || RULES.find(x => p.firm.toLowerCase().indexOf(x.name.toLowerCase().split(' ')[0]) === 0);
+  a.autoProhibited = !!(r && r.auto === 'prohibited'); a.autoConditional = !!(r && r.auto === 'conditional'); a.autoNote = r ? (r.auto_note || '') : (p.automation || '');
+  if (!a.balance || a.balance === 50000) { a.balance = p.acct; a.peak = p.acct; }
+  return a;
+}
+const PEAK_LABEL = { intraday: 'Peak: highest intraday equity $', eod: 'Peak: highest end-of-day balance $', static: 'Peak balance $ (not used: static)' };
+const PEAK_HELP = {
+  intraday: 'Intraday-trailing plan: Peak must be the HIGHEST INTRADAY EQUITY the account has ever reached, including open profit at its high, not the closing balance. Typing the closing balance puts the floor too low and overstates your room.',
+  eod: 'End-of-day trailing plan: Peak is the highest END-OF-DAY (closing) balance the account has ever had. Intraday highs do not count.',
+  static: 'Static drawdown: the floor never moves, so Peak is not used.'
+};
+const FIELD_NAME = { dl: 'daily loss limit', tg: 'profit target', cr: 'consistency %', lock: 'where trailing stops', dd: 'max drawdown' };
+function staleNote(a) { const p = PRESETS.find(x => x.id === a.preset); return p && a.verified && p.verified_on !== a.verified ? `<div class="nv">This preset was re-verified on ${esc(p.verified_on)}. Pick it again to load the current rules.</div>` : ''; }
+function nv(v, fmt) { return v == null ? '<span class="nv">Not verified</span>' : fmt(v); }
+const $ = s => document.querySelector(s);
+const INS = Object.keys(TQ_INSTRUMENTS);
+$('#instrument').innerHTML = INS.map(i => `<option>${i}</option>`).join('');
+Object.keys(DEF_S).forEach(k => { const el = $('#' + k); el.value = st.s[k]; el.addEventListener('input', () => { st.s[k] = el.type === 'number' ? (el.value === '' ? '' : +el.value) : el.value; save(); drawPlan(); }); });
+$('#date').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+
+function acctCard(a, i) {
+  const opts = '<option value="">Custom rules</option>' + PRESETS.map(p => `<option value="${esc(p.id)}"${p.id === a.preset ? ' selected' : ''}>${esc(p.name)}</option>`).join('');
+  const f = (k, l, t = 'number', extra = '') => `<label>${l}<input data-i="${i}" data-k="${k}" type="${t}" value="${esc(a[k])}" ${extra}></label>`;
+  return `<div class="card acct"><div class="top"><label>Name<input data-i="${i}" data-k="nick" value="${esc(a.nick)}" placeholder="e.g. MFF Rapid #2"></label>
+   <label>Firm plan<select data-i="${i}" data-k="preset">${opts}</select></label>
+   <label style="flex:0 0 140px">Phase<select data-i="${i}" data-k="phase"><option value="eval"${a.phase === 'eval' ? ' selected' : ''}>Evaluation</option><option value="funded"${a.phase === 'funded' ? ' selected' : ''}>Funded</option></select></label>
+   <button data-del="${i}" aria-label="Remove account" title="Remove">Remove</button></div>
+   <div class="grid">${f('balance', 'Balance today $')}${f('peak', PEAK_LABEL[a.ddt] || 'Peak balance $')}${f('pnlToday', 'P&amp;L so far today $')}</div>
+   <p class="help">${esc(PEAK_HELP[a.ddt] || PEAK_HELP.eod)}</p>
+   <details><summary>Rules for this account</summary><div class="grid" style="margin-top:10px">
+    ${f('start', 'Starting balance $')}${f('dd', 'Max drawdown $')}
+    <label>Drawdown type<select data-i="${i}" data-k="ddt">${['eod', 'intraday', 'static'].map(t => `<option value="${t}"${a.ddt === t ? ' selected' : ''}>${{ eod: 'End of day trailing', intraday: 'Intraday trailing', static: 'Static' }[t]}</option>`).join('')}</select></label>
+    ${f('dl', 'Daily loss limit $ (0 = none)')}${f('tg', 'Profit target $')}${f('cr', 'Consistency % (0 = none)')}
+    <label class="chk"><input type="checkbox" data-i="${i}" data-k="lock"${a.lock ? ' checked' : ''}> Trail stops</label>${f('lockAt', 'Trail stops at $ (blank = start)')}
+    ${f('maxMinis', 'Max minis')}${f('maxMicros', 'Max micros')}
+    <label class="chk"><input type="checkbox" data-i="${i}" data-k="automated"${a.automated ? ' checked' : ''}> Runs a bot</label>
+   </div></details>
+   ${payBlock(a, i)}
+   ${a.src ? `<div class="src">Firm rules verified on ${esc(a.verified)} · <a href="${esc(a.src)}" target="_blank" rel="noopener">firm page</a>${a.autoNote ? ' · Automation: ' + esc(a.autoNote) : ''}${(a.unverified || []).length ? `<div class="nv">Not verified on the firm’s page: ${esc(a.unverified.map(k => FIELD_NAME[k] || k).join(', '))}. Enter your own value.</div>` : ''}${a.presetNote ? `<div>${esc(a.presetNote)}</div>` : ''}${staleNote(a)}</div>` : '<div class="src">Custom rules — enter them from your firm’s page.</div>'}
+  </div>`;
+}
+// ---------- Pro: payout ----------
+const PST = { ELIGIBLE: 'Eligible', NOT_YET: 'Not yet', UNVERIFIED: 'Check with your firm' };
+const PICON = { met: '✓', not_met: '✗', missing: '?', unverified: '?', info: 'i' };
+function parseDaily(t) { const tok = String(t || '').split(/[\s,;]+/).filter(Boolean); const nums = [], badTok = []; tok.forEach(x => { const v = +x.replace(/^\$/, '').replace(/^\+/, ''); if (x.replace(/^[-+]?\$?/, '') !== '' && !isNaN(v)) nums.push(v); else badTok.push(x); }); return { nums, bad: badTok }; }
+function payCalc(a) {
+  const rules = PAYOUT.rulesets.find(x => x.id === a.payRule) || null;
+  const pd = parseDaily(a.pay.daily);
+  const h = Object.assign({}, a.pay, { daily: pd.nums.length ? pd.nums : null });
+  return { rules, pd, out: tqPayout({ start: a.start, balance: a.balance, dd: a.dd, size: a.size || a.start, phase: a.phase }, rules, h) };
+}
+function firstNeed(out) {
+  if (out.status === 'ELIGIBLE') { const p = out.paths.find(x => x.status === 'ELIGIBLE'); return 'All requirements met' + (out.paths.length > 1 ? ' (' + p.name + ')' : '') + '.'; }
+  if (out.notes.length && /Evaluation account|No verified/.test(out.notes[0])) return out.notes[0];
+  const best = out.paths.slice().sort((x, y) => x.reqs.filter(q => q.status === 'not_met' || q.status === 'missing').length - y.reqs.filter(q => q.status === 'not_met' || q.status === 'missing').length)[0];
+  const q = best && best.reqs.find(q => q.status === 'not_met' || q.status === 'missing') || best && best.reqs.find(q => q.status === 'unverified');
+  return q ? q.need : 'Check with your firm.';
+}
+function srcLine(rules, q) { const s = rules && rules.sources[q.src]; return s ? `<div class="s"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a> · ${s.page_date ? 'page dated ' + esc(s.page_date) + ' · ' : ''}checked ${esc(s.checked)}</div>` : ''; }
+function payResult(a) {
+  const { rules, pd, out } = payCalc(a);
+  const d = out.derived;
+  let h = '';
+  if (pd.nums.length) h += `<div class="pver">Read ${pd.nums.length} day${pd.nums.length === 1 ? '' : 's'}: total ${money(d.cycleProfit)}, largest day ${money(d.largestDay)}. The list is used instead of the boxes below it.${pd.bad.length ? ` <span class="nv">Ignored: ${esc(pd.bad.join(' '))}</span>` : ''}</div>`;
+  else if (pd.bad.length) h += `<div class="pver nv">Could not read: ${esc(pd.bad.join(' '))}</div>`;
+  if (!rules) return h + '<p class="pnotes" style="padding:0">No verified payout rules for this plan. Check with your firm.</p>';
+  out.notes.forEach(n => { h += `<div class="pver nv">${esc(n)}</div>`; });
+  out.paths.forEach(p => {
+    h += (out.paths.length > 1 ? `<div class="pathh">${esc(p.name)} · ${PST[p.status]}</div>` : '') + '<ul class="reqs">' + p.reqs.map(q => `<li><span class="i ${q.status}" aria-label="${q.status}">${PICON[q.status]}</span><div><div>${esc(q.label)}</div><div class="nd">${esc(q.status === 'unverified' && !q.need ? 'Check with your firm.' : q.need)}</div>${srcLine(rules, q)}</div></li>`).join('') + '</ul>';
+  });
+  if (rules.notes && rules.notes.length) h += '<ul class="pnotes">' + rules.notes.map(n => `<li>${esc(n)}</li>`).join('') + '<li>You must also follow every other firm rule; a rule breach can cancel a payout. This status is an estimate from your inputs.</li></ul>';
+  return h;
+}
+function payRowHtml(a) { const { rules, out } = payCalc(a); return `<span class="lbl">Payout</span><span class="st ${out.status}">${PST[out.status]}</span><span class="sum">${esc(firstNeed(out))}</span>${rules ? `<span class="pver" style="flex-basis:100%">${esc(rules.name)} · rules checked ${esc(rules.sources[0].checked)}</span>` : ''}`; }
+function payBlock(a, i) {
+  const fr = a.preset ? (PRESETS.find(x => x.id === a.preset) || {}).firm : '';
+  const opts = '<option value="">None (no rules)</option>' + PAYOUT.rulesets.filter(r => !fr || r.firm === fr || r.id === a.payRule).map(r => `<option value="${esc(r.id)}"${r.id === a.payRule ? ' selected' : ''}>${esc(r.name)}</option>`).join('');
+  const pf = (k, l, ph = '') => `<label>${l}<input data-i="${i}" data-pk="${k}" type="number" inputmode="decimal" value="${esc(a.pay[k])}" placeholder="${ph}"></label>`;
+  return `<div class="payrow" id="payrow-${i}">${payRowHtml(a)}</div>
+   <details class="paydet"><summary>Payout details and inputs</summary>
+    <div class="grid" style="margin-top:10px">
+     <label style="grid-column:1/-1">Payout rules<select data-i="${i}" data-k="payRule">${opts}</select></label>
+     <label style="grid-column:1/-1">Daily P&amp;L this payout cycle (optional; one number per day, separated by spaces or commas, no thousands separators)<textarea data-i="${i}" data-pk="daily" rows="2" placeholder="e.g. 220 -80 310 150 0 260">${esc(a.pay.daily)}</textarea></label>
+     ${pf('winDays', 'Winning days this cycle (at your firm’s threshold)')}${pf('tradingDays', 'Trading days this cycle')}${pf('cycleProfit', 'Total profit this cycle $')}${pf('largestDay', 'Largest single day this cycle $')}
+     ${pf('payoutsTaken', 'Payouts already taken on this account')}${pf('daysSinceFirstTrade', 'Days since first funded trade')}${pf('payoutsThisMonth', 'Payouts taken this month')}
+    </div>
+    <p class="help">Balance and starting balance come from the fields above. The payout cycle starts after your last approved payout (or at the start of the funded account).</p>
+    <div id="payreq-${i}">${payResult(a)}</div>
+   </details>`;
+}
+function drawPayouts() { st.accts.forEach((a, i) => { const r = document.getElementById('payrow-' + i), q = document.getElementById('payreq-' + i); if (r) r.innerHTML = payRowHtml(a); if (q) q.innerHTML = payResult(a); }); }
+function drawRules() {
+  $('#rtab tbody').innerHTML = PAYOUT.rulesets.map(r => `<tr><td>${esc(r.firm)}</td><td>${esc(r.name)}</td><td style="min-width:200px">${r.presets.length ? esc(r.presets.map(id => (PRESETS.find(p => p.id === id) || { name: id }).name.replace(/^[^:]+:\s*/, '')).join(', ')) : 'Choose it in Payout details'}</td><td>${r.sources.map(s => `<div><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a> <span class="mono" style="font-size:12px;color:var(--mute)">${s.page_date ? esc(s.page_date) : 'undated'} · ${esc(s.checked)}</span></div>`).join('')}</td></tr>`).join('');
+}
+// ---------- Pro: pre-session checklist ----------
+const CHECKS = ['Platform connected (data and account feed live)', 'Correct account selected for each strategy', 'Contract matches the plan (MNQ vs NQ, and the front month)', 'Today’s size set per the plan for each account', 'ATM / stop attached to every strategy', 'News and holiday check done (economic calendar, early close)', 'Today’s lockout noted for each account'];
+function todayKey() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+let ck; try { ck = JSON.parse(localStorage.getItem(CKEY)); } catch (e) { ck = null; }
+if (!ck || ck.day !== todayKey() || !Array.isArray(ck.done)) ck = { day: todayKey(), done: CHECKS.map(() => false) };
+function saveCk() { try { localStorage.setItem(CKEY, JSON.stringify(ck)); } catch (e) {} }
+function drawChecklist() {
+  $('#chkl').innerHTML = CHECKS.map((c, j) => `<li><label><input type="checkbox" data-c="${j}"${ck.done[j] ? ' checked' : ''}><span>${esc(c)}</span></label></li>`).join('');
+  const n = ck.done.filter(Boolean).length; $('#chkCount').textContent = n + ' of ' + CHECKS.length + (n === CHECKS.length ? ' · ready' : '');
+}
+$('#chkl').addEventListener('change', e => { const j = e.target.dataset.c; if (j == null) return; if (ck.day !== todayKey()) ck = { day: todayKey(), done: CHECKS.map(() => false) }; ck.done[+j] = e.target.checked; saveCk(); drawChecklist(); });
+$('#chkClear').addEventListener('click', () => { ck = { day: todayKey(), done: CHECKS.map(() => false) }; saveCk(); drawChecklist(); });
+function drawAccts() {
+  $('#accts').innerHTML = st.accts.length ? st.accts.map(acctCard).join('') : '<div class="card empty">No accounts yet. Add your first prop account.</div>';
+}
+function drawPlan() {
+  const tb = $('#plan tbody'); let tq = 0, tl = 0;
+  if (!st.accts.length) { tb.innerHTML = '<tr><td colspan="7" class="empty">Add an account below to see today’s plan.</td></tr>'; return; }
+  tb.innerHTML = st.accts.map(a => {
+    const p = tqPlan(a, st.s); tq += p.qty; tl += p.lockout;
+    return `<tr><td class="name" data-l="Account"><b>${esc(a.nick || 'Account')}</b><div style="font-size:12.5px;color:var(--mute)">${a.phase === 'eval' ? 'Evaluation' : 'Funded'}${a.preset ? ' · ' + esc((PRESETS.find(x => x.id === a.preset) || {}).name || '') : ''}</div>${a.preset && a.verified ? `<div class="ver">Firm rules verified on ${esc(a.verified)}</div>` : `<div class="ver">Custom rules (not from a preset)</div>`}<div style="margin-top:6px"><span class="st ${payCalc(a).out.status}" title="Payout status">Payout: ${PST[payCalc(a).out.status]}</span></div></td>
+     <td data-l="Status"><span class="st ${p.status}">${p.status}</span></td>
+     <td class="n" data-l="Contracts"><span class="big">${p.qty}</span> <span style="color:var(--mute);font-size:13px">${esc(st.s.instrument)}</span></td>
+     <td class="n" data-l="Lockout today"><span class="big">${p.status === 'LOCK' && p.lockout === 0 ? '—' : money(p.lockout)}</span></td>
+     <td class="n" data-l="Risk / trade">${p.riskPerTrade ? money(p.riskPerTrade) : '—'}</td>
+     <td class="n" data-l="Floor">${money(p.floor)}</td>
+     <td class="notes" data-l="Notes">${p.notes.map(n => `<div>${esc(n)}</div>`).join('')}</td></tr>`;
+  }).join('') + `<tr class="tot"><td>Total</td><td></td><td class="n">${tq}</td><td class="n">${money(tl)}</td><td colspan="3" style="font-size:13px;color:var(--mute)">${st.example ? 'Example accounts loaded. Edit or remove them below.' : st.imported ? 'Accounts brought over from Morning Plan v1.1 in this browser.' : ''}</td></tr>`;
+  drawPayouts();
+}
+$('#accts').addEventListener('input', e => {
+  const el = e.target, i = el.dataset.i, k = el.dataset.k; if (i == null) return;
+  const a = st.accts[i]; st.example = false;
+  if (el.dataset.pk) { const pk = el.dataset.pk; a.pay[pk] = pk === 'daily' ? el.value : (el.value === '' ? '' : +el.value); save(); drawPlan(); return; }
+  if (k === 'payRule') { a.payRule = el.value; save(); drawPlan(); return; }
+  if (k === 'preset') { fromPreset(a, el.value); if (!el.value) { a.src = ''; a.autoNote = ''; a.autoProhibited = false; } save(); drawAccts(); drawPlan(); return; }
+  a[k] = el.type === 'checkbox' ? el.checked : (el.type === 'number' ? (el.value === '' ? '' : +el.value) : el.value);
+  save(); drawPlan(); if (k === 'ddt') { drawAccts(); const d = document.querySelector(`#accts select[data-i="${i}"][data-k="ddt"]`); if (d) { d.closest('details').open = true; d.focus(); } }
+});
+$('#accts').addEventListener('click', e => { const d = e.target.dataset.del; if (d == null) return; st.accts.splice(+d, 1); save(); drawAccts(); drawPlan(); });
+$('#add').addEventListener('click', () => { st.accts.push(blankAcct()); st.example = false; save(); drawAccts(); drawPlan(); });
+function planText() {
+  return 'TradeQuant Morning Plan — ' + $('#date').textContent + ' — ' + st.s.instrument + ', ' + st.s.stopTicks + '-tick stop\n' +
+    st.accts.map(a => { const p = tqPlan(a, st.s); return `${a.nick || 'Account'}: ${p.status} · ${p.qty} ${st.s.instrument} · lockout ${money(p.lockout)} · floor ${money(p.floor)} · payout ${PST[payCalc(a).out.status]}`; }).join('\n');
+}
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 1800); }
+$('#copy').addEventListener('click', () => { navigator.clipboard.writeText(planText()).then(() => toast('Plan copied'), () => toast('Copy not allowed here')); });
+$('#csv').addEventListener('click', () => {
+  const rows = [['Account', 'Phase', 'Status', 'Contracts', 'Instrument', 'Lockout', 'Risk per trade', 'Floor', 'Payout', 'Payout next step', 'Notes']].concat(st.accts.map(a => { const p = tqPlan(a, st.s); return [a.nick, a.phase, p.status, p.qty, st.s.instrument, p.lockout, Math.floor(p.riskPerTrade), p.floor, PST[payCalc(a).out.status], firstNeed(payCalc(a).out), p.notes.join(' | ')]; }));
+  const csv = rows.map(r => r.map(v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"').join(',')).join('\n');
+  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'morning-plan.csv'; a.click(); } catch (e) { toast('Download not allowed here'); }
+});
+function drawPresets() {
+  const ddtN = { eod: 'End of day', intraday: 'Intraday', static: 'Static' };
+  $('#ptab tbody').innerHTML = PRESETS.map(p => {
+    const unv = k => (p.unverified || []).indexOf(k) >= 0;
+    const trail = p.ddt === 'static' ? 'n/a' : p.lock == null ? '<span class="nv">Not verified</span>' : !p.lock ? 'Never (keeps trailing)' : p.lock_offset != null ? 'Start + ' + money(p.lock_offset) : 'Start';
+    const dl = unv('dl') || p.dl == null ? '<span class="nv">Not verified</span>' : p.dl > 0 ? money(p.dl) : 'None';
+    const tg = unv('tg') || p.tg == null ? '<span class="nv">Not verified</span>' : money(p.tg);
+    const cr = p.cr == null ? '<span class="nv">Not verified</span>' : p.cr > 0 ? p.cr + '%' : 'None';
+    return `<tr><td>${esc(p.name)}</td><td class="n">${nv(p.dd, money)}</td><td>${esc(ddtN[p.ddt] || p.ddt)}</td><td>${trail}</td><td class="n">${dl}</td><td class="n">${tg}</td><td class="n">${cr}</td><td class="mono">${esc(p.verified_on)}</td><td><a href="${esc(p.source_url)}" target="_blank" rel="noopener">firm page</a></td></tr>`;
+  }).join('');
+}
+$('#lic').textContent = LICENSE;
+drawAccts(); drawPlan(); drawPresets(); drawRules(); drawChecklist();
+}
+</script>
+</body>
+</html>
