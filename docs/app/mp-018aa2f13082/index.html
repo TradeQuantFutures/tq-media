@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Morning Plan · TradeQuant</title>
+<style>
+/* VOICE: a calm trading-desk instrument: exact, quiet, trustworthy.
+   IDEA: the printed morning run-sheet a desk hands each trader before the open.
+   PICTURE: the plan table itself — one row per account, contracts and lockout large.
+   COLOUR and TYPE: TradeQuant ivory/midnight/French blue; Inter Tight + JetBrains Mono numbers.
+   LAYOUT: plan first; accounts and settings below; firm rules with sources. */
+:root{color-scheme:light dark;--bg:light-dark(#FBF9F5,#10172A);--card:light-dark(#FFFDF9,#161F36);--ink:light-dark(#15213B,#EEE9DF);--ink2:light-dark(#4A5163,#C0C4CF);--mute:light-dark(#7C7A78,#9599A6);--line:light-dark(#E5DED2,#2A3452);--fb:#5C7EA8;--ok:#3E8E6A;--rd:#B7832F;--lk:#B5473A}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",Inter,system-ui,sans-serif;overflow-x:clip}
+.mono,td.n{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+.band{padding:clamp(18px,3vw,36px) max(4vw,14px)}
+.in{max-width:1200px;margin:0 auto}
+header .in{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:baseline;justify-content:space-between}
+h1{font-family:"Bodoni Moda",Georgia,serif;font-weight:400;font-size:clamp(30px,4vw,44px);line-height:1.05;margin:4px 0}
+h2{font-size:19px;margin:0 0 12px}
+.k{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--fb)}
+.sub{color:var(--ink2);margin:4px 0 0}
+.date{font-family:"JetBrains Mono",monospace;color:var(--ink2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.plan{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--mute);font-weight:600;white-space:nowrap}
+td.n,th.n{text-align:right;white-space:nowrap}
+.big{font-size:26px;font-weight:500}
+.st{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.06em;border-radius:5px;padding:4px 8px}
+.TRADE{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.REDUCE{background:color-mix(in srgb,var(--rd) 15%,transparent);color:var(--rd)}
+.LOCK{background:color-mix(in srgb,var(--lk) 14%,transparent);color:var(--lk)}
+.notes{font-size:13px;color:var(--ink2);max-width:380px}
+.notes div+div{margin-top:3px}
+.tot td{font-weight:600;border-bottom:0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button,.btn{font:inherit;font-size:15px;font-weight:600;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button.p{background:#15213B;color:#F6F2EA;border-color:#15213B}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--fb);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--ink2)}
+input,select{font:inherit;font-size:16px;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+input[type=checkbox]{width:20px;height:20px}
+.chk{flex-direction:row;align-items:center;gap:8px;padding-top:22px}
+.acct{padding:16px;margin-bottom:12px}
+.acct .top{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}
+.acct .top label{flex:1 1 200px}
+.src{font-size:12.5px;color:var(--mute);margin-top:10px}
+.src a{color:var(--fb)}
+details summary{cursor:pointer;font-size:14px;color:var(--fb);margin-top:6px}
+.empty{padding:28px;text-align:center;color:var(--ink2)}
+.foot{font-size:12.5px;color:var(--mute);line-height:1.6}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#15213B;color:#F6F2EA;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+.cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+@media(max-width:640px){
+ .plan thead{display:none}.plan tr{display:grid;grid-template-columns:1fr 1fr;padding:12px 4px;border-bottom:1px solid var(--line)}
+ .plan td{border:0;padding:4px 10px}.plan td.n{text-align:left}
+ .plan td::before{content:attr(data-l);display:block;font-size:11.5px;color:var(--mute);font-family:"Inter Tight",sans-serif}
+ .plan td.notes,.plan td.name{grid-column:1/-1}.tot{display:none!important}
+}
+@media print{.noprint{display:none!important}body{background:#fff}.card{border:0}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+ <div><div class="k">TradeQuant · The Quant Prop Way</div><h1>Morning Plan</h1><p class="sub">Every account, its own contracts and its own lockout. Decided before the open.</p></div>
+ <div class="date" id="date"></div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="in">
+ <section class="card plan" aria-label="Today’s plan">
+  <table id="plan"><thead><tr><th>Account</th><th>Status</th><th class="n">Contracts</th><th class="n">Lockout today</th><th class="n">Risk / trade</th><th class="n">Floor</th><th>Notes</th></tr></thead><tbody></tbody></table>
+ </section>
+ <div class="bar noprint"><button class="p" id="copy">Copy plan</button><button id="csv">Download CSV</button><button onclick="window.print()">Print</button></div>
+
+ <div class="cols" style="margin-top:28px">
+  <section class="noprint">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0">Accounts</h2><button class="p" id="add">Add account</button></div>
+   <p class="sub" style="font-size:14px;margin:6px 0 14px">Update balance, peak and today’s P&amp;L each morning. Everything is saved in this browser only.</p>
+   <div id="accts"></div>
+  </section>
+  <section class="card noprint" style="padding:18px">
+   <h2>Today’s settings</h2>
+   <div class="grid" style="grid-template-columns:1fr 1fr">
+    <label>Instrument<select id="instrument"></select></label>
+    <label>Stop (ticks)<input id="stopTicks" type="number" min="1" inputmode="numeric"></label>
+    <label>Trades per day<input id="tradesPerDay" type="number" min="1" inputmode="numeric"></label>
+    <label>Daily risk, % of room<input id="dailyPct" type="number" min="1" max="100" inputmode="decimal"></label>
+    <label>Safety buffer $<input id="buffer" type="number" min="0" inputmode="decimal"></label>
+    <label>Your max contracts<input id="userMax" type="number" min="0" inputmode="numeric"></label>
+    <label>Commission $/contract RT<input id="commission" type="number" min="0" step="0.01" inputmode="decimal"></label>
+    <label>Slippage (ticks)<input id="slippage" type="number" min="0" inputmode="numeric"></label>
+   </div>
+   <p class="foot" style="margin-top:12px">Lockout = the smallest of the firm’s daily loss limit and your daily % of the room above the floor (after the buffer). Contracts = lockout ÷ trades per day ÷ risk per contract (stop + slippage + commission), capped by the plan and by you. Zero is a valid answer.</p>
+  </section>
+ </div>
+
+ <p class="foot" style="margin-top:30px">Firm presets are copied from each firm’s own pages, with the verified date shown. Firms change rules, so confirm on the firm’s page before trading. Contract caps are defaults to confirm. This is a planning tool, not financial advice, and it does not place trades. Futures trading involves substantial risk of loss. © TradeQuant Futures.</p>
+</div></main>
+<div class="toast" id="toast"></div>
+<script>// TradeQuant Morning Plan — planning engine (pure functions, no DOM).
+// Same principles as the TradeQuant Risk Engine core: size only from remaining room,
+// zero is a valid answer, losses can never increase size, unknown/invalid inputs => LOCK.
+var TQ_INSTRUMENTS = {
+  MNQ: { tick: 0.5, micro: true }, NQ: { tick: 5, micro: false },
+  MES: { tick: 1.25, micro: true }, ES: { tick: 12.5, micro: false },
+  MYM: { tick: 0.5, micro: true }, YM: { tick: 5, micro: false },
+  MGC: { tick: 1, micro: true }, GC: { tick: 10, micro: false },
+  MCL: { tick: 1, micro: true }, CL: { tick: 10, micro: false }
+};
+
+function tqFloor(a) {
+  var start = +a.start, dd = +a.dd, peak = Math.max(+a.peak || start, start);
+  var floor = (a.ddt === 'static') ? start - dd : peak - dd;
+  if (a.lock && a.ddt !== 'static') { var lockAt = (a.lockAt === '' || a.lockAt == null) ? start : +a.lockAt; if (floor > lockAt) floor = lockAt; }
+  return floor;
+}
+
+function tqPlan(a, s) {
+  var out = { status: 'LOCK', qty: 0, lockout: 0, riskPerTrade: 0, perContract: 0, floor: null, room: 0, profitCap: null, notes: [] };
+  var ins = TQ_INSTRUMENTS[s.instrument];
+  var nums = [a.start, a.dd, a.balance, s.stopTicks, s.tradesPerDay, s.dailyPct, s.buffer, s.commission, s.slippage];
+  for (var i = 0; i < nums.length; i++) { if (nums[i] === '' || nums[i] == null || isNaN(+nums[i])) { out.notes.push('Missing or invalid input — fill every field.'); return out; } }
+  if (!ins) { out.notes.push('Unknown instrument.'); return out; }
+  if (+a.start <= 0 || +a.dd <= 0 || +a.balance <= 0 || +s.stopTicks <= 0 || +s.tradesPerDay < 1 || +s.dailyPct <= 0 || +s.dailyPct > 100 || +s.buffer < 0 || +s.commission < 0 || +s.slippage < 0) { out.notes.push('An input is zero, negative or out of range.'); return out; }
+  if (+a.peak && +a.peak < +a.balance && a.ddt !== 'static') out.notes.push('Peak is below today’s balance — using the balance as the new peak.');
+  var acct = {}; for (var k in a) acct[k] = a[k];
+  if (+acct.peak < +acct.balance) acct.peak = acct.balance;
+
+  var floor = tqFloor(acct); out.floor = floor;
+  var pnl = +(a.pnlToday || 0);
+  var room = +a.balance - floor - (+s.buffer); out.room = room;
+  if (room <= 0) { out.notes.push('At or inside the safety buffer above the drawdown floor. No new trades.'); return out; }
+
+  // Today's lockout: the smallest of the firm daily limit, your daily % of remaining room, and the room itself.
+  var lock = room * (+s.dailyPct) / 100;
+  if (+a.dl > 0 && +a.dl < lock) lock = +a.dl;
+  if (+a.dl > 0) out.notes.push('Firm daily loss limit $' + (+a.dl).toFixed(0) + '.');
+  var left = lock + Math.min(pnl, 0);            // a loss today reduces what's left; a gain never increases it
+  out.lockout = Math.max(0, Math.floor(lock));
+  if (left <= 0) { out.notes.push('Today’s lockout reached. Done for the day.'); return out; }
+
+  var per = (+s.stopTicks + (+s.slippage)) * ins.tick + (+s.commission); out.perContract = per;
+  var rpt = left / Math.max(1, Math.floor(+s.tradesPerDay)); out.riskPerTrade = rpt;
+  var q = Math.floor(rpt / per);
+  var cap = ins.micro ? +(a.maxMicros || 0) : +(a.maxMinis || 0);
+  if (cap > 0 && q > cap) { q = cap; out.notes.push('Capped at the plan’s ' + cap + ' ' + (ins.micro ? 'micros' : 'minis') + '.'); }
+  if (+s.userMax > 0 && q > +s.userMax) { q = +s.userMax; out.notes.push('Capped at your max of ' + s.userMax + '.'); }
+  out.qty = Math.max(0, q);
+
+  if (a.phase === 'eval' && +a.cr > 0 && +a.tg > 0) {
+    out.profitCap = Math.floor(+a.tg * (+a.cr) / 100);
+    out.notes.push('Consistency ' + a.cr + '%: keep any single day under about $' + out.profitCap + ' (check your firm’s exact rule).');
+  }
+  if (a.automated && a.autoProhibited) out.notes.push('Warning: this firm prohibits bots/automation on this account type.');
+  if (a.automated && a.autoConditional) out.notes.push('Check: this firm allows automation only with conditions (e.g. you must own the bot).');
+  if (out.qty === 0) { out.notes.push('One contract would risk $' + per.toFixed(2) + ', more than the $' + Math.floor(rpt) + ' per trade allowed. Size is zero.'); out.status = 'LOCK'; return out; }
+  out.status = (room < +a.dd * 0.4 || pnl < 0) ? 'REDUCE' : 'TRADE';
+  return out;
+}
+
+if (typeof module !== 'undefined') module.exports = { tqPlan: tqPlan, tqFloor: tqFloor, TQ_INSTRUMENTS: TQ_INSTRUMENTS };
+</script>
+<script>
+{
+const PRESETS = [{"id": "alpha-futures-advanced-50k", "name": "Alpha Futures: Advanced 50K", "firm": "Alpha Futures", "plan": "Advanced", "acct": 50000, "ddt": "eod", "dd": 1750, "dl": 0, "tg": 4000, "cr": 40, "lock": null, "automation": "Firm prohibits bots/algos. Signal indicators are allowed only with manual execution.", "source_url": "https://alpha-futures.com/how-it-works", "verified_on": "2026-12-01"}, {"id": "alpha-futures-standard-50k", "name": "Alpha Futures: Standard 50K", "firm": "Alpha Futures", "plan": "Standard", "acct": 50000, "ddt": "eod", "dd": 2000, "dl": 0, "tg": 3000, "cr": 50, "lock": true, "automation": "Firm prohibits bots/algos. Signal indicators are allowed only with manual execution.", "source_url": "https://alpha-futures.com/how-it-works", "verified_on": "2026-12-01"}, {"id": "alpha-futures-standard-100k", "name": "Alpha Futures: Standard 100K", "firm": "Alpha Futures", "plan": "Standard", "acct": 100000, "ddt": "eod", "dd": 3000, "dl": 0, "tg": 6000, "cr": 50, "lock": true, "automation": "Firm prohibits bots/algos. Signal indicators are allowed only with manual execution.", "source_url": "https://alpha-futures.com/how-it-works", "verified_on": "2026-12-01"}, {"id": "alpha-futures-standard-150k", "name": "Alpha Futures: Standard 150K", "firm": "Alpha Futures", "plan": "Standard", "acct": 150000, "ddt": "eod", "dd": 4500, "dl": 0, "tg": 9000, "cr": 50, "lock": true, "automation": "Firm prohibits bots/algos. Signal indicators are allowed only with manual execution.", "source_url": "https://alpha-futures.com/how-it-works", "verified_on": "2026-12-01"}, {"id": "my-funded-futures-builder-25k", "name": "My Funded Futures: Builder 25K", "firm": "My Funded Futures", "plan": "Builder", "acct": 25000, "ddt": "eod", "dd": 1000, "dl": 600, "tg": 1500, "cr": 0, "lock": true, "automation": "Firm allows automated strategies. High-frequency trading is not allowed.", "source_url": "https://myfundedfutures.com/plans/builder", "verified_on": "2026-12-01"}, {"id": "my-funded-futures-builder-50k", "name": "My Funded Futures: Builder 50K", "firm": "My Funded Futures", "plan": "Builder", "acct": 50000, "ddt": "eod", "dd": 2000, "dl": 1000, "tg": 3000, "cr": 0, "lock": true, "automation": "Firm allows automated strategies. High-frequency trading is not allowed.", "source_url": "https://help.myfundedfutures.com/en/articles/14290805-builder-plan-50k-a-comprehensive-guide", "verified_on": "2026-12-01"}, {"id": "my-funded-futures-builder-100k", "name": "My Funded Futures: Builder 100K", "firm": "My Funded Futures", "plan": "Builder", "acct": 100000, "ddt": "eod", "dd": 3000, "dl": 1750, "tg": 6000, "cr": 0, "lock": true, "automation": "Firm allows automated strategies. High-frequency trading is not allowed.", "source_url": "https://myfundedfutures.com/plans/builder", "verified_on": "2026-12-01"}, {"id": "my-funded-futures-builder-150k", "name": "My Funded Futures: Builder 150K", "firm": "My Funded Futures", "plan": "Builder", "acct": 150000, "ddt": "eod", "dd": 4500, "dl": 2500, "tg": 9000, "cr": 0, "lock": true, "automation": "Firm allows automated strategies. High-frequency trading is not allowed.", "source_url": "https://myfundedfutures.com/plans/builder", "verified_on": "2026-12-01"}, {"id": "my-funded-futures-pro-50k", "name": "My Funded Futures: Pro 50K", "firm": "My Funded Futures", "plan": "Pro", "acct": 50000, "ddt": "eod", "dd": 2000, "dl": 0, "tg": 3000, "cr": 50, "lock": false, "automation": "Firm allows automated strategies. High-frequency trading is not allowed.", "source_url": "https://myfundedfutures.com/plans/pro", "verified_on": "2026-12-01"}, {"id": "my-funded-futures-rapid-25k", "name": "My Funded Futures: Rapid 25K", "firm": "My Funded Futures", "plan": "Rapid", "acct": 25000, "ddt": "eod", "dd": 1000, "dl": 0, "tg": 1500, "cr": 50, "lock": null, "automation": "Firm allows automated strategies. High-frequency trading is not allowed.", "source_url": "https://help.myfundedfutures.com/en/articles/11802636-traders-evaluation-simplified", "verified_on": "2026-12-01"}, {"id": "my-funded-futures-rapid-50k", "name": "My Funded Futures: Rapid 50K", "firm": "My Funded Futures", "plan": "Rapid", "acct": 50000, "ddt": "eod", "dd": 2000, "dl": 0, "tg": 3000, "cr": 50, "lock": null, "automation": "Firm allows automated strategies. High-frequency trading is not allowed.", "source_url": "https://help.myfundedfutures.com/en/articles/13134709-rapid-plan-50k-a-comprehensive-look", "verified_on": "2026-12-01"}, {"id": "my-funded-futures-rapid-100k", "name": "My Funded Futures: Rapid 100K", "firm": "My Funded Futures", "plan": "Rapid", "acct": 100000, "ddt": "eod", "dd": 3000, "dl": 0, "tg": 6000, "cr": 50, "lock": null, "automation": "Firm allows automated strategies. High-frequency trading is not allowed.", "source_url": "https://help.myfundedfutures.com/en/articles/11802636-traders-evaluation-simplified", "verified_on": "2026-12-01"}, {"id": "my-funded-futures-rapid-150k", "name": "My Funded Futures: Rapid 150K", "firm": "My Funded Futures", "plan": "Rapid", "acct": 150000, "ddt": "eod", "dd": 4500, "dl": 0, "tg": 9000, "cr": 50, "lock": null, "automation": "Firm allows automated strategies. High-frequency trading is not allowed.", "source_url": "https://help.myfundedfutures.com/en/articles/11802636-traders-evaluation-simplified", "verified_on": "2026-12-01"}, {"id": "take-profit-trader-classic-25k", "name": "Take Profit Trader: Classic 25K", "firm": "Take Profit Trader", "plan": "Classic", "acct": 25000, "ddt": "eod", "dd": 1000, "dl": 0, "tg": 1500, "cr": 50, "lock": null, "automation": "Firm prohibits bots/algos on all account types.", "source_url": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866438124957-Classic-Plan-Overview-Specifications", "verified_on": "2026-12-01"}, {"id": "take-profit-trader-classic-50k", "name": "Take Profit Trader: Classic 50K", "firm": "Take Profit Trader", "plan": "Classic", "acct": 50000, "ddt": "eod", "dd": 2000, "dl": 0, "tg": 3000, "cr": 50, "lock": null, "automation": "Firm prohibits bots/algos on all account types.", "source_url": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866438124957-Classic-Plan-Overview-Specifications", "verified_on": "2026-12-01"}, {"id": "take-profit-trader-classic-150k", "name": "Take Profit Trader: Classic 150K", "firm": "Take Profit Trader", "plan": "Classic", "acct": 150000, "ddt": "eod", "dd": 4500, "dl": 0, "tg": 9000, "cr": 50, "lock": null, "automation": "Firm prohibits bots/algos on all account types.", "source_url": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866438124957-Classic-Plan-Overview-Specifications", "verified_on": "2026-12-01"}, {"id": "topstep-trading-combine-50k", "name": "Topstep: Trading Combine 50K", "firm": "Topstep", "plan": "Trading Combine", "acct": 50000, "ddt": "eod", "dd": 2000, "dl": 1000, "tg": 3000, "cr": 55, "lock": true, "automation": "Firm allows automated strategies. New accounts run on TopstepX, not NinjaTrader 8.", "source_url": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters", "verified_on": "2026-12-01"}, {"id": "topstep-trading-combine-100k", "name": "Topstep: Trading Combine 100K", "firm": "Topstep", "plan": "Trading Combine", "acct": 100000, "ddt": "eod", "dd": 3000, "dl": 2000, "tg": 6000, "cr": 55, "lock": true, "automation": "Firm allows automated strategies. New accounts run on TopstepX, not NinjaTrader 8.", "source_url": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters", "verified_on": "2026-12-01"}, {"id": "topstep-trading-combine-150k", "name": "Topstep: Trading Combine 150K", "firm": "Topstep", "plan": "Trading Combine", "acct": 150000, "ddt": "eod", "dd": 4500, "dl": 3000, "tg": 9000, "cr": 55, "lock": true, "automation": "Firm allows automated strategies. New accounts run on TopstepX, not NinjaTrader 8.", "source_url": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters", "verified_on": "2026-12-01"}, {"id": "tradeify-select-25k", "name": "Tradeify: Select 25K", "firm": "Tradeify", "plan": "Select", "acct": 25000, "ddt": "eod", "dd": 1000, "dl": 0, "tg": 1500, "cr": 40, "lock": null, "automation": "Firm allows bots only with conditions: sole ownership, Tradeify-only use, no HFT.", "source_url": "https://tradeify.co/select-plan", "verified_on": "2026-12-01"}, {"id": "tradeify-select-50k", "name": "Tradeify: Select 50K", "firm": "Tradeify", "plan": "Select", "acct": 50000, "ddt": "eod", "dd": 2000, "dl": 0, "tg": 3000, "cr": 40, "lock": null, "automation": "Firm allows bots only with conditions: sole ownership, Tradeify-only use, no HFT.", "source_url": "https://tradeify.co/select-plan", "verified_on": "2026-12-01"}, {"id": "tradeify-select-150k", "name": "Tradeify: Select 150K", "firm": "Tradeify", "plan": "Select", "acct": 150000, "ddt": "eod", "dd": 4500, "dl": 0, "tg": 9000, "cr": 40, "lock": null, "automation": "Firm allows bots only with conditions: sole ownership, Tradeify-only use, no HFT.", "source_url": "https://tradeify.co/select-plan", "verified_on": "2026-12-01"}];
+const RULES = [{"id": "alpha", "name": "Alpha Futures", "auto": "prohibited", "auto_note": "Bots and full automation are prohibited on all account types."}, {"id": "apex", "name": "Apex Trader Funding", "auto": "prohibited", "auto_note": "Automation and algorithm use are prohibited."}, {"id": "lucid", "name": "Lucid Trading", "auto": "allowed", "auto_note": "Automated systems and trade copiers are permitted; high-frequency trading is prohibited."}, {"id": "mff", "name": "My Funded Futures", "auto": "allowed", "auto_note": "Automated strategies are allowed; high-frequency trading is not."}, {"id": "tpt", "name": "Take Profit Trader", "auto": "prohibited", "auto_note": "Bots, algos and automated execution are not permitted on any account."}, {"id": "topstep", "name": "Topstep", "auto": "allowed", "auto_note": "Automated strategies are allowed in the Trading Combine and funded accounts."}, {"id": "tradeify", "name": "Tradeify", "auto": "conditional", "auto_note": "Bots are allowed only if you are the sole owner, use them only at Tradeify, and they are not HFT."}];
+const KEY = 'tq-morning-plan-v1';
+const DEF_S = { instrument: 'MNQ', stopTicks: 80, tradesPerDay: 2, dailyPct: 30, buffer: 200, commission: 1.0, slippage: 2, userMax: 0 };
+const blankAcct = () => ({ id: Math.random().toString(36).slice(2, 9), nick: '', preset: '', phase: 'eval', start: 50000, balance: 50000, peak: 50000, pnlToday: 0, dd: 2000, ddt: 'eod', dl: 0, tg: 3000, cr: 0, lock: true, lockAt: '', maxMinis: 4, maxMicros: 40, automated: false, autoProhibited: false, src: '', verified: '', autoNote: '' });
+let st;
+try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) { st = null; }
+if (!st || !st.accts) {
+  st = { s: Object.assign({}, DEF_S), accts: [] };
+  const ex = [['my-funded-futures-rapid-50k', 'Example · MFF Rapid', 51050, 51300], ['tradeify-select-50k', 'Example · Tradeify Select', 50420, 50900], ['topstep-trading-combine-50k', 'Example · Topstep', 48700, 50000]];
+  ex.forEach(([pid, nick, bal, peak]) => { const p = PRESETS.find(x => x.id === pid) || PRESETS[0]; const a = fromPreset(blankAcct(), p.id); a.nick = nick; a.balance = bal; a.peak = peak; st.accts.push(a); });
+  st.example = true;
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function money(v) { return v == null || isNaN(v) ? '—' : '$' + Math.round(v).toLocaleString('en-US'); }
+function fromPreset(a, id) {
+  const p = PRESETS.find(x => x.id === id); a.preset = id; if (!p) return a;
+  Object.assign(a, { start: p.acct, dd: p.dd, ddt: p.ddt, dl: p.dl || 0, tg: p.tg, cr: p.cr || 0, lock: !!p.lock, src: p.source_url, verified: p.verified_on });
+  const r = RULES.find(x => x.name.toLowerCase() === p.firm.toLowerCase()) || RULES.find(x => p.firm.toLowerCase().indexOf(x.name.toLowerCase().split(' ')[0]) === 0);
+  a.autoProhibited = !!(r && r.auto === 'prohibited'); a.autoConditional = !!(r && r.auto === 'conditional'); a.autoNote = r ? (r.auto_note || '') : (p.automation || '');
+  if (!a.balance || a.balance === 50000) { a.balance = p.acct; a.peak = p.acct; }
+  return a;
+}
+const $ = s => document.querySelector(s);
+const INS = Object.keys(TQ_INSTRUMENTS);
+$('#instrument').innerHTML = INS.map(i => `<option>${i}</option>`).join('');
+Object.keys(DEF_S).forEach(k => { const el = $('#' + k); el.value = st.s[k]; el.addEventListener('input', () => { st.s[k] = el.type === 'number' ? (el.value === '' ? '' : +el.value) : el.value; save(); drawPlan(); }); });
+$('#date').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+
+function acctCard(a, i) {
+  const opts = '<option value="">Custom rules</option>' + PRESETS.map(p => `<option value="${esc(p.id)}"${p.id === a.preset ? ' selected' : ''}>${esc(p.name)}</option>`).join('');
+  const f = (k, l, t = 'number', extra = '') => `<label>${l}<input data-i="${i}" data-k="${k}" type="${t}" value="${esc(a[k])}" ${extra}></label>`;
+  return `<div class="card acct"><div class="top"><label>Name<input data-i="${i}" data-k="nick" value="${esc(a.nick)}" placeholder="e.g. MFF Rapid #2"></label>
+   <label>Firm plan<select data-i="${i}" data-k="preset">${opts}</select></label>
+   <label style="flex:0 0 140px">Phase<select data-i="${i}" data-k="phase"><option value="eval"${a.phase === 'eval' ? ' selected' : ''}>Evaluation</option><option value="funded"${a.phase === 'funded' ? ' selected' : ''}>Funded</option></select></label>
+   <button data-del="${i}" aria-label="Remove account" title="Remove">Remove</button></div>
+   <div class="grid">${f('balance', 'Balance today $')}${f('peak', 'Peak balance $')}${f('pnlToday', 'P&amp;L so far today $')}</div>
+   <details><summary>Rules for this account</summary><div class="grid" style="margin-top:10px">
+    ${f('start', 'Starting balance $')}${f('dd', 'Max drawdown $')}
+    <label>Drawdown type<select data-i="${i}" data-k="ddt">${['eod', 'intraday', 'static'].map(t => `<option value="${t}"${a.ddt === t ? ' selected' : ''}>${{ eod: 'End of day trailing', intraday: 'Intraday trailing', static: 'Static' }[t]}</option>`).join('')}</select></label>
+    ${f('dl', 'Daily loss limit $ (0 = none)')}${f('tg', 'Profit target $')}${f('cr', 'Consistency % (0 = none)')}
+    <label class="chk"><input type="checkbox" data-i="${i}" data-k="lock"${a.lock ? ' checked' : ''}> Trail stops</label>${f('lockAt', 'Trail stops at $ (blank = start)')}
+    ${f('maxMinis', 'Max minis')}${f('maxMicros', 'Max micros')}
+    <label class="chk"><input type="checkbox" data-i="${i}" data-k="automated"${a.automated ? ' checked' : ''}> Runs a bot</label>
+   </div></details>
+   ${a.src ? `<div class="src">Preset verified ${esc(a.verified)} · <a href="${esc(a.src)}" target="_blank" rel="noopener">firm page</a>${a.autoNote ? ' · Automation: ' + esc(a.autoNote) : ''}</div>` : '<div class="src">Custom rules — enter them from your firm’s page.</div>'}
+  </div>`;
+}
+function drawAccts() {
+  $('#accts').innerHTML = st.accts.length ? st.accts.map(acctCard).join('') : '<div class="card empty">No accounts yet. Add your first prop account.</div>';
+}
+function drawPlan() {
+  const tb = $('#plan tbody'); let tq = 0, tl = 0;
+  if (!st.accts.length) { tb.innerHTML = '<tr><td colspan="7" class="empty">Add an account below to see today’s plan.</td></tr>'; return; }
+  tb.innerHTML = st.accts.map(a => {
+    const p = tqPlan(a, st.s); tq += p.qty; tl += p.lockout;
+    return `<tr><td class="name" data-l="Account"><b>${esc(a.nick || 'Account')}</b><div style="font-size:12.5px;color:var(--mute)">${a.phase === 'eval' ? 'Evaluation' : 'Funded'}${a.preset ? ' · ' + esc((PRESETS.find(x => x.id === a.preset) || {}).name || '') : ''}</div></td>
+     <td data-l="Status"><span class="st ${p.status}">${p.status}</span></td>
+     <td class="n" data-l="Contracts"><span class="big">${p.qty}</span> <span style="color:var(--mute);font-size:13px">${esc(st.s.instrument)}</span></td>
+     <td class="n" data-l="Lockout today"><span class="big">${p.status === 'LOCK' && p.lockout === 0 ? '—' : money(p.lockout)}</span></td>
+     <td class="n" data-l="Risk / trade">${p.riskPerTrade ? money(p.riskPerTrade) : '—'}</td>
+     <td class="n" data-l="Floor">${money(p.floor)}</td>
+     <td class="notes" data-l="Notes">${p.notes.map(n => `<div>${esc(n)}</div>`).join('')}</td></tr>`;
+  }).join('') + `<tr class="tot"><td>Total</td><td></td><td class="n">${tq}</td><td class="n">${money(tl)}</td><td colspan="3" style="font-size:13px;color:var(--mute)">${st.example ? 'Example accounts loaded. Edit or remove them below.' : ''}</td></tr>`;
+}
+$('#accts').addEventListener('input', e => {
+  const el = e.target, i = el.dataset.i, k = el.dataset.k; if (i == null) return;
+  const a = st.accts[i]; st.example = false;
+  if (k === 'preset') { fromPreset(a, el.value); if (!el.value) { a.src = ''; a.autoNote = ''; a.autoProhibited = false; } save(); drawAccts(); drawPlan(); return; }
+  a[k] = el.type === 'checkbox' ? el.checked : (el.type === 'number' ? (el.value === '' ? '' : +el.value) : el.value);
+  save(); drawPlan();
+});
+$('#accts').addEventListener('click', e => { const d = e.target.dataset.del; if (d == null) return; st.accts.splice(+d, 1); save(); drawAccts(); drawPlan(); });
+$('#add').addEventListener('click', () => { st.accts.push(blankAcct()); st.example = false; save(); drawAccts(); drawPlan(); });
+function planText() {
+  return 'TradeQuant Morning Plan — ' + $('#date').textContent + ' — ' + st.s.instrument + ', ' + st.s.stopTicks + '-tick stop\n' +
+    st.accts.map(a => { const p = tqPlan(a, st.s); return `${a.nick || 'Account'}: ${p.status} · ${p.qty} ${st.s.instrument} · lockout ${money(p.lockout)} · floor ${money(p.floor)}`; }).join('\n');
+}
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 1800); }
+$('#copy').addEventListener('click', () => { navigator.clipboard.writeText(planText()).then(() => toast('Plan copied'), () => toast('Copy not allowed here')); });
+$('#csv').addEventListener('click', () => {
+  const rows = [['Account', 'Phase', 'Status', 'Contracts', 'Instrument', 'Lockout', 'Risk per trade', 'Floor', 'Notes']].concat(st.accts.map(a => { const p = tqPlan(a, st.s); return [a.nick, a.phase, p.status, p.qty, st.s.instrument, p.lockout, Math.floor(p.riskPerTrade), p.floor, p.notes.join(' | ')]; }));
+  const csv = rows.map(r => r.map(v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"').join(',')).join('\n');
+  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'morning-plan.csv'; a.click(); } catch (e) { toast('Download not allowed here'); }
+});
+drawAccts(); drawPlan();
+}
+</script>
+</body>
+</html>
