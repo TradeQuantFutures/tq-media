@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technology · TradeQuant</title><meta name="description" content="Account-aware risk and sizing tools for prop-firm futures traders on NinjaTrader 8."><link rel="icon" href="https://www.tradequantfutures.com/assets/favicon.png"><link rel="stylesheet" href="style.css"></head>
+<body>
+
+<nav class="top"><div class="wrap"><a class="logo" href="index.html"><span class="mark"></span>TradeQuant</a><div class="links"><a href="compare.html">Compare firms</a><a href="technology.html" class="on">Technology</a><a href="products.html">Products</a><a href="tools.html">Free tools</a><a href="deals.html">Deals</a><a href="journal.html">Modern Quant</a><a href="lab.html">Lab</a></div>
+<div class="navcta"><a class="btn g" href="tools.html">Free tools</a><a class="btn p" href="start.html">Start here</a></div><button class="menu" aria-label="Menu"></button></div>
+<div class="drawer"><a href="compare.html">Compare firms</a><a href="technology.html">Technology</a><a href="products.html">Products</a><a href="tools.html">Free tools</a><a href="deals.html">Deals</a><a href="journal.html">Modern Quant</a><a href="lab.html">Lab</a><a href="start.html">Start here →</a></div></nav>
+<header class="aur"><div class="wrap pagehead"><div class="kicker">Technology</div>
+ <h1>Automation that <em>knows your account.</em></h1>
+ <p class="lede">The TradeQuant Risk Engine sits between your strategy and your account. Move the stop and watch it decide for four example accounts.</p>
+ <div class="console">
+ <div class="pipe"><h4>DECISION PIPELINE</h4><div class="stp"><i>1</i>Read account state</div><div class="stp"><i>2</i>Data fresh &amp; confirmed?</div><div class="stp"><i>3</i>Lockouts clear?</div><div class="stp"><i>4</i>Room above the floor</div><div class="stp"><i>5</i>Size and cap</div><div class="stp"><i>6</i>Allow · reduce · block</div></div>
+ <div class="cmain"><div class="cmh"><b>Fleet · MNQ</b><label for="cstop">Stop <input id="cstop" type="range" min="20" max="200" step="4" value="80"><span class="mono" id="cstopv"></span></label></div>
+ <div class="acc" id="cfleet"></div><div class="log" id="clog"></div>
+ <div class="note">Our real sizing math on example accounts ($1 commission, 2 ticks slippage per contract). Not a trading result.</div></div>
+</div></div></header>
+<section><div class="wrap">
+ <div class="kicker">The rules it enforces</div><h2>Built so it can’t talk itself into a bad trade.</h2>
+ <div class="grid g3">
+  <div class="card"><h3>Zero is a valid answer</h3><p>When one contract would risk more than the room left, it returns zero. No rounding up.</p></div>
+  <div class="card"><h3>Never sizes up after a loss</h3><p>Size can only shrink as losses grow. No martingale, no averaging down.</p></div>
+  <div class="card"><h3>Stale data blocks entries</h3><p>Disconnected feed, unconfirmed account or missing values: it blocks and says why.</p></div>
+  <div class="card"><h3>Persistent high-water mark</h3><p>NinjaTrader doesn’t expose firm trailing drawdown, so the engine tracks its own floor and saves it.</p></div>
+  <div class="card"><h3>Locks survive restarts</h3><p>Daily lockouts and floor buffers are saved to disk and enforced after a crash or reboot.</p></div>
+  <div class="card"><h3>One entry at a time</h3><p>Duplicate entries are blocked while an order is in flight.</p></div>
+ </div>
+</div></section>
+<section class="tight"><div class="wrap"><div class="grid g2" style="margin-top:0;align-items:center">
+ <div><div class="kicker">Built in the open</div><h2>We test the rules before anyone trades them.</h2>
+  <p class="sub">The engine’s core passed 30 of 30 checks, including 200,000 random scenarios in which a loss never increased position size.</p>
+  <p class="note">Software unit tests run 2 Dec 2026. Not trading results. NinjaTrader testing is next, in simulation only.</p></div>
+ <div class="log" id="term" style="min-height:330px;font-size:13px;line-height:1.8"></div>
+</div></div></section>
+<section class="tight"><div class="wrap">
+ <div class="kicker">Honest limits</div><h2>What it can’t do.</h2>
+ <div class="grid g3">
+  <div class="card w"><h3>Act when your PC is off</h3><p>A local tool can’t act if NinjaTrader or your computer is down. Keep your firm’s own limits as the backstop.</p></div>
+  <div class="card w"><h3>Guarantee a maximum loss</h3><p>Stops can slip through gaps and fast markets. Sizing reduces risk; it can’t remove it.</p></div>
+  <div class="card w"><h3>Fix a losing strategy</h3><p>Sizing can’t turn negative expectancy positive. It protects accounts; it doesn’t create an edge.</p></div>
+ </div>
+</div></section>
+
+<section class="tight" id="join"><div class="wrap"><div class="capture">
+ <div><div class="kicker" style="color:#C9CEFF">Free · The Prop Rulebook</div><h2>Every rule that can end your account, on one page.</h2><p>MFF, Lucid and Tradeify 50K rules: drawdown, daily limits, contract caps, news and automation policies. Dated and sourced, plus weekly notes from the Lab.</p></div>
+ <div><form class="em"><input type="email" placeholder="you@email.com" aria-label="Email" required><button>Send it</button></form><p class="formmsg">Opens your email app with a request to tradequantfutures@gmail.com. By sending, you agree we may email you the Rulebook and Lab notes. Unsubscribe anytime; see our <a href="https://www.tradequantfutures.com/legal/privacy.html" style="text-decoration:underline">privacy policy</a>.</p></div>
+</div></div></section>
+<footer><div class="wrap">
+ <div class="cols"><div><a class="logo" href="index.html"><span class="mark"></span>TradeQuant</a><p style="margin-top:12px">The Quant Prop Way. Intelligent futures automation designed around your account.</p></div>
+ <div><b>Products</b><a href="products.html#plan">Morning Plan</a><a href="products.html#kit">Prop Eval Risk Kit</a><a href="products.html#toolkit">Hybrid Method Toolkit</a><a href="products.html#build">Custom NT8 Build</a><a href="products.html#monitor">Risk Monitor</a></div>
+ <div><b>Learn</b><a href="compare.html">Compare prop firms</a><a href="deals.html">Deals</a><a href="method.html">The Quant Prop Way</a><a href="portfolio.html">Portfolio Architecture</a><a href="tools.html">Free tools</a><a href="technology.html">Technology</a></div>
+ <div><b>Company</b><a href="lab.html">The Lab</a><a href="start.html">Start here</a><a href="journal.html">Modern Quant journal</a></div>
+ <div><b>Legal</b><a href="https://www.tradequantfutures.com/legal/risk-disclosure.html">Risk disclosure</a><a href="https://www.tradequantfutures.com/legal/terms.html">Terms</a><a href="https://www.tradequantfutures.com/legal/refunds.html">Refunds</a><a href="https://www.tradequantfutures.com/legal/privacy.html">Privacy</a><a href="https://www.tradequantfutures.com/legal/affiliate-disclosure.html">Affiliate disclosure</a><a href="mailto:tradequantfutures@gmail.com">Contact</a></div></div>
+ <p class="disc">Futures trading involves substantial risk of loss and is not suitable for every investor. TradeQuant provides software tools and education, not investment advice. Interactive examples use hypothetical accounts. Software test results are not trading results. Images labeled AI-generated show a fictional brand character. Today TradeQuant has no affiliate relationship with any prop firm; if that changes, affiliate links will be labeled next to the link, and rankings are never ordered by commission.</p>
+</div></footer>
+<script src="engine.js"></script><script src="site.js"></script>
+</body></html>

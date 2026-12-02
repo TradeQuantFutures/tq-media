@@ -1,137 +1,98 @@
-<!doctype html>
-<html lang="en">
-<head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-53M3VQ74"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TradeQuant Futures — Quantitative Tools for Prop Firm Futures Traders</title>
-<meta name="description" content="Quantitative planning, risk and automation tools for prop firm futures traders on NinjaTrader 8. Pass, protect, scale and automate, one account at a time.">
-<meta property="og:title" content="TradeQuant Futures — Quantitative Tools for Prop Firm Futures Traders">
-<meta property="og:description" content="Quantitative planning, risk and automation tools for prop firm futures traders on NinjaTrader 8. Pass, protect, scale and automate, one account at a time.">
-<link rel="canonical" href="https://www.tradequantfutures.com/">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://www.tradequantfutures.com/">
-<meta property="og:site_name" content="TradeQuant Futures">
-<meta property="og:image" content="https://www.tradequantfutures.com/assets/og.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="TradeQuant Futures — Quantitative Tools for Prop Firm Futures Traders">
-<meta name="twitter:description" content="Quantitative planning, risk and automation tools for prop firm futures traders on NinjaTrader 8. Pass, protect, scale and automate, one account at a time.">
-<meta name="twitter:image" content="https://www.tradequantfutures.com/assets/og.jpg">
-<meta name="theme-color" content="#15171A">
-<link rel="icon" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css">
-
-</head>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One system. Every account. · TradeQuant</title><meta name="description" content="Account-aware risk and sizing tools for prop-firm futures traders on NinjaTrader 8."><link rel="icon" href="https://www.tradequantfutures.com/assets/favicon.png"><link rel="stylesheet" href="style.css"></head>
 <body>
-<header class="site-head"><div class="wrap">
-<a class="brand" href="index.html">TradeQuant</a>
-<button class="menu-btn" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">Menu</button>
-<nav class="nav" id="nav" aria-label="Main"><a href="index.html" aria-current=page>Home</a><a href="tools/index.html">Tools</a><a href="intel/index.html">Prop Firms</a><a href="products.html">Products</a><a href="case-studies.html">Case Studies</a><a href="research.html">Research</a><a href="prop-pass-experiment.html">Prop Pass Experiment</a><a href="deals.html">Deals</a><a href="about.html">About</a></nav>
+
+<nav class="top"><div class="wrap"><a class="logo" href="index.html"><span class="mark"></span>TradeQuant</a><div class="links"><a href="compare.html">Compare firms</a><a href="technology.html">Technology</a><a href="products.html">Products</a><a href="tools.html">Free tools</a><a href="deals.html">Deals</a><a href="journal.html">Modern Quant</a><a href="lab.html">Lab</a></div>
+<div class="navcta"><a class="btn g" href="tools.html">Free tools</a><a class="btn p" href="start.html">Start here</a></div><button class="menu" aria-label="Menu"></button></div>
+<div class="drawer"><a href="compare.html">Compare firms</a><a href="technology.html">Technology</a><a href="products.html">Products</a><a href="tools.html">Free tools</a><a href="deals.html">Deals</a><a href="journal.html">Modern Quant</a><a href="lab.html">Lab</a><a href="start.html">Start here →</a></div></nav>
+<header class="hero2"><div class="wrap h2grid">
+ <div><span class="eyebrow"><i></i>The Quant Prop Way</span>
+  <h1>One system.<br>Every account.<br><em>Its own rules.</em></h1>
+  <p class="lede">TradeQuant builds account-aware tools for prop-firm futures traders on NinjaTrader. Our risk engine sizes each account to its own drawdown, daily limit and firm rules — and knows when the right answer is zero.</p>
+  <div class="ctas"><a class="btn p" href="start.html">Find your starting point</a><a class="btn g" href="technology.html">Watch the engine decide</a></div>
+  <div class="trust"><span>No martingale. Ever.</span><span>Stale data blocks trading</span><span>Built for NinjaTrader 8</span></div></div>
+ <div class="hphoto"><img src="img/a1.jpg" alt="Alexa, our fictional brand character, with coffee and a tablet"><span class="lbl">AI-generated · fictional brand character</span><div class="panel" aria-label="Interactive sizing demo">
+ <div class="ph"><div class="dots"><i></i><i></i><i></i></div><b>Fleet sizing · MNQ</b><span class="mono">live demo</span></div>
+ <div class="ctrl"><label for="stop">Stop</label><input id="stop" type="range" min="20" max="200" step="4" value="80"><span class="mono" id="stopv"></span></div>
+ <div id="fleet"></div>
+ <div class="pf">Our real sizing math on example accounts. Includes $1 commission and 2 ticks of slippage per contract. Not a trading result.</div>
+</div></div>
 </div></header>
-<main>
+<div class="strip"><div class="wrap"><span>Designed around the rules of</span><b>MyFundedFutures</b><b>Lucid Trading</b><b>Tradeify</b><b>Topstep</b><b>Apex</b><span>on <b>NinjaTrader 8</b></span></div></div>
 
-<section class="hero dark"><div class="wrap hero-grid">
-<div>
-<p class="eyebrow">TradeQuant Futures</p>
-<h1>Every account has its own rules. Your plan should too.</h1>
-<p class="lead">Quantitative planning, risk and automation tools for prop firm futures traders on NinjaTrader 8.</p>
-<p class="tag">Pass · Protect · Scale · Automate</p>
-<div class="btns"><a class="btn solid" href="tools/eval-planner.html">Plan your evaluation, free</a>
-<a class="btn ghost" href="products.html">Explore the products</a></div>
+<section><div class="wrap">
+ <div class="kicker">The Quant Prop Way</div>
+ <h2>Treat your prop accounts like a portfolio, not a lottery ticket.</h2>
+ <div class="steps">
+ <div class="step"><div class="no">i.</div><h3>Size to the account</h3><p>Every account gets its own contract count from its own room left — never one size for all.</p></div>
+ <div class="step"><div class="no">ii.</div><h3>Evaluation is not funded</h3><p>Passing efficiently and getting paid reliably are different problems, with different profiles.</p></div>
+ <div class="step"><div class="no">iii.</div><h3>Portfolio architecture</h3><p>Rotation, stacking and exposure limits across firms, without hedging violations.</p></div>
+ <div class="step"><div class="no">iv.</div><h3>Rules before trades</h3><p>Locks, buffers and data checks run before every entry. If anything is unclear, it doesn’t trade.</p></div>
 </div>
-<figure style="margin:0"><div class="frame"><video src="assets/strategy-replay.mp4" poster="assets/replay-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Animated strategy replay showing entries, exits, equity and drawdown"></video></div>
-<figcaption class="caption">Hypothetical backtest. Not live trading. Sample data.</figcaption></figure>
 </div></section>
 
-<section class="statement"><div class="wrap">
-<p class="eyebrow">Our approach</p>
-<h2>Engineering the Next Evolution of Prop Firm Trading.</h2>
-<div class="split" style="align-items:start;margin-top:24px">
-<div><p class="lead">TradeQuant brings together quantitative intelligence, human insight and intelligent automation. The trader sets the objective and the limits. Our models turn each account's rules, phase and remaining drawdown into a specific plan: how much to risk, when to stop, and when to stand aside.</p>
-<p>The next step, the <b>Account Intelligence Engine</b> for NinjaTrader 8, is in development. It is designed to read each account before sizing a trade. It is not yet available, and we will publish its testing before we sell it.</p></div>
-<blockquote class="pull">One strategy does not fit every trader. One risk model does not fit every account.</blockquote>
-</div>
-<p class="tagline">Quantitative Precision. Intelligent Automation.</p>
-</div></section>
-
-<section class="paper"><div class="wrap">
-<p class="eyebrow">Pass. Protect. Scale. Automate.</p><h2>One path, four stages.</h2>
-<p class="lead">Each stage of a prop trader's journey is its own optimization problem. Our products map to each one.</p>
-<div class="journey"><div class="stage"><span class="num">I.</span><h3>Pass</h3><p>Size to the drawdown you have, not the target you want.</p><ul><li><a href="tools/eval-planner.html">Evaluation Planner</a><span>Free</span></li><li><a href="products.html#risk-kit">Prop Eval Risk Kit</a><span>$37</span></li></ul></div><div class="stage"><span class="num">II.</span><h3>Protect</h3><p>Once funded, the job changes from reaching a target to never breaching the floor.</p><ul><li><a href="products.html#hybrid-toolkit">Hybrid Method Toolkit</a><span>$97</span></li></ul></div><div class="stage"><span class="num">III.</span><h3>Scale</h3><p>Plan every account by its own phase and see total risk across the portfolio.</p><ul><li><a href="products.html#hybrid-toolkit">Hybrid Method Toolkit: portfolio view, up to 10 accounts</a><span>$97</span></li><li><b>Advanced plans</b><span>Coming later</span></li></ul></div><div class="stage"><span class="num">IV.</span><h3>Automate</h3><p>Put your rules and lockouts into NinjaTrader 8 code.</p><ul><li><a href="products.html#strategy-build">Custom NinjaTrader 8 Strategy Build</a><span>$499</span></li><li><a href="products.html#engine">Account Intelligence Engine</a><span>In development</span></li></ul></div></div>
-<div class="btns"><a class="btn ghost" href="products.html#chooser">Which product is right for me?</a></div>
-</div></section>
-
-<section><div class="wrap split">
-<div><p class="eyebrow">Free tool · Flagship</p>
-<h2>The Prop Firm Evaluation Planner</h2>
-<p class="lead">Enter your account, rules and trading stats. Get a sizing plan, daily stops, a consistency-aware profit cap and a 5,000-path simulation of your odds, in your browser.</p>
-<div class="btns"><a class="btn solid" href="tools/eval-planner.html">Open the planner</a></div></div>
-<ul class="ticks">
-<li>Recommended contracts from your available drawdown</li>
-<li>Daily loss stop and consistency-aware daily profit cap</li>
-<li>Losses in a row to your daily limit and to failure</li>
-<li>Simulated pass probability and median days to pass</li>
-<li>Shareable plan link</li></ul>
-</div></section>
-
-<section class="paper"><div class="wrap">
-<p class="eyebrow">The problems we solve</p>
-<h2>Entries get the attention. Risk math decides how long you survive.</h2>
-<div class="grid g3" style="margin-top:36px">
-<div class="card"><span class="num">I.</span><h3>Oversizing</h3><p>Sizing for the target instead of the drawdown means one ordinary losing streak can end the account.</p></div>
-<div class="card"><span class="num">II.</span><h3>Rule blind spots</h3><p>Trailing drawdown, daily limits and consistency rules interact in ways that are easy to misjudge in the moment.</p></div>
-<div class="card"><span class="num">III.</span><h3>Discipline under pressure</h3><p>Revenge trades and overtrading after a loss. Systematic stops and lockouts take that decision out of the moment.</p></div>
+<section class="tight"><div class="wrap"><div class="band">
+ <div class="ph2"><img src="img/g1.jpg" alt="Fictional brand character with espresso and laptop"><span class="lbl">AI-generated · fictional brand character</span></div>
+ <div class="tx"><div class="kicker">Espresso &amp; Algorithms</div>
+  <p class="pull">The best trade some mornings is the one the system won’t let you take.</p>
+  <p class="sub">Before the open, the engine reads every account and gives each one a number. Some days one of those numbers is zero, and that’s the system working.</p>
+  <div class="mini"><div><b>20</b><span>Account A</span></div><div><b>12</b><span>Account B</span></div><div><b style="color:var(--amber)">6</b><span>Account C</span></div><div><b style="color:var(--red)">0</b><span>Account D</span></div></div>
+  <p class="note">Example accounts at a 20-point stop. Character is fictional.</p></div>
 </div></div></section>
 
-<section><div class="wrap split">
-<div><p class="eyebrow">Case studies</p><h2>Five accounts, worked through.</h2>
-<p class="lead">Hypothetical educational scenarios, from a first evaluation to account-specific automation, with every fee, losing outcome and limitation shown.</p>
-<div class="btns"><a class="btn solid" href="case-studies.html">Read the case studies</a></div></div>
-<ul class="ticks links"><li><a href="case-studies.html#case-01">01 The Evaluation Trader</a></li><li><a href="case-studies.html#case-02">02 The Funded Trader</a></li><li><a href="case-studies.html#case-03">03 The Multi-Account Trader</a></li><li><a href="case-studies.html#case-04">04 The Advanced Prop Portfolio</a></li><li><a href="case-studies.html#case-05">05 Hybrid Quant Automation</a></li></ul>
+<section class="tight" style="padding-top:clamp(64px,8vw,104px)"><div class="wrap">
+ <div class="kicker">From the journal</div><h2>Ideas worth trading <em>calmly.</em></h2>
+ <div class="editorial-grid">
+  <a class="ed" href="portfolio.html"><div class="im"><img src="img/b2.jpg" alt=""><span class="lbl">AI-generated · fictional</span></div><div class="kicker">Prop Portfolio Architecture</div><h3>How to size five prop accounts without sizing them the same</h3><p>Rotation, stacking and one exposure limit across firms.</p></a>
+  <a class="ed" href="lab.html"><div class="im"><img src="img/m3.jpg" alt=""><span class="lbl">AI-generated · fictional</span></div><div class="kicker">The Quant Prop Lab</div><h3>200,000 tests: proving the engine can’t size up after a loss</h3><p>How we test the rules before anyone trades them.</p></a>
+  <a class="ed" href="method.html"><div class="im"><img src="img/g2.jpg" alt=""><span class="lbl">AI-generated · fictional</span></div><div class="kicker">The Modern Quant</div><h3>Rules first. Then the coffee.</h3><p>Why the calmest traders decide before the open.</p></a>
+ </div>
 </div></section>
 
-<section class="dark"><div class="wrap split">
-<div><p class="eyebrow">Institutional principles</p><h2>Institutional Principles. Built for the Modern Prop Trader.</h2></div>
-<div><p class="lead">Well-known systematic, hybrid and discretionary firms describe a shared idea in their own published materials: people set the objectives and the limits, and process enforces them. We apply that principle to the constraints prop traders actually face: trailing drawdowns, consistency rules and accounts in different phases.</p>
-<p class="small">No firm named on our site is affiliated with or endorses TradeQuant Futures.</p>
-<div class="btns"><a class="btn ghost" href="about.html#principles">Read our principles</a></div></div>
+<section><div class="wrap">
+ <div class="kicker">Technology</div>
+ <h2>A risk engine that is allowed to say no.</h2>
+ <p class="sub">Five gates run before every entry. If one fails, the answer is no — with the reason, in plain English.</p>
+ <div class="flow">
+  <div class="node"><div class="o">01</div><div><h4>Observe</h4><p>Positions, orders, fills and P&amp;L for every account.</p></div></div>
+  <div class="node"><div class="o">02</div><div><h4>Verify</h4><p>Stale or unconfirmed data blocks entries.</p></div></div>
+  <div class="node"><div class="o">03</div><div><h4>Protect</h4><p>Lockouts and floor buffers survive restarts.</p></div></div>
+  <div class="node"><div class="o">04</div><div><h4>Size</h4><p>Room ÷ risk per contract, capped.</p></div></div>
+  <div class="node"><div class="o">05</div><div><h4>Decide</h4><p>Allow, reduce or block, with a reason.</p></div></div>
+ </div>
+ <div style="margin-top:32px"><a class="btn g" href="technology.html">See the decision console →</a></div>
 </div></section>
 
-
-<section class="paper" id="founding-members"><div class="wrap split">
-<div><p class="eyebrow">Founding Members</p><h2>Help shape the tools. Tell us the truth.</h2>
-<p class="lead">We are inviting a small group of early users to use our tools on their own accounts and tell us what works and what doesn't.</p></div>
-<div><ul class="ticks">
-<li>Founding Members receive 30% off, or free access to a tool, in exchange for honest feedback.</li>
-<li>Positive, negative or neutral: all honest feedback counts. No review or rating is required.</li>
-<li>We will never publish your feedback without asking first. If we do, we will say that you received a discount or free access.</li></ul>
-<div class="btns"><a class="btn solid" href="mailto:tradequantfutures@gmail.com?subject=Founding%20Member">Apply to be a Founding Member</a></div>
-<p class="small" style="margin-top:14px">Places are limited and offered at our discretion. Opens your email app.</p></div>
+<section class="tight"><div class="wrap">
+ <div class="kicker">Products</div>
+ <h2>Start with what’s ready today.</h2>
+ <p class="sub">Clear labels: what you can buy now, and what is still being built and tested.</p>
+ <div class="grid gp"><div class="pc feat" id="plan"><span class="badge b-live">New</span><h3>Morning Plan</h3><div class="price">$39 <small>founding price</small></div><ul><li>Every account’s contracts and lockout each morning</li><li>22 verified firm presets, bot-ban warnings</li><li>Works offline; tested on 100,000 scenarios</li></ul><div class="fit"><p><b>Get it when:</b> You run two or more prop accounts and want a plan before the open.</p><p><b>Skip it if:</b> You want trade signals — it plans size and limits, it doesn’t pick trades.</p></div><a class="btn p" href="mailto:tradequantfutures@gmail.com?subject=Morning%20Plan%20founding%20order%20(%2439)">Reserve at $39</a></div><div class="pc" id="kit"><span class="badge b-live">Available now</span><h3>Prop Eval Risk Kit</h3><div class="price">$37 <small>one-time</small></div><ul><li>Size to the drawdown you actually have</li><li>Losing-streak survival table</li><li>Pass-probability estimate</li></ul><div class="fit"><p><b>Get it when:</b> You’re starting an evaluation and want the math before you trade.</p><p><b>Skip it if:</b> You already run several funded accounts — get the Toolkit.</p></div><a class="btn g" href="https://stan.store/tradequantfutures/p/prop-eval-risk-kit">Get the kit</a></div><div class="pc" id="toolkit"><span class="badge b-live">Available now</span><h3>Hybrid Method Toolkit</h3><div class="price">$97 <small>one-time</small></div><ul><li>Up to 10 accounts, each with its own plan</li><li>TRADE / REDUCE / LOCK call every morning</li><li>23 firm presets with sources and dates</li></ul><div class="fit"><p><b>Get it when:</b> You run more than one account, or any funded account.</p><p><b>Skip it if:</b> You only want one quick evaluation number — use the free planner.</p></div><a class="btn g" href="https://stan.store/tradequantfutures/p/tradequant-hybrid-method-toolkit">Get the toolkit</a></div><div class="pc" id="build"><span class="badge b-live">Available now</span><h3>Custom NT8 Strategy Build</h3><div class="price">$499 <small>one-time</small></div><ul><li>Your tested rules, coded in NinjaScript</li><li>Prop-rule safeguards and lockouts built in</li><li>Delivered for simulation testing first</li></ul><div class="fit"><p><b>Get it when:</b> You have rules you’ve tested and want them automated safely.</p><p><b>Skip it if:</b> You want us to give you a strategy or promise results — we don’t.</p></div><a class="btn g" href="https://stan.store/tradequantfutures/p/custom-ninjatrader-8-strategy-build">Request a build</a></div><div class="pc" id="monitor"><span class="badge b-dev">In development</span><h3>TradeQuant Risk Monitor</h3><div class="price">Waitlist <small></small></div><ul><li>Account-aware sizing inside NinjaTrader 8</li><li>Locks, buffers and stale-data blocks</li><li>Ships only after simulation testing</li></ul><div class="fit"><p><b>Get it when:</b> You want the engine running beside your strategies.</p><p><b>Skip it if:</b> You need it this week — it isn’t ready, and we won’t sell it early.</p></div><a class="btn g" href="#join">Join the waitlist</a></div></div>
 </div></section>
 
-</main>
-<footer class="site-foot"><div class="wrap">
-<div class="foot-grid">
-<div><a class="brand" href="index.html">TradeQuant</a>
-<p>Quantitative Precision. Intelligent Automation.<br>Pass. Protect. Scale. Automate.</p>
-<p><a href="mailto:tradequantfutures@gmail.com">tradequantfutures@gmail.com</a></p></div>
-<div><h4>Explore</h4>
-<a href="tools/index.html">Trading Calculators</a><a href="tools/eval-planner.html">Evaluation Planner</a><a href="tools/position-size.html">Position Size Calculator</a>
-<a href="products.html">Products</a><a href="case-studies.html">Case Studies</a>
-<a href="intel/index.html">Prop Firm Intelligence</a><a href="intel/compare.html">Compare Prop Firms</a><a href="deals.html">Deals</a>
-<a href="research.html">Research</a><a href="prop-pass-experiment.html">Prop Pass Experiment</a><a href="about.html">About</a></div>
-<div><h4>Legal</h4>
-<a href="legal/terms.html">Terms</a><a href="legal/privacy.html">Privacy</a>
-<a href="legal/risk-disclosure.html">Risk Disclosure</a><a href="legal/refunds.html">Refunds</a>
-<a href="legal/affiliate-disclosure.html">Affiliate Disclosure</a></div>
-</div>
-<p class="risk">Trading futures involves substantial risk of loss and is not suitable for every investor. Education only, not financial advice.
-Hypothetical and simulated results have inherent limitations and do not represent actual trading. TradeQuant Futures is not affiliated with,
-endorsed by, or sponsored by any proprietary trading firm or by NinjaTrader. © 2026 TradeQuant Futures.</p>
+<section class="tight"><div class="wrap">
+ <div class="kicker">Free tools</div>
+ <h2>Run the numbers before you pay for another evaluation.</h2>
+ <div class="tools"><a class="tool" href="https://www.tradequantfutures.com/tools/eval-planner.html"><b>Evaluation Planner</b><span>Days to target at your risk</span></a><a class="tool" href="https://www.tradequantfutures.com/tools/drawdown-calculator.html"><b>Drawdown Calculator</b><span>Where your floor really is</span></a><a class="tool" href="https://www.tradequantfutures.com/tools/position-size.html"><b>Position Size</b><span>Contracts that fit your stop</span></a><a class="tool" href="https://www.tradequantfutures.com/tools/account-stacking-planner.html"><b>Account Stacking</b><span>Exposure across firms</span></a><a class="tool" href="https://www.tradequantfutures.com/tools/consistency-rule-calculator.html"><b>Consistency Rule</b><span>Will a big day block payout?</span></a><a class="tool" href="https://www.tradequantfutures.com/tools/daily-loss-lockout.html"><b>Daily Lockout</b><span>Your stop-for-the-day number</span></a><a class="tool" href="https://www.tradequantfutures.com/tools/payout-eligibility.html"><b>Payout Eligibility</b><span>When you can withdraw</span></a><a class="tool" href="https://www.tradequantfutures.com/tools/prop-firm-matcher.html"><b>Prop Firm Matcher</b><span>Rules that fit your style</span></a></div>
+</div></section>
+
+<section class="tight"><div class="wrap"><div class="grid g2" style="margin-top:0">
+ <div class="photo"><img src="img/m1.jpg" alt="Fictional brand character in a studio"><span class="lbl" style="top:14px;bottom:auto">AI-generated · fictional brand character</span><div class="ov"><div class="kicker" style="color:#E6D7B8">New · Morning Plan</div><p class="pull">Every account’s contracts and lockout, decided before the open.</p><a class="btn g" href="products.html#plan" style="margin-top:10px">See Morning Plan →</a></div></div>
+ <div class="ledger"><div class="kicker" style="color:#E6D7B8">Example morning · MNQ · 20-pt stop</div><div class="l"><span>MFF Rapid 50K</span><b>5 · lockout $465</b></div><div class="l"><span>Tradeify Select 50K</span><b>4 · lockout $396</b></div><div class="l"><span>Topstep 50K</span><b>1 · lockout $150</b></div><p style="font-size:12.5px;color:#9AA3B5;margin-top:12px">Example accounts. Planning tool; it doesn’t place trades.</p></div>
+</div></div></section>
+
+<section class="tight" id="join"><div class="wrap"><div class="capture">
+ <div><div class="kicker" style="color:#C9CEFF">Free · The Prop Rulebook</div><h2>Every rule that can end your account, on one page.</h2><p>MFF, Lucid and Tradeify 50K rules: drawdown, daily limits, contract caps, news and automation policies. Dated and sourced, plus weekly notes from the Lab.</p></div>
+ <div><form class="em"><input type="email" placeholder="you@email.com" aria-label="Email" required><button>Send it</button></form><p class="formmsg">Opens your email app with a request to tradequantfutures@gmail.com. By sending, you agree we may email you the Rulebook and Lab notes. Unsubscribe anytime; see our <a href="https://www.tradequantfutures.com/legal/privacy.html" style="text-decoration:underline">privacy policy</a>.</p></div>
+</div></div></section>
+<footer><div class="wrap">
+ <div class="cols"><div><a class="logo" href="index.html"><span class="mark"></span>TradeQuant</a><p style="margin-top:12px">The Quant Prop Way. Intelligent futures automation designed around your account.</p></div>
+ <div><b>Products</b><a href="products.html#plan">Morning Plan</a><a href="products.html#kit">Prop Eval Risk Kit</a><a href="products.html#toolkit">Hybrid Method Toolkit</a><a href="products.html#build">Custom NT8 Build</a><a href="products.html#monitor">Risk Monitor</a></div>
+ <div><b>Learn</b><a href="compare.html">Compare prop firms</a><a href="deals.html">Deals</a><a href="method.html">The Quant Prop Way</a><a href="portfolio.html">Portfolio Architecture</a><a href="tools.html">Free tools</a><a href="technology.html">Technology</a></div>
+ <div><b>Company</b><a href="lab.html">The Lab</a><a href="start.html">Start here</a><a href="journal.html">Modern Quant journal</a></div>
+ <div><b>Legal</b><a href="https://www.tradequantfutures.com/legal/risk-disclosure.html">Risk disclosure</a><a href="https://www.tradequantfutures.com/legal/terms.html">Terms</a><a href="https://www.tradequantfutures.com/legal/refunds.html">Refunds</a><a href="https://www.tradequantfutures.com/legal/privacy.html">Privacy</a><a href="https://www.tradequantfutures.com/legal/affiliate-disclosure.html">Affiliate disclosure</a><a href="mailto:tradequantfutures@gmail.com">Contact</a></div></div>
+ <p class="disc">Futures trading involves substantial risk of loss and is not suitable for every investor. TradeQuant provides software tools and education, not investment advice. Interactive examples use hypothetical accounts. Software test results are not trading results. Images labeled AI-generated show a fictional brand character. Today TradeQuant has no affiliate relationship with any prop firm; if that changes, affiliate links will be labeled next to the link, and rankings are never ordered by commission.</p>
 </div></footer>
-
-</body>
-</html>
+<script src="engine.js"></script><script src="site.js"></script>
+</body></html>
