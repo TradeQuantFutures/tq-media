@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance Lab — TradeQuant Futures</title>
+<meta name="description" content="Beyond the theory. Explore the science, strategy and technology behind systematic futures trading: verified software tests, a live account-sizing demo and the evidence gate for every future strategy report.">
+<meta name="theme-color" content="#142039">
+<link rel="stylesheet" href="assets/tq.css">
+<link rel="stylesheet" href="assets/fx/fx.css">
+<style>
+.bg-night{background:radial-gradient(900px 520px at 75% -10%,#24395F 0%,rgba(36,57,95,0) 70%),linear-gradient(180deg,#142039 0%,#101A30 100%)}
+.lh{padding:84px 0 72px;overflow:hidden;position:relative}
+.lh-cine{background:radial-gradient(1000px 600px at 78% 10%,#22375E 0%,rgba(34,55,94,0) 65%),radial-gradient(700px 500px at 0% 100%,#16284A 0%,rgba(22,40,74,0) 65%),linear-gradient(180deg,#0E172A 0%,#0A1222 100%)}
+.lh-illus{position:absolute;right:40px;bottom:20px;z-index:1}
+@media (max-width:900px){.lh-illus{right:22px;bottom:12px}}
+.lh-cine::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(189,167,128,.5),transparent)}
+.lh .grid12{align-items:center}
+.lh-copy{grid-column:1/span 6}
+.lh h1{font-size:80px;line-height:1;color:#F6F4EF}
+.lh .lead{margin-top:22px;color:#C9D0DC;font-size:20px;max-width:540px}
+.lh-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.lh-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(220,227,234,.2);color:#E9EDF2;text-decoration:none;font:600 14.5px/1 var(--sans)}
+.lh-nav a:hover{border-color:var(--champagne);color:#fff}
+.board{grid-column:8/span 5;background:rgba(255,255,255,.04);border:1px solid rgba(220,227,234,.14);border-radius:22px;padding:24px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.board h2{font:500 28px/1.1 var(--serif);color:#F4F1EA;margin-bottom:6px}
+.board>p{font-size:14.5px;color:#A7B3C6;margin-bottom:16px}
+.board-r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-top:1px solid rgba(220,227,234,.1);font-size:15px;color:#DCE3EA}
+.board-r small{display:block;color:#A7B3C6;font-size:13px}
+/* inventory */
+.inv{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff}
+.inv-r{display:grid;grid-template-columns:1.3fr 150px 1.6fr 1.3fr;gap:18px;align-items:center;padding:18px 24px;border-top:1px solid var(--line);font-size:15px}
+.inv-r:first-child{border-top:0;background:var(--ivory);font:600 14px/1.3 var(--sans);color:var(--midnight)}
+.inv-r b{color:var(--midnight);font-weight:600}
+.inv-r .src{color:var(--mute);font-size:14px}
+.run{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;margin-top:24px;padding:24px 28px;border-radius:20px;background:var(--midnight);color:#C9D0DC}
+.run b{display:block;font:500 28px/1.1 var(--serif);color:#F4F1EA;margin-bottom:6px}
+.run-out{grid-column:1/-1;font:500 15px/1.5 var(--sans);color:#DCE3EA;font-variant-numeric:tabular-nums}
+.run-out:empty{display:none}
+.run .btn-light{min-width:220px}
+/* awaiting slots */
+.await{position:relative;border:1.5px dashed rgba(82,118,157,.45);border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(238,242,246,.7));padding:30px;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate;overflow:hidden}
+.await .fx-market{z-index:-1}
+.await-tag{position:absolute;left:20px;top:18px;right:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.await h3{font:500 30px/1.1 var(--serif);color:var(--midnight);margin-bottom:8px}
+.await p{color:#4A505B;font-size:15.5px;max-width:560px}
+.await ul{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.await li{font:500 13.5px/1 var(--sans);color:var(--midnight);background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 12px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.met{border:1px solid var(--line);border-radius:16px;padding:18px;background:#fff}
+.met b{display:block;font:600 30px/1 var(--sans);color:#7D8491;margin:10px 0 8px}
+.met span{font:600 15px/1.3 var(--sans);color:var(--midnight)}
+.met small{display:block;font-size:13px;color:var(--mute)}
+.axes{position:absolute;inset:64px 24px 120px 56px;border-left:1px solid rgba(20,32,57,.25);border-bottom:1px solid rgba(20,32,57,.25);pointer-events:none}
+/* sizing lab */
+.lab{display:grid;grid-template-columns:360px 1fr;gap:28px;align-items:start}
+.lab-ctl{background:rgba(255,255,255,.04);border:1px solid rgba(220,227,234,.14);border-radius:20px;padding:22px;display:grid;gap:16px}
+.lab-ctl .field>span{color:#F4F1EA}
+.lab>*,.lab-ctl .field,.lab-ctl .two>*{min-width:0}
+.lab-ctl select{max-width:100%;text-overflow:ellipsis}
+.lab-ctl h3{font:500 22px/1.1 var(--serif);color:#F4F1EA}
+.lab-ctl .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lab-ctl .acc{border-top:1px solid rgba(220,227,234,.12);padding-top:14px;display:grid;gap:10px}
+.lab-ctl .acc b{font:600 14px/1.2 var(--sans);color:#DCE3EA}
+.lab-ctl input,.lab-ctl select{min-height:44px;font-size:15px}
+.lab-ctl label.field{gap:6px}
+.lab-ctl label.field>span{font-size:13px;color:#C9D0DC}
+.calc{margin-top:18px;border:1px solid rgba(220,227,234,.12);border-radius:16px;overflow:auto;background:var(--ui-bg)}
+.calc table{width:100%;border-collapse:collapse;font:500 14px/1.35 var(--sans);color:#DCE3EA;font-variant-numeric:tabular-nums;min-width:560px}
+.calc th,.calc td{padding:11px 14px;text-align:right;border-bottom:1px solid rgba(255,255,255,.06)}
+.calc th:first-child,.calc td:first-child{text-align:left;color:#A7B3C6}
+.calc thead th{color:#F4F1EA;font-weight:600}
+.lab-notes{margin-top:14px;display:grid;gap:6px;font-size:14px;color:#C3CBD8}
+/* forward + gate */
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.steps4 li{list-style:none;border-top:1px solid var(--line);padding-top:16px}
+.steps4 b{display:block;font:600 14px/1 var(--sans);color:var(--champagne-ink);margin-bottom:8px}
+.steps4 strong{display:block;font:600 17px/1.3 var(--sans);color:var(--midnight);margin-bottom:6px}
+.steps4 span{font-size:15px;color:var(--mute)}
+.gate{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start}
+.gate-list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:20px;background:#fff;overflow:hidden}
+.gate-list li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:15px 20px;border-top:1px solid var(--line);font-size:15.5px}
+.gate-list li:first-child{border-top:0}
+.gate-list i{width:20px;height:20px;border-radius:6px;border:1.5px solid rgba(82,118,157,.6);margin-top:2px}
+.gate-list b{color:var(--midnight)}
+.gate-list span{display:block;color:var(--mute);font-size:14px}
+.labels{display:grid;gap:12px}
+.labels div{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:#fff}
+.labels p{font-size:14.5px;color:var(--mute);margin-top:8px}
+.cftc{margin-top:28px;border:1px solid rgba(20,32,57,.25);border-radius:16px;padding:22px 24px;background:var(--ivory)}
+.cftc h3{font-size:16px;margin-bottom:10px}
+.cftc p{font-size:14.5px;line-height:1.6;color:#3A3F47}
+@media (max-width:1180px){.lh-copy{grid-column:1/-1}.board{grid-column:1/-1;margin-top:36px}.lh .grid12{display:block}.lab{grid-template-columns:minmax(0,1fr)}.metrics{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){
+  .lh{padding:40px 0 48px}
+  .lh h1{font-size:46px}
+  .lh .lead{font-size:17px}
+  .board{padding:18px;margin-top:28px}
+  .inv{border:0;background:transparent;overflow:visible}
+  .inv-r:first-child{display:none}
+  .inv-r{grid-template-columns:1fr;gap:8px;border:1px solid var(--line);border-radius:16px;margin-bottom:12px;background:#fff;padding:16px 18px}
+  .run{grid-template-columns:1fr;padding:20px}
+  .run .btn-light{width:100%}
+  .g2,.gate{grid-template-columns:1fr}
+  .await{padding:22px;min-height:300px}
+  .await h3{font-size:25px}
+  .metrics{grid-template-columns:1fr 1fr;gap:10px}
+  .met{padding:14px}.met b{font-size:24px}
+  .steps4{grid-template-columns:1fr 1fr}
+  .axes{inset:64px 18px 150px 34px}
+}
+</style>
+</head>
+<body class="hdr-dark">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="TradeQuant Futures home"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#142039"/><path d="M8 24.5h4.2l4-7 3.6 4.2L26 10" fill="none" stroke="#BDA780" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="10" r="2.2" fill="#BDA780"/></svg><span class="brand-name">TradeQuant</span><span class="brand-sub">Futures</span></a>
+  <nav class="nav" aria-label="Main"><a href="algorithms.html">Algorithms</a><a href="customize.html">Custom Development</a><a href="product-morning-plan.html">Prop Trading Tools</a><a href="performance-lab.html" aria-current="page">Performance Lab</a><a href="https://www.tradequantfutures.com/intel/compare.html">Prop Finder</a><a href="https://www.tradequantfutures.com/research.html">Quant Research</a><a href="support.html">Support</a></nav>
+  <div class="hdr-cta"><a class="btn btn-ghost btn-sm" href="customize.html">Customize</a><a class="btn btn-primary btn-sm" href="product-morning-plan.html#buy">Buy · $39</a></div>
+  <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+</div></header>
+<div class="sheet" role="dialog" aria-label="Menu"><div class="sheet-top"><a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#142039"/><path d="M8 24.5h4.2l4-7 3.6 4.2L26 10" fill="none" stroke="#BDA780" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="10" r="2.2" fill="#BDA780"/></svg><span class="brand-name">TradeQuant</span></a><button class="menu-btn sheet-close" style="display:inline-flex" aria-label="Close menu"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <nav aria-label="Mobile"><a href="algorithms.html">Algorithms</a><a href="customize.html">Custom Development</a><a href="product-morning-plan.html">Prop Trading Tools</a><a href="performance-lab.html">Performance Lab</a><a href="https://www.tradequantfutures.com/intel/compare.html">Prop Finder</a><a href="https://www.tradequantfutures.com/research.html">Quant Research</a><a href="support.html">Support</a></nav>
+  <div class="btn-row"><a class="btn btn-primary" href="product-morning-plan.html#buy">Buy Morning Plan · $39</a><a class="btn btn-ghost" href="customize.html">Build Your Algorithm</a></div>
+</div>
+<main id="main">
+
+<section class="lh lh-cine on-dark fx-scene" data-fx-scene>
+  <span class="fx-illus on-d lh-illus">Background chart: illustrative synthetic data</span>
+  <canvas class="fx-market fx-fade-y" data-fx-market data-theme="dark" data-seed="17" data-opacity="0.16" data-layers="3" aria-hidden="true"></canvas>
+  <div class="wrap grid12">
+    <div class="lh-copy">
+      <div class="kicker">TradeQuant Performance Lab</div>
+      <h1>Beyond the theory.</h1>
+      <p class="lead">Explore the science, strategy and technology behind systematic futures trading.</p>
+      <nav class="lh-nav" aria-label="Performance Lab sections"><a href="#inventory">Evidence</a><a href="#execution">Execution charts</a><a href="#reports">Strategy reports</a><a href="#sizing">Account sizing</a><a href="#forward">Forward simulation</a><a href="#gate">Evidence gate</a></nav>
+    </div>
+    <aside class="board" aria-label="Evidence status">
+      <h2>Evidence status</h2>
+      <p>What is verified today, and what is still waiting. Updated 2 Dec 2026.</p>
+      <div class="board-r"><span>Software tests<small>Morning Plan engine · Risk Engine core</small></span><span class="ev ev-soft">Verified</span></div>
+      <div class="board-r"><span>Firm rules<small>34 presets, each linked and dated</small></span><span class="ev ev-soft">Sourced</span></div>
+      <div class="board-r"><span>Strategy execution charts<small>NinjaTrader, entries and exits</small></span><span class="ev ev-wait">Awaiting</span></div>
+      <div class="board-r"><span>Strategy reports<small>Equity, drawdown, distribution</small></span><span class="ev ev-wait">Awaiting</span></div>
+      <div class="board-r"><span>Live trading results<small>None published</small></span><span class="ev ev-wait">None</span></div>
+    </aside>
+  </div>
+</section>
+
+<!-- EVIDENCE INVENTORY -->
+<section class="sec bg-white" id="inventory">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="kicker">Evidence inventory</div><h2>Every claim, with its source.</h2></div>
+      <p class="lead">Today the verified evidence is software evidence: tests of the code that sizes accounts. These are software tests, not trading results.</p>
+    </div>
+    <div class="inv" role="table" aria-label="Evidence inventory">
+      <div class="inv-r" role="row"><span>Item</span><span>Class</span><span>Result</span><span>Source &amp; date</span></div>
+      <div class="inv-r" role="row"><b>Morning Plan engine v1.1</b><span><span class="ev ev-soft">Software test</span></span><span><b>33 checks</b> passed + <b>100,000</b> random scenarios, 0 failures</span><span class="src">Engine test suite, re-run 2 Dec 2026</span></div>
+      <div class="inv-r" role="row"><b>Risk Engine core (C#)</b><span><span class="ev ev-soft">Software test</span></span><span><b>30/30</b> unit tests + <b>200,000</b> random property cases, 0 failures</span><span class="src">.NET 8, C# 5 rules, re-run 2 Dec 2026 · not yet compiled in NinjaTrader&nbsp;8</span></div>
+      <div class="inv-r" role="row"><b>Firm plan presets</b><span><span class="ev ev-soft">Source check</span></span><span><b>34</b> presets from 6 firms, each linked to the firm’s own page</span><span class="src">Verified 1–2 Dec 2026 · rules change, confirm with the firm</span></div>
+      <div class="inv-r" role="row"><b>Strategy execution charts</b><span><span class="ev ev-wait">Awaiting</span></span><span>No verified NinjaTrader chart yet</span><span class="src">—</span></div>
+      <div class="inv-r" role="row"><b>Strategy reports</b><span><span class="ev ev-wait">Awaiting</span></span><span>No verified NinjaTrader report yet</span><span class="src">—</span></div>
+      <div class="inv-r" role="row"><b>Live trading results</b><span><span class="ev ev-wait">None</span></span><span>None published</span><span class="src">—</span></div>
+    </div>
+    <div class="run on-dark">
+      <div><b>Run the checks yourself</b><span>Your browser runs 10,000 random account scenarios through the same engine and tests six rules: size is a whole number and never negative; a blocked account has zero size; risk never exceeds the per-trade allowance; Reduced is exactly half size; a further loss never increases size; a wider stop never increases size.</span></div>
+      <button class="btn btn-light" id="runBtn" type="button">Run 10,000 checks</button>
+      <div class="run-out" id="runOut" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXECUTION CHARTS -->
+<section class="sec bg-mist" id="execution">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="kicker">Strategy execution charts</div><h2>Entries and exits, on NinjaTrader charts.</h2></div>
+      <p class="lead">Each chart will name the strategy, its version and the testing environment. Until a verified chart exists, the slot stays empty.</p>
+    </div>
+    <div class="g2">
+      <div class="await"><canvas class="fx-market" data-fx-market data-theme="light" data-seed="61" data-opacity=".05" data-layers="2" aria-hidden="true"></canvas>
+        <div class="await-tag"><span class="ev ev-wait">Awaiting verified NinjaTrader report</span><span class="fx-illus">Illustrative background · not a result</span></div>
+        <h3>Execution chart · algorithm in development</h3><p>Will show: entries, exits, stop and target placement, contract size per account, and the session.</p>
+        <ul><li>Strategy &amp; version</li><li>Instrument</li><li>Date range</li><li>Sim / backtest / live label</li></ul></div>
+      <div class="await"><canvas class="fx-market" data-fx-market data-theme="light" data-seed="77" data-opacity=".05" data-layers="2" aria-hidden="true"></canvas>
+        <div class="await-tag"><span class="ev ev-wait">Awaiting verified NinjaTrader report</span><span class="fx-illus">Illustrative background · not a result</span></div>
+        <h3>Reduced and blocked trades</h3><p>Will show: the same signal on several accounts, with the size each account took, reduced or skipped, and why.</p>
+        <ul><li>Account type</li><li>Firm rules used</li><li>Commissions &amp; slippage</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- STRATEGY REPORTS -->
+<section class="sec bg-white" id="reports">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="kicker">Strategy reports</div><h2>The whole report, losses included.</h2></div>
+      <p class="lead">Representative results only, with drawdown and losing periods shown next to the gains. Nothing here is filled until a report passes the evidence gate below.</p>
+    </div>
+    <div class="g2">
+      <div class="await"><div class="axes" aria-hidden="true"></div><div class="await-tag"><span class="ev ev-wait">Awaiting verified NinjaTrader report</span></div><h3>Equity curve &amp; drawdown</h3><p>Closed-trade equity with the drawdown underneath, net of commissions and slippage.</p></div>
+      <div class="await"><div class="axes" aria-hidden="true"></div><div class="await-tag"><span class="ev ev-wait">Awaiting verified NinjaTrader report</span></div><h3>Trade distribution</h3><p>Every trade’s result in a histogram, so the losers are as visible as the winners.</p></div>
+    </div>
+    <div class="metrics" aria-label="Strategy metrics, awaiting a verified report">
+      <div class="met"><span>Net P&amp;L</span><b>—</b><small>Awaiting verified report</small></div>
+      <div class="met"><span>Max drawdown</span><b>—</b><small>Awaiting verified report</small></div>
+      <div class="met"><span>Win rate</span><b>—</b><small>Awaiting verified report</small></div>
+      <div class="met"><span>Average trade</span><b>—</b><small>Awaiting verified report</small></div>
+      <div class="met"><span>Profit factor</span><b>—</b><small>Awaiting verified report</small></div>
+      <div class="met"><span>Total trades</span><b>—</b><small>Awaiting verified report</small></div>
+      <div class="met"><span>Risk-adjusted return</span><b>—</b><small>Awaiting verified report</small></div>
+      <div class="met"><span>Worst day</span><b>—</b><small>Awaiting verified report</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCOUNT-SPECIFIC SIZING -->
+<section class="sec bg-night on-dark fx-scene" id="sizing" data-fx-scene>
+  <canvas class="fx-market fx-fade-y" data-fx-market data-theme="dark" data-seed="29" data-opacity="0.10" data-layers="1" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="kicker">Account-specific sizing · live demo</div><h2>One setting. Three accounts. Your numbers.</h2></div>
+      <p class="lead">Change the strategy setting or any account. Every figure is calculated now, in your browser, by the Morning Plan engine v1.1. A software demonstration, not a trading result.</p>
+    </div>
+    <div class="lab">
+      <form class="lab-ctl" id="labForm" onsubmit="return false">
+        <h3>Strategy setting</h3>
+        <div class="two">
+          <label class="field"><span>Instrument</span><select id="lIns"><option>MNQ</option><option>MES</option><option>MYM</option><option>MGC</option><option>NQ</option><option>ES</option></select></label>
+          <label class="field"><span>Trades / day</span><select id="lTpd"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+        </div>
+        <label class="field"><span>Stop (ticks)</span><input type="number" id="lStop" min="2" max="400" value="80"></label>
+        <div id="lAccts"></div>
+      </form>
+      <div>
+        <div class="acx-bar"><span><b>Result</b> · Morning Plan engine v1.1</span><span class="ui-tag">Your inputs · not live data</span></div>
+        <div id="lOut"></div>
+        <div class="calc"><table id="lCalc"></table></div>
+        <div class="lab-notes" id="lNotes"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORWARD SIMULATION -->
+<section class="sec bg-ivory" id="forward">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="kicker">Forward simulation</div><h2>Tested forward, in simulation, before anything is sold.</h2></div>
+      <p class="lead">Backtests are designed with hindsight. Our algorithms must also run forward on a segregated NinjaTrader simulation account. This is the planned protocol; none has been run yet.</p>
+    </div>
+    <ol class="steps4" style="padding:0">
+      <li><b>01</b><strong>Freeze the version</strong><span>One strategy version and one settings file per test.</span></li>
+      <li><b>02</b><strong>Segregated Sim account</strong><span>NinjaTrader simulation only. Never a live or funded account.</span></li>
+      <li><b>03</b><strong>Real costs</strong><span>Commissions and slippage stated and applied to every trade.</span></li>
+      <li><b>04</b><strong>Publish all of it</strong><span>Every trade and every losing day, through the evidence gate.</span></li>
+    </ol>
+    <div class="await"><canvas class="fx-market" data-fx-market data-theme="light" data-seed="91" data-opacity=".05" data-layers="2" aria-hidden="true"></canvas><div class="await-tag"><span class="ev ev-wait">Awaiting verified NinjaTrader report</span><span class="fx-illus">Illustrative background · not a result</span></div><h3>Forward simulation log</h3><p>Start date, sessions traded, trades, net result after costs, maximum drawdown and the firm rules simulated.</p></div>
+  </div>
+</section>
+
+<!-- EVIDENCE GATE -->
+<section class="sec bg-white" id="gate">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="kicker">Evidence publication gate</div><h2>Nothing is published until every box is filled.</h2></div>
+      <p class="lead">Every chart, report or recording must record these fields. Losses and drawdown are always included. Figures are never altered, and third-party results are never presented as TradeQuant’s.</p>
+    </div>
+    <div class="gate">
+      <ul class="gate-list" aria-label="Required fields">
+        <li><i></i><span><b>Source</b><span>Original NinjaTrader export or recording, kept on file</span></span></li>
+        <li><i></i><span><b>Strategy &amp; version</b><span>Name, version number and settings file</span></span></li>
+        <li><i></i><span><b>Instrument</b><span>Contract and session</span></span></li>
+        <li><i></i><span><b>Date range</b><span>First and last trade date, with no gaps hidden</span></span></li>
+        <li><i></i><span><b>Account type</b><span>Evaluation, funded, simulation or personal, and the firm rules</span></span></li>
+        <li><i></i><span><b>Test settings</b><span>Data source, fill model, starting balance</span></span></li>
+        <li><i></i><span><b>Commissions &amp; slippage</b><span>Per contract, applied to every trade</span></span></li>
+        <li><i></i><span><b>Limitations</b><span>What the test cannot show, in plain words</span></span></li>
+        <li><i></i><span><b>Review</b><span>Regulatory and advertising review before publication</span></span></li>
+      </ul>
+      <div class="labels">
+        <div><span class="ev ev-live">Live</span><p>Real orders in a real account. Shown only with the account type and the full period.</p></div>
+        <div><span class="ev ev-sim">Simulated</span><p>NinjaTrader simulation, run forward. Hypothetical: no real money at risk.</p></div>
+        <div><span class="ev ev-bt">Backtest</span><p>Historical data, run after the fact. Hypothetical and designed with hindsight.</p></div>
+        <div><span class="ev ev-soft">Software test</span><p>Proves the code does what it says. Says nothing about trading profit.</p></div>
+      </div>
+    </div>
+    <div class="cftc">
+      <h3>CFTC Rule 4.41: hypothetical performance disclaimer</h3>
+      <p>HYPOTHETICAL OR SIMULATED PERFORMANCE RESULTS HAVE CERTAIN LIMITATIONS. UNLIKE AN ACTUAL PERFORMANCE RECORD, SIMULATED RESULTS DO NOT REPRESENT ACTUAL TRADING. ALSO, SINCE THE TRADES HAVE NOT BEEN EXECUTED, THE RESULTS MAY HAVE UNDER-OR-OVER COMPENSATED FOR THE IMPACT, IF ANY, OF CERTAIN MARKET FACTORS, SUCH AS LACK OF LIQUIDITY. SIMULATED TRADING PROGRAMS IN GENERAL ARE ALSO SUBJECT TO THE FACT THAT THEY ARE DESIGNED WITH THE BENEFIT OF HINDSIGHT. NO REPRESENTATION IS BEING MADE THAT ANY ACCOUNT WILL OR IS LIKELY TO ACHIEVE PROFIT OR LOSSES SIMILAR TO THOSE SHOWN.</p>
+    </div>
+    <p class="note" style="margin-top:18px">No product, algorithm or custom build is guaranteed to pass an evaluation, earn a profit or qualify for a payout.</p>
+  </div>
+</section>
+</main>
+<footer class="ftr"><div class="wrap">
+  <div class="ftr-top">
+    <div><a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#142039"/><path d="M8 24.5h4.2l4-7 3.6 4.2L26 10" fill="none" stroke="#BDA780" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="10" r="2.2" fill="#BDA780"/></svg><span class="brand-name">TradeQuant</span><span class="brand-sub">Futures</span></a>
+      <p style="margin-top:20px;max-width:340px">The Quant Prop Way. Quantitative intelligence and customized automation for futures prop traders on NinjaTrader&nbsp;8.</p>
+      <p style="margin-top:16px"><a href="mailto:tradequantfutures@gmail.com">tradequantfutures@gmail.com</a></p></div>
+    <div><h4>Products</h4><ul><li><a href="product-morning-plan.html">Morning Plan</a></li><li><a href="algorithms.html">Algorithms · early access</a></li><li><a href="index.html#methodology">Risk Engine · in development</a></li></ul></div>
+    <div><h4>Development</h4><ul><li><a href="customize.html">Customize My Algorithm</a></li><li><a href="bespoke.html">TradeQuant Bespoke</a></li><li><a href="index.html#methodology">How we test</a></li></ul></div>
+    <div><h4>Free tools</h4><ul><li><a href="https://www.tradequantfutures.com/intel/compare.html">Prop Finder</a></li><li><a href="https://www.tradequantfutures.com/tools/prop-firm-matcher.html">Prop firm matcher</a></li><li><a href="https://www.tradequantfutures.com/tools/">All calculators</a></li><li><a href="https://www.tradequantfutures.com/research.html">Quant Research</a></li><li><a href="support.html">Support</a></li><li><a href="performance-lab.html">Performance Lab</a></li><li><a href="index.html#about">About</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="https://www.tradequantfutures.com/legal/risk-disclosure.html">Risk disclosure</a></li><li><a href="https://www.tradequantfutures.com/legal/terms.html">Terms</a></li><li><a href="https://www.tradequantfutures.com/legal/privacy.html">Privacy</a></li><li><a href="https://www.tradequantfutures.com/legal/refunds.html">Refunds</a></li><li><a href="https://www.tradequantfutures.com/legal/affiliate-disclosure.html">Affiliate disclosure</a></li></ul></div>
+  </div>
+  <div class="risk"><h4>Risk disclosure</h4><div>
+    <p>Futures trading involves substantial risk of loss and is not suitable for every investor. You can lose more than your initial deposit. TradeQuant Futures provides software, tools and education. Nothing on this site is a recommendation to trade: it is not financial advice or investment advice. We do not manage money or place trades for you.</p>
+    <p>Simulated or hypothetical results have inherent limitations and do not represent actual trading. No product, algorithm or custom build is guaranteed to pass an evaluation, earn a profit or qualify for a payout. Prop firm rules change; confirm every rule on the firm’s own page.</p>
+    <p>NinjaTrader is a registered trademark of NinjaTrader Group, LLC. TradeQuant Futures is not affiliated with NinjaTrader or with any prop firm named on this site. People pictured are AI-generated fictional brand characters.</p>
+  </div></div>
+  <div class="ftr-bot"><span>© 2026 TradeQuant Futures</span><nav aria-label="Legal"><a href="https://www.tradequantfutures.com/legal/risk-disclosure.html">Risk disclosure</a><a href="https://www.tradequantfutures.com/legal/terms.html">Terms</a><a href="https://www.tradequantfutures.com/legal/privacy.html">Privacy</a><a href="https://www.tradequantfutures.com/legal/refunds.html">Refunds</a></nav></div>
+</div></footer>
+<script src="assets/engine.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/labcheck.js"></script>
+<script src="assets/fx/market.js"></script>
+<script src="assets/fx/fx.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, M = tqMoney;
+  var ex = tqExamples(), base = ex.map(function (a) { return { id: a.preset, bal: a.balance, peak: a.peak, pnl: a.pnlToday || 0, tag: a.tag }; });
+  var opts = TQ_PRESETS.map(function (p) { return '<option value="' + p.id + '">' + tqEsc(p.name) + '</option>'; }).join('');
+  $('lAccts').innerHTML = base.map(function (b, i) {
+    return '<div class="acc"><b>' + b.tag + '</b><label class="field"><span>Firm plan</span><select data-i="' + i + '" data-k="id">' + opts + '</select></label>' +
+      '<div class="two"><label class="field"><span>Balance</span><input type="number" step="10" data-i="' + i + '" data-k="bal" value="' + b.bal + '"></label><label class="field"><span>Highest balance</span><input type="number" step="10" data-i="' + i + '" data-k="peak" value="' + b.peak + '"></label></div>' +
+      '<label class="field"><span>P&amp;L so far today</span><input type="number" step="10" data-i="' + i + '" data-k="pnl" value="' + b.pnl + '"></label></div>';
+  }).join('');
+  base.forEach(function (b, i) { document.querySelector('select[data-i="' + i + '"]').value = b.id; });
+  var tags = ['Account A', 'Account B', 'Account C'];
+  function draw() {
+    var s = Object.assign({}, TQ.settings, { instrument: $('lIns').value, tradesPerDay: +$('lTpd').value, stopTicks: Math.max(1, +$('lStop').value || 1) });
+    var accts = base.map(function (b, i) {
+      var p = TQ_PRESETS.filter(function (x) { return x.id === b.id; })[0];
+      var a = tqFromPreset(b.id, (p.firm || '').replace('My Funded Futures', 'MFF').replace('Lucid Trading', 'Lucid'), +b.bal, Math.max(+b.peak, +b.bal));
+      a.pnlToday = +b.pnl || 0; a.tag = tags[i]; a.desc = (p.name.split(': ')[1] || p.name) + ' · ' + (a.phase === 'funded' ? 'Funded' : 'Evaluation'); return a;
+    });
+    tqRenderAccounts($('lOut'), accts, s, { compact: false });
+    var P = accts.map(function (a) { return tqPlan(a, s); });
+    var row = function (k, f) { return '<tr><td>' + k + '</td>' + P.map(function (p, i) { return '<td>' + f(p, accts[i]) + '</td>'; }).join('') + '</tr>'; };
+    $('lCalc').innerHTML = '<thead><tr><th>Engine output</th>' + tags.map(function (t) { return '<th>' + t + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      row('Drawdown floor', function (p) { return p.floor == null ? '—' : M(p.floor); }) +
+      row('Room after ' + M(s.buffer) + ' buffer', function (p) { return M(p.room); }) +
+      row('Lockout today', function (p) { return p.lockout ? M(p.lockout) : '—'; }) +
+      row('Risk per contract', function (p) { return p.perContract ? '$' + p.perContract.toFixed(2) : '—'; }) +
+      row('Risk per trade', function (p) { return p.riskPerTrade ? M(Math.floor(p.riskPerTrade)) : '—'; }) +
+      row('Full size', function (p) { return p.fullQty + ' ' + s.instrument; }) +
+      row('Final size', function (p) { return '<b style="color:#fff">' + p.qty + ' ' + s.instrument + '</b>'; }) + '</tbody>';
+    $('lNotes').innerHTML = P.map(function (p, i) { return p.notes.length ? '<div><b style="color:#F4F1EA">' + tags[i] + ':</b> ' + p.notes.map(tqEsc).join(' ') + '</div>' : ''; }).join('');
+  }
+  $('labForm').addEventListener('input', function (e) { var t = e.target; if (t.dataset.i != null) base[+t.dataset.i][t.dataset.k] = t.value; draw(); });
+  $('labForm').addEventListener('change', function (e) { var t = e.target; if (t.dataset.i != null) base[+t.dataset.i][t.dataset.k] = t.value; draw(); });
+  draw();
+
+  $('runBtn').addEventListener('click', function () {
+    var b = this; b.disabled = true; $('runOut').textContent = 'Running…';
+    setTimeout(function () {
+      var t = performance.now(), r = tqLabCheck(10000, (Date.now() % 1e9) | 0), ms = Math.round(performance.now() - t);
+      $('runOut').textContent = r.pass.toLocaleString('en-US') + ' of ' + r.n.toLocaleString('en-US') + ' scenarios passed all six rules' + (r.fail ? ' · ' + r.fail + ' failed: ' + r.first : '') + ' · ' + ms + ' ms · statuses seen: ' + r.counts.TRADE + ' eligible, ' + r.counts.REDUCE + ' reduced, ' + r.counts.LOCK + ' blocked. Software test, not a trading result.';
+      b.disabled = false; b.textContent = 'Run again';
+    }, 30);
+  });
+})();
+</script>
+</body>
+</html>

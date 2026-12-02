@@ -1,0 +1,84 @@
+/* TradeQuant FX · visual technology system (v1). Depends on tokens in tq.css. See FX.md. */
+
+/* ---- (a) Market depth layer ---- */
+.fx-scene{position:relative;isolation:isolate}
+.fx-market{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:-1}
+.fx-fade-y{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 72%,transparent 100%)}
+.fx-fade-x{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%,#000 100%);mask-image:linear-gradient(90deg,transparent 0,#000 30%,#000 100%)}
+.fx-glow{position:absolute;pointer-events:none;z-index:-1;border-radius:50%;filter:blur(10px)}
+.fx-illus{display:inline-flex;align-items:center;gap:8px;font:500 13px/1.3 var(--sans);color:var(--mute)}
+.on-dark .fx-illus,.fx-illus.on-d{color:#A7B3C6}
+.fx-illus::before{content:"";width:14px;height:9px;border:1px solid currentColor;border-radius:2px;opacity:.7;background:linear-gradient(90deg,transparent 45%,currentColor 45% 55%,transparent 55%)}
+
+/* ---- (b) Quantitative data overlay chips ---- */
+.fx-chip{--c:var(--silver);display:inline-grid;grid-template-columns:auto;gap:3px;min-width:150px;padding:12px 14px 13px;border-radius:14px;
+  background:rgba(16,27,48,.9);-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3);
+  border:1px solid rgba(220,227,234,.14);box-shadow:0 20px 40px -18px rgba(5,10,20,.7),0 1px 0 rgba(255,255,255,.06) inset;
+  color:#E9EDF2;font-variant-numeric:tabular-nums lining-nums;
+  transform:translate3d(var(--fx-px,0),var(--fx-py,0),0);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.fx-chip-l{font:600 12.5px/1.2 var(--sans);color:#A9B5C7;display:flex;align-items:center;gap:7px}
+.fx-chip-l::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c)}
+.fx-chip-v{font:600 21px/1.1 var(--sans);color:#fff;letter-spacing:-.01em}
+.fx-chip-s{font:500 12.5px/1.35 var(--sans);color:#A9B5C7}
+.fx-chip-m{display:block;height:4px;border-radius:4px;background:rgba(255,255,255,.1);margin-top:6px;overflow:hidden}
+.fx-chip-m i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#3E6496,#8FB0D8)}
+.fx-ok{--c:var(--ok)}.fx-warn{--c:var(--warn)}.fx-stop{--c:var(--stop)}.fx-info{--c:var(--champagne)}
+.fx-chip-light{background:rgba(255,255,255,.86);border-color:rgba(20,32,57,.08);box-shadow:0 18px 36px -18px rgba(20,32,57,.35);color:var(--midnight)}
+.fx-chip-light .fx-chip-l,.fx-chip-light .fx-chip-s{color:var(--mute)}
+.fx-chip-light .fx-chip-v{color:var(--midnight)}
+.fx-chip-light.fx-ok{--c:#2F8F66}.fx-chip-light.fx-warn{--c:#B07A22}.fx-chip-light.fx-stop{--c:#B5584F}
+html.fx-ready .fx-chip[data-fx-chip]:not(.in){opacity:0;transform:translate3d(var(--fx-px,0),calc(var(--fx-py,0px) + 14px),0)}
+
+/* ---- (c) Dimensional software reveal ---- */
+/* Resting tilt lives in --fx-rx0/--fx-ry0; JS adds the scroll-driven part in --fx-rx/--fx-ry/--fx-ty. */
+.fx-stage{perspective:2000px;perspective-origin:50% 0%}
+.fx-tilt{transform-origin:50% 0%;will-change:transform;
+  transform:translateY(var(--fx-ty,0)) rotateX(calc(var(--fx-rx0,0deg) + var(--fx-rx,0deg))) rotateY(calc(var(--fx-ry0,0deg) + var(--fx-ry,0deg)))}
+[data-fx-depth]{transform:translate3d(var(--fx-px,0),var(--fx-py,0),0)}
+.fx-sheen{position:relative;overflow:hidden}
+.fx-sheen::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,0) 34%,rgba(255,255,255,0) 70%,rgba(255,255,255,.04) 100%)}
+.fx-floor{position:absolute;left:8%;right:8%;bottom:-36px;height:60px;border-radius:50%;background:radial-gradient(closest-side,rgba(5,10,20,.55),transparent);filter:blur(8px);z-index:-1;pointer-events:none}
+
+/* ---- (d) Premium product packaging (true CSS 3D box) ---- */
+.fx-pack{--w:260px;--h:340px;--d:58px;--rx:-7deg;--ry:-27deg;width:var(--w);height:var(--h);perspective:1500px;position:relative;flex:none}
+.fx-pack-box{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.fx-pack:hover .fx-pack-box{--ry:-20deg}
+.fx-pack .f{position:absolute;backface-visibility:hidden;border-radius:3px}
+.fx-pack .front{inset:0;transform:translateZ(calc(var(--d) / 2));padding:26px 24px 22px;display:flex;flex-direction:column;overflow:hidden}
+.fx-pack .side{top:0;left:calc(var(--w) / 2 - var(--d) / 2);width:var(--d);height:var(--h);transform:rotateY(90deg) translateZ(calc(var(--w) / 2))}
+.fx-pack .top{left:0;top:calc(var(--h) / 2 - var(--d) / 2);width:var(--w);height:var(--d);transform:rotateX(90deg) translateZ(calc(var(--h) / 2))}
+.fx-pack::after{content:"";position:absolute;left:4%;right:-14%;bottom:-34px;height:46px;border-radius:50%;background:radial-gradient(closest-side,rgba(5,10,20,.5),transparent);filter:blur(6px);z-index:-1}
+.fx-pack .mk{display:flex;align-items:center;gap:9px;font:600 18px/1 var(--serif)}
+.fx-pack .mk svg{width:26px;height:26px}
+.fx-pack .nm{font:500 44px/.98 var(--serif);letter-spacing:-.01em;margin:auto 0 8px}
+.fx-pack .tg{font:500 13px/1.45 var(--sans);margin:0}
+.fx-pack .foil{height:1px;margin:16px 0 12px;background:linear-gradient(90deg,var(--champagne),rgba(189,167,128,0))}
+.fx-pack .meta{display:flex;justify-content:space-between;font:600 12.5px/1 var(--sans)}
+.fx-pack .scr{margin-top:18px;border-radius:8px;padding:9px;display:grid;gap:5px}
+.fx-pack .scr span{display:flex;justify-content:space-between;align-items:center;font:600 12px/1 var(--sans);padding:6px 8px;border-radius:5px}
+.fx-pack .scr i{font-style:normal;font-weight:700;letter-spacing:.03em}
+/* midnight edition (for light sections) */
+.fx-pack-mid .front{background:radial-gradient(260px 200px at 10% 0%,#2A4170 0%,rgba(42,65,112,0) 70%),linear-gradient(165deg,#1A2A4A,#101A30);color:#F4F1EA;box-shadow:0 0 0 1px rgba(189,167,128,.35) inset}
+.fx-pack-mid .front::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,0) 36%);pointer-events:none}
+.fx-pack-mid .side{background:linear-gradient(90deg,#0C1424,#16233C)}
+.fx-pack-mid .top{background:linear-gradient(180deg,#2C3F63,#1E2E4D)}
+.fx-pack-mid .tg{color:#B9C3D3}.fx-pack-mid .meta{color:var(--champagne)}
+.fx-pack-mid .scr{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.fx-pack-mid .scr span{background:rgba(255,255,255,.04);color:#DCE3EA}
+/* ivory edition (for dark sections) */
+.fx-pack-ivory .front{background:radial-gradient(280px 200px at 12% 0%,#FFFFFF 0%,rgba(255,255,255,0) 70%),linear-gradient(165deg,#FAF8F3,#E8E2D5);color:var(--midnight);box-shadow:0 0 0 1px rgba(189,167,128,.55) inset}
+.fx-pack-ivory .front::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 38%);pointer-events:none}
+.fx-pack-ivory .side{background:linear-gradient(90deg,#BFB49E,#D8CFBE)}
+.fx-pack-ivory .top{background:linear-gradient(180deg,#FFFFFF,#EEE8DC)}
+.fx-pack-ivory .tg{color:#4F5562}.fx-pack-ivory .meta{color:#7A6644}
+.fx-pack-ivory .scr{background:var(--ui-bg)}
+.fx-pack-ivory .scr span{background:rgba(255,255,255,.05);color:#DCE3EA}
+.fx-pack .scr .TRADE{color:var(--ok)}.fx-pack .scr .REDUCE{color:var(--warn)}.fx-pack .scr .LOCK{color:var(--stop)}
+.fx-pack-sm{--w:200px;--h:262px;--d:44px}
+.fx-pack-sm .front{padding:20px 18px 16px}.fx-pack-sm .nm{font-size:34px}.fx-pack-sm .tg{font-size:12.5px}
+
+@media (prefers-reduced-motion:reduce){
+  .fx-chip,.fx-pack-box{transition:none}
+  .fx-pack:hover .fx-pack-box{--ry:-27deg}
+  .fx-tilt{will-change:auto}
+}

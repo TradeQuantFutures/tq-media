@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TradeQuant Bespoke — custom NinjaTrader 8 strategy development · TradeQuant Futures</title>
+<meta name="description" content="TradeQuant Bespoke: your strategy, your accounts, your algorithm. Original NinjaTrader 8 development for the futures prop environment, from $499 ($249.50 deposit), delivered in 5 to 7 days from scope approval.">
+<meta name="theme-color" content="#142039">
+<link rel="stylesheet" href="assets/tq.css">
+<link rel="stylesheet" href="assets/fx/fx.css">
+<style>
+/* Shared inner-page styles: algorithms, bespoke, support */
+.pg{background:linear-gradient(180deg,#F6F4EF 0%,#EEF1F5 100%);padding:40px 0 104px;overflow:hidden}
+.pg.dark{background:radial-gradient(900px 520px at 75% -10%,#24395F 0%,rgba(36,57,95,0) 70%),linear-gradient(180deg,#142039 0%,#101A30 100%);color:#C9D0DC}
+.pg.cine{position:relative;padding-bottom:120px;background:radial-gradient(1000px 600px at 78% 10%,#22375E 0%,rgba(34,55,94,0) 65%),radial-gradient(700px 500px at 0% 100%,#16284A 0%,rgba(22,40,74,0) 65%),linear-gradient(180deg,#0E172A 0%,#0A1222 100%)}
+.pg.cine>.wrap{position:relative;z-index:1}
+.pg.cine::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(189,167,128,.5),transparent)}
+.pg.cine .fx-illus{position:absolute;right:40px;bottom:22px;z-index:1}
+.crumb{font-size:15px;color:var(--mute);margin-bottom:56px}
+.crumb a{color:var(--mute);text-decoration:none}.crumb a:hover{color:var(--midnight)}
+.pg.dark .crumb,.pg.dark .crumb a{color:#A7B3C6}.pg.dark .crumb a:hover{color:#fff}
+.pg .grid12{align-items:center}
+.pg-copy{grid-column:1/span 6}
+.pg-copy.wide{grid-column:1/span 8}
+.pg h1{font-size:76px;line-height:1.02;margin:20px 0 22px;letter-spacing:-.01em}
+.pg.dark h1{color:#F6F4EF}
+.pg .lead{max-width:600px}
+.pg.dark .lead{color:#C9D0DC}
+.pg .btn-row{margin-top:32px}
+.pg-vis{grid-column:8/span 5}
+.pg-vis .photo{aspect-ratio:4/5}
+.pg-vis .photo img{object-position:50% 28%}
+.pg-meta{display:flex;gap:20px;flex-wrap:wrap;margin-top:30px;font-size:14.5px;color:var(--mute)}
+.pg.dark .pg-meta{color:#A7B3C6}
+.pg-meta span{display:inline-flex;gap:8px;align-items:center}
+.pg-meta span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--champagne)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card h3{font:500 30px/1.1 var(--serif);color:var(--midnight);margin-bottom:10px}
+.on-dark .card h3{color:#F4F1EA}
+.card p{color:#4A505B}
+.on-dark .card p{color:#C3CBD8}
+.rl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:0;border-top:1px solid var(--line-d)}
+.rl li{padding:22px 18px 0 0}
+.rl b{display:block;font:500 15px/1 var(--sans);color:var(--champagne);margin-bottom:10px}
+.rl strong{display:block;font:600 16.5px/1.3 var(--sans);color:#F4F1EA;margin-bottom:6px}
+.rl span{font-size:14.5px;line-height:1.45;color:#B7C0CF;display:block}
+.callout{border:1px solid var(--line);border-left:3px solid var(--champagne);border-radius:16px;background:#fff;padding:24px 28px;color:#41464F}
+.callout b{color:var(--midnight)}
+.final{text-align:center}
+.final h2{max-width:760px;margin:0 auto}
+.final .lead{max-width:620px;margin:18px auto 0}
+.final .btn-row{justify-content:center;margin-top:30px}
+@media (max-width:1180px){.pg-copy{grid-column:1/span 7}.pg-vis{grid-column:8/span 5}.rl{grid-template-columns:repeat(3,1fr);gap:8px 16px}}
+@media (max-width:900px){
+  .pg{padding:24px 0 64px}
+  .crumb{margin-bottom:28px}
+  .pg .grid12{display:block}
+  .pg h1{font-size:46px;margin:14px 0 16px}
+  .pg .btn-row{flex-direction:column;align-items:stretch}
+  .pg-vis{margin-top:36px}
+  .pg-vis .photo{aspect-ratio:4/3}
+  .g2,.g3{grid-template-columns:1fr;gap:14px}
+  .rl{grid-template-columns:1fr 1fr}
+  .callout{padding:20px}
+  .final .btn-row .btn{width:100%}
+}
+</style>
+
+<style>
+/* Cinematic technology hero (r6): device + floating panels, no people */
+.bx-copy{grid-column:1/span 5}
+.bx-copy h1{font-size:68px}
+.bx-vis{grid-column:6/span 7;position:relative}
+.bx-stage{position:relative;perspective:1800px;padding:34px 0 70px}
+.bx-mon{transform:rotateY(-13deg) rotateX(4deg);transform-origin:60% 50%;transform-style:preserve-3d;margin-left:90px}
+.bx-bezel{background:linear-gradient(160deg,#2A3344,#0A0F18);padding:12px;border-radius:16px;box-shadow:0 0 0 1px rgba(255,255,255,.1) inset,0 50px 90px -30px rgba(0,0,0,.75),0 20px 40px -20px rgba(0,0,0,.6)}
+.bx-screen{border-radius:6px;overflow:hidden;background:#0B111C;position:relative}
+.bx-screen::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,0) 34%);pointer-events:none}
+.bx-neck{width:90px;height:44px;margin:0 auto;background:linear-gradient(90deg,#1A2130,#3A4458,#1A2130)}
+.bx-foot{width:260px;height:12px;margin:0 auto;border-radius:6px 6px 12px 12px;background:linear-gradient(180deg,#465168,#1A2130);box-shadow:0 22px 30px -10px rgba(0,0,0,.7)}
+.bx-pan{position:absolute;width:214px;padding:13px 15px;border-radius:14px;background:rgba(15,26,46,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(189,167,128,.32);box-shadow:0 24px 50px -16px rgba(0,0,0,.7);color:var(--ui-text);font-variant-numeric:tabular-nums lining-nums;transform:translate3d(var(--fx-px,0),var(--fx-py,0),0)}
+.bx-pan h4{font:600 14px/1.2 var(--sans);color:#F4F1EA;margin:0 0 10px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.bx-pan h4 span{font:600 12.5px/1 var(--sans);color:var(--champagne);white-space:nowrap}
+.bx-pan dl{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;margin:0;font-size:13px}
+.bx-pan dt{white-space:nowrap}
+.bx-pan dt{color:#A7B3C6}.bx-pan dd{margin:0;text-align:right;color:#E8ECF2;font-weight:600}
+.bx-pan dd.ok{color:var(--ok)}.bx-pan dd.warn{color:var(--warn)}.bx-pan dd.stop{color:var(--stop)}
+.bx-p1{left:-10px;top:-8px}
+.bx-p2{right:-40px;top:232px;width:236px}
+.bx-p2 dd{white-space:nowrap}
+.bx-p3{left:0;bottom:-30px;width:236px}
+.bx-cap{font:500 13px/1.45 var(--sans);color:#B7C0CF;margin:48px 0 0 260px;max-width:440px}
+@media (max-width:900px){.bx-cap{margin:16px 0 0}}
+.bx-terms{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.bx-terms li{display:grid;grid-template-columns:220px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.bx-terms b{color:var(--midnight);font-weight:700}.bx-terms span{color:#41464F}
+.bx-h{font:600 16px/1.3 var(--sans)!important;color:var(--midnight);margin:14px 0 0!important}
+.bx-tiers{grid-template-columns:1.45fr 1fr;align-items:start}
+.bx-ess{border:1px solid rgba(189,167,128,.6);box-shadow:var(--sh-2,0 20px 40px -24px rgba(20,32,57,.3))}
+@media (max-width:1180px){.bx-copy{grid-column:1/span 12}.bx-vis{grid-column:1/span 12;margin-top:40px}}
+@media (max-width:900px){
+  .bx-copy h1{font-size:44px}
+  .bx-stage{padding:8px 0 0}
+  .bx-mon{transform:none;margin:0}
+  .bx-bezel{padding:6px;border-radius:10px}
+  .bx-neck,.bx-foot{display:none}
+  .bx-pan{position:static;width:auto;margin-top:12px;transform:none}
+  .bx-tiers{grid-template-columns:1fr}
+  .bx-terms li{grid-template-columns:1fr;gap:2px}
+}
+@media (prefers-reduced-motion:reduce){.bx-pan{transform:none}}
+.bp-price{display:flex;gap:40px;align-items:flex-end;flex-wrap:wrap;margin-top:30px}
+.bp-price div b{display:block;font:500 52px/1 var(--serif);color:var(--midnight);font-variant-numeric:lining-nums}
+.bp-price div span{font-size:15px;color:var(--mute)}
+.tier{display:flex;flex-direction:column;gap:14px}
+.tier .p{font:500 46px/1 var(--serif);color:var(--midnight);font-variant-numeric:lining-nums}
+.tier .p small{font:500 15px/1.3 var(--sans);color:var(--mute);display:block;margin-top:8px}
+.tier .check{margin:8px 0 10px}
+.tier .check li{color:#41464F}
+.tier .btn-row{margin-top:auto}
+.tier.pro{background:var(--ivory)}
+.steps5{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line)}
+.steps5 li{padding:22px 18px 0 0}
+.steps5 b{display:block;font:500 15px/1 var(--sans);color:var(--champagne-ink);margin-bottom:10px}
+.steps5 strong{display:block;font:600 16.5px/1.3 var(--sans);color:var(--midnight);margin-bottom:6px}
+.steps5 span{font-size:14.5px;line-height:1.45;color:var(--mute);display:block}
+.won .check li{color:#41464F}
+@media (max-width:900px){
+  .bp-price{gap:24px;flex-wrap:nowrap}.bp-price div b{font-size:36px}.bp-price div span{font-size:14px}
+  .steps5{grid-template-columns:1fr 1fr;gap:4px 16px}
+  .tier .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="TradeQuant Futures home"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#142039"/><path d="M8 24.5h4.2l4-7 3.6 4.2L26 10" fill="none" stroke="#BDA780" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="10" r="2.2" fill="#BDA780"/></svg><span class="brand-name">TradeQuant</span><span class="brand-sub">Futures</span></a>
+  <nav class="nav" aria-label="Main"><a href="algorithms.html">Algorithms</a><a href="customize.html" aria-current="page">Custom Development</a><a href="product-morning-plan.html">Prop Trading Tools</a><a href="performance-lab.html">Performance Lab</a><a href="https://www.tradequantfutures.com/intel/compare.html">Prop Finder</a><a href="https://www.tradequantfutures.com/research.html">Quant Research</a><a href="support.html">Support</a></nav>
+  <div class="hdr-cta"><a class="btn btn-ghost btn-sm" href="customize.html">Customize</a><a class="btn btn-primary btn-sm" href="product-morning-plan.html#buy">Buy · $39</a></div>
+  <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+</div></header>
+<div class="sheet" role="dialog" aria-label="Menu"><div class="sheet-top"><a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#142039"/><path d="M8 24.5h4.2l4-7 3.6 4.2L26 10" fill="none" stroke="#BDA780" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="10" r="2.2" fill="#BDA780"/></svg><span class="brand-name">TradeQuant</span></a><button class="menu-btn sheet-close" style="display:inline-flex" aria-label="Close menu"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <nav aria-label="Mobile"><a href="algorithms.html">Algorithms</a><a href="customize.html">Custom Development</a><a href="product-morning-plan.html">Prop Trading Tools</a><a href="performance-lab.html">Performance Lab</a><a href="https://www.tradequantfutures.com/intel/compare.html">Prop Finder</a><a href="https://www.tradequantfutures.com/research.html">Quant Research</a><a href="support.html">Support</a></nav>
+  <div class="btn-row"><a class="btn btn-primary" href="product-morning-plan.html#buy">Buy Morning Plan · $39</a><a class="btn btn-ghost" href="customize.html">Build Your Algorithm</a></div>
+</div>
+<main id="main">
+
+<section class="pg dark on-dark cine fx-scene" data-fx-scene>
+  <canvas class="fx-market fx-fade-y" data-fx-market data-theme="dark" data-seed="37" data-opacity=".16" data-layers="3" aria-hidden="true"></canvas>
+  <span class="fx-illus on-d">Background chart: illustrative synthetic data</span>
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> &nbsp;/&nbsp; <a href="customize.html">Custom Development</a> &nbsp;/&nbsp; TradeQuant Bespoke</nav>
+    <div class="grid12">
+      <div class="pg-copy bx-copy">
+        <span class="pill pill-dev">Limited to 6 builds in December</span>
+        <h1>Your strategy. Your accounts. Your algorithm.</h1>
+        <p class="lead">Original quantitative trading technology engineered for the futures prop environment. We write a NinjaTrader&nbsp;8 strategy to your rules, with your firm’s drawdown, daily limit and contract caps built in.</p>
+        <div class="btn-row stack-m">
+          <a class="btn btn-gold" href="customize.html">Configure Your Algorithm</a>
+          <a class="btn btn-line-light" data-deposit href="https://stan.store/tradequantfutures/p/custom-ninjatrader-8-strategy-build" target="_blank" rel="noopener">Pay $249.50 deposit</a>
+        </div>
+        <div class="pg-meta"><span>Custom development from $499</span><span>Delivery in 5 to 7 days</span><span>Original NinjaScript</span></div>
+      </div>
+      <div class="bx-vis" aria-label="Illustrative concept of a configured strategy">
+        <!-- ILLUSTRATIVE CONCEPT. No genuine TradeQuant NinjaTrader screenshot exists yet.
+             TODO: replace with authentic NT8 sim capture when the isolated lab exists. -->
+        <div class="bx-stage">
+          <div class="bx-mon"><div class="bx-bezel"><div class="bx-screen">
+<!-- ILLUSTRATIVE CONCEPT: synthetic seeded data drawn in a NinjaTrader-like style (generated by _build/gen/nt8chart.py).
+     Not market data, not a backtest. TODO: replace with authentic NT8 sim capture when the isolated lab exists. -->
+<style>.nt8{display:block;width:100%;height:auto;background-color:#0B111C;color:#C9D0DC;font-family:var(--sans)}.nt8 .ax{font:500 12.5px var(--sans);fill:#7F8BA0;font-variant-numeric:tabular-nums}.nt8 .lb{font:600 12.5px var(--sans);fill:#A9B8CF}.nt8 .hd{font:600 12.5px var(--sans);fill:#C9D3E2}.nt8 .ft{font:600 13px var(--sans);fill:#C9D0DC}</style><svg class="nt8" viewBox="0 0 960 520" role="img" aria-label="Illustrative NinjaTrader-style NQ 5-minute chart drawn from synthetic data, showing an opening range, two moving averages, one long entry, a stop level and a target exit. Not a trading result."><rect width="960" height="520" fill="#0B111C"/><line x1="14" x2="886" y1="430.2" y2="430.2" stroke="#1B2536" stroke-width="1"/><text x="894" y="434.2" class="ax">21,475.00</text><line x1="14" x2="886" y1="352.6" y2="352.6" stroke="#1B2536" stroke-width="1"/><text x="894" y="356.6" class="ax">21,500.00</text><line x1="14" x2="886" y1="274.9" y2="274.9" stroke="#1B2536" stroke-width="1"/><text x="894" y="278.9" class="ax">21,525.00</text><line x1="14" x2="886" y1="197.3" y2="197.3" stroke="#1B2536" stroke-width="1"/><text x="894" y="201.3" class="ax">21,550.00</text><line x1="14" x2="886" y1="119.6" y2="119.6" stroke="#1B2536" stroke-width="1"/><text x="894" y="123.6" class="ax">21,575.00</text><line x1="14" x2="886" y1="42.0" y2="42.0" stroke="#1B2536" stroke-width="1"/><text x="894" y="46.0" class="ax">21,600.00</text><line x1="19.6" x2="19.6" y1="40" y2="450" stroke="#1B2536"/><text x="19.6" y="468" class="ax" text-anchor="middle">9:30</text><line x1="153.7" x2="153.7" y1="40" y2="450" stroke="#1B2536"/><text x="153.7" y="468" class="ax" text-anchor="middle">10:30</text><line x1="287.9" x2="287.9" y1="40" y2="450" stroke="#1B2536"/><text x="287.9" y="468" class="ax" text-anchor="middle">11:30</text><line x1="422.1" x2="422.1" y1="40" y2="450" stroke="#1B2536"/><text x="422.1" y="468" class="ax" text-anchor="middle">12:30</text><line x1="556.2" x2="556.2" y1="40" y2="450" stroke="#1B2536"/><text x="556.2" y="468" class="ax" text-anchor="middle">13:30</text><line x1="690.4" x2="690.4" y1="40" y2="450" stroke="#1B2536"/><text x="690.4" y="468" class="ax" text-anchor="middle">14:30</text><line x1="824.5" x2="824.5" y1="40" y2="450" stroke="#1B2536"/><text x="824.5" y="468" class="ax" text-anchor="middle">15:30</text><rect x="15.6" y="370.4" width="131.0" height="54.7" fill="rgba(82,118,157,.14)" stroke="rgba(120,150,190,.5)" stroke-dasharray="3 3"/><text x="19.6" y="364.4" class="lb">Opening range</text><line x1="19.6" x2="19.6" y1="399.9" y2="415.3" stroke="#3FAE7F" stroke-width="1.2"/><rect x="16.1" y="407.4" width="6.9" height="7.3" fill="#3FAE7F"/><line x1="30.8" x2="30.8" y1="394.9" y2="416.9" stroke="#D0655C" stroke-width="1.2"/><rect x="27.3" y="407.4" width="6.9" height="9.0" fill="#D0655C"/><line x1="41.9" x2="41.9" y1="396.5" y2="425.2" stroke="#3FAE7F" stroke-width="1.2"/><rect x="38.5" y="397.1" width="6.9" height="19.3" fill="#3FAE7F"/><line x1="53.1" x2="53.1" y1="391.4" y2="400.3" stroke="#3FAE7F" stroke-width="1.2"/><rect x="49.7" y="393.6" width="6.9" height="3.5" fill="#3FAE7F"/><line x1="64.3" x2="64.3" y1="375.9" y2="398.5" stroke="#3FAE7F" stroke-width="1.2"/><rect x="60.8" y="379.6" width="6.9" height="14.1" fill="#3FAE7F"/><line x1="75.5" x2="75.5" y1="370.4" y2="399.4" stroke="#D0655C" stroke-width="1.2"/><rect x="72.0" y="379.6" width="6.9" height="14.2" fill="#D0655C"/><line x1="86.7" x2="86.7" y1="391.7" y2="422.4" stroke="#D0655C" stroke-width="1.2"/><rect x="83.2" y="393.7" width="6.9" height="17.6" fill="#D0655C"/><line x1="97.8" x2="97.8" y1="389.5" y2="413.7" stroke="#3FAE7F" stroke-width="1.2"/><rect x="94.4" y="394.3" width="6.9" height="17.1" fill="#3FAE7F"/><line x1="109.0" x2="109.0" y1="392.8" y2="411.9" stroke="#D0655C" stroke-width="1.2"/><rect x="105.6" y="394.3" width="6.9" height="15.6" fill="#D0655C"/><line x1="120.2" x2="120.2" y1="381.1" y2="413.5" stroke="#3FAE7F" stroke-width="1.2"/><rect x="116.7" y="391.0" width="6.9" height="18.9" fill="#3FAE7F"/><line x1="131.4" x2="131.4" y1="385.7" y2="395.9" stroke="#3FAE7F" stroke-width="1.2"/><rect x="127.9" y="389.7" width="6.9" height="1.3" fill="#3FAE7F"/><line x1="142.6" x2="142.6" y1="380.9" y2="404.7" stroke="#D0655C" stroke-width="1.2"/><rect x="139.1" y="389.7" width="6.9" height="10.8" fill="#D0655C"/><line x1="153.7" x2="153.7" y1="388.6" y2="400.9" stroke="#3FAE7F" stroke-width="1.2"/><rect x="150.3" y="396.3" width="6.9" height="4.2" fill="#3FAE7F"/><line x1="164.9" x2="164.9" y1="386.5" y2="396.3" stroke="#3FAE7F" stroke-width="1.2"/><rect x="161.5" y="386.5" width="6.9" height="9.8" fill="#3FAE7F"/><line x1="176.1" x2="176.1" y1="365.5" y2="391.4" stroke="#3FAE7F" stroke-width="1.2"/><rect x="172.6" y="373.5" width="6.9" height="13.0" fill="#3FAE7F"/><line x1="187.3" x2="187.3" y1="361.1" y2="395.2" stroke="#D0655C" stroke-width="1.2"/><rect x="183.8" y="373.5" width="6.9" height="11.3" fill="#D0655C"/><line x1="198.5" x2="198.5" y1="369.5" y2="390.3" stroke="#3FAE7F" stroke-width="1.2"/><rect x="195.0" y="371.9" width="6.9" height="13.0" fill="#3FAE7F"/><line x1="209.6" x2="209.6" y1="324.3" y2="381.8" stroke="#3FAE7F" stroke-width="1.2"/><rect x="206.2" y="344.7" width="6.9" height="27.2" fill="#3FAE7F"/><line x1="220.8" x2="220.8" y1="335.4" y2="352.2" stroke="#D0655C" stroke-width="1.2"/><rect x="217.4" y="344.7" width="6.9" height="7.2" fill="#D0655C"/><line x1="232.0" x2="232.0" y1="310.1" y2="367.8" stroke="#3FAE7F" stroke-width="1.2"/><rect x="228.5" y="318.5" width="6.9" height="33.4" fill="#3FAE7F"/><line x1="243.2" x2="243.2" y1="290.3" y2="330.2" stroke="#3FAE7F" stroke-width="1.2"/><rect x="239.7" y="297.6" width="6.9" height="20.9" fill="#3FAE7F"/><line x1="254.4" x2="254.4" y1="276.4" y2="305.2" stroke="#3FAE7F" stroke-width="1.2"/><rect x="250.9" y="283.4" width="6.9" height="14.2" fill="#3FAE7F"/><line x1="265.5" x2="265.5" y1="248.2" y2="294.5" stroke="#3FAE7F" stroke-width="1.2"/><rect x="262.1" y="253.8" width="6.9" height="29.6" fill="#3FAE7F"/><line x1="276.7" x2="276.7" y1="248.8" y2="262.7" stroke="#D0655C" stroke-width="1.2"/><rect x="273.3" y="253.8" width="6.9" height="8.7" fill="#D0655C"/><line x1="287.9" x2="287.9" y1="249.6" y2="263.6" stroke="#3FAE7F" stroke-width="1.2"/><rect x="284.4" y="257.2" width="6.9" height="5.3" fill="#3FAE7F"/><line x1="299.1" x2="299.1" y1="232.6" y2="260.3" stroke="#3FAE7F" stroke-width="1.2"/><rect x="295.6" y="242.8" width="6.9" height="14.4" fill="#3FAE7F"/><line x1="310.3" x2="310.3" y1="221.5" y2="245.3" stroke="#3FAE7F" stroke-width="1.2"/><rect x="306.8" y="222.6" width="6.9" height="20.3" fill="#3FAE7F"/><line x1="321.4" x2="321.4" y1="214.9" y2="235.4" stroke="#D0655C" stroke-width="1.2"/><rect x="318.0" y="222.6" width="6.9" height="8.9" fill="#D0655C"/><line x1="332.6" x2="332.6" y1="218.9" y2="268.7" stroke="#D0655C" stroke-width="1.2"/><rect x="329.1" y="231.5" width="6.9" height="19.4" fill="#D0655C"/><line x1="343.8" x2="343.8" y1="229.2" y2="261.5" stroke="#3FAE7F" stroke-width="1.2"/><rect x="340.3" y="241.4" width="6.9" height="9.5" fill="#3FAE7F"/><line x1="355.0" x2="355.0" y1="181.5" y2="242.7" stroke="#3FAE7F" stroke-width="1.2"/><rect x="351.5" y="188.5" width="6.9" height="52.9" fill="#3FAE7F"/><line x1="366.2" x2="366.2" y1="177.1" y2="196.2" stroke="#3FAE7F" stroke-width="1.2"/><rect x="362.7" y="183.8" width="6.9" height="4.8" fill="#3FAE7F"/><line x1="377.3" x2="377.3" y1="173.1" y2="196.7" stroke="#3FAE7F" stroke-width="1.2"/><rect x="373.9" y="177.1" width="6.9" height="6.7" fill="#3FAE7F"/><line x1="388.5" x2="388.5" y1="145.4" y2="187.7" stroke="#3FAE7F" stroke-width="1.2"/><rect x="385.0" y="153.9" width="6.9" height="23.1" fill="#3FAE7F"/><line x1="399.7" x2="399.7" y1="147.6" y2="177.1" stroke="#D0655C" stroke-width="1.2"/><rect x="396.2" y="153.9" width="6.9" height="22.1" fill="#D0655C"/><line x1="410.9" x2="410.9" y1="173.9" y2="198.9" stroke="#3FAE7F" stroke-width="1.2"/><rect x="407.4" y="175.5" width="6.9" height="1.2" fill="#3FAE7F"/><line x1="422.1" x2="422.1" y1="171.1" y2="192.3" stroke="#D0655C" stroke-width="1.2"/><rect x="418.6" y="175.5" width="6.9" height="3.2" fill="#D0655C"/><line x1="433.2" x2="433.2" y1="162.2" y2="191.8" stroke="#D0655C" stroke-width="1.2"/><rect x="429.8" y="178.7" width="6.9" height="3.9" fill="#D0655C"/><line x1="444.4" x2="444.4" y1="167.7" y2="193.3" stroke="#3FAE7F" stroke-width="1.2"/><rect x="440.9" y="180.1" width="6.9" height="2.4" fill="#3FAE7F"/><line x1="455.6" x2="455.6" y1="149.6" y2="187.5" stroke="#3FAE7F" stroke-width="1.2"/><rect x="452.1" y="151.6" width="6.9" height="28.5" fill="#3FAE7F"/><line x1="466.8" x2="466.8" y1="144.8" y2="165.4" stroke="#3FAE7F" stroke-width="1.2"/><rect x="463.3" y="146.6" width="6.9" height="5.0" fill="#3FAE7F"/><line x1="477.9" x2="477.9" y1="141.6" y2="166.9" stroke="#D0655C" stroke-width="1.2"/><rect x="474.5" y="146.6" width="6.9" height="20.2" fill="#D0655C"/><line x1="489.1" x2="489.1" y1="148.3" y2="189.7" stroke="#D0655C" stroke-width="1.2"/><rect x="485.7" y="166.9" width="6.9" height="21.3" fill="#D0655C"/><line x1="500.3" x2="500.3" y1="188.0" y2="209.9" stroke="#D0655C" stroke-width="1.2"/><rect x="496.8" y="188.2" width="6.9" height="8.0" fill="#D0655C"/><line x1="511.5" x2="511.5" y1="179.6" y2="222.1" stroke="#D0655C" stroke-width="1.2"/><rect x="508.0" y="196.1" width="6.9" height="15.7" fill="#D0655C"/><line x1="522.7" x2="522.7" y1="201.8" y2="215.1" stroke="#D0655C" stroke-width="1.2"/><rect x="519.2" y="211.8" width="6.9" height="1.5" fill="#D0655C"/><line x1="533.8" x2="533.8" y1="199.8" y2="218.6" stroke="#3FAE7F" stroke-width="1.2"/><rect x="530.4" y="210.9" width="6.9" height="2.4" fill="#3FAE7F"/><line x1="545.0" x2="545.0" y1="206.7" y2="251.0" stroke="#D0655C" stroke-width="1.2"/><rect x="541.6" y="210.9" width="6.9" height="23.8" fill="#D0655C"/><line x1="556.2" x2="556.2" y1="229.1" y2="253.8" stroke="#D0655C" stroke-width="1.2"/><rect x="552.7" y="234.6" width="6.9" height="13.0" fill="#D0655C"/><line x1="567.4" x2="567.4" y1="242.4" y2="284.4" stroke="#D0655C" stroke-width="1.2"/><rect x="563.9" y="247.6" width="6.9" height="25.5" fill="#D0655C"/><line x1="578.6" x2="578.6" y1="241.2" y2="276.9" stroke="#3FAE7F" stroke-width="1.2"/><rect x="575.1" y="258.3" width="6.9" height="14.8" fill="#3FAE7F"/><line x1="589.7" x2="589.7" y1="230.7" y2="268.1" stroke="#3FAE7F" stroke-width="1.2"/><rect x="586.3" y="236.1" width="6.9" height="22.2" fill="#3FAE7F"/><line x1="600.9" x2="600.9" y1="232.0" y2="264.2" stroke="#D0655C" stroke-width="1.2"/><rect x="597.5" y="236.1" width="6.9" height="14.0" fill="#D0655C"/><line x1="612.1" x2="612.1" y1="245.3" y2="252.3" stroke="#3FAE7F" stroke-width="1.2"/><rect x="608.6" y="245.6" width="6.9" height="4.5" fill="#3FAE7F"/><line x1="623.3" x2="623.3" y1="236.3" y2="258.7" stroke="#D0655C" stroke-width="1.2"/><rect x="619.8" y="245.6" width="6.9" height="1.2" fill="#D0655C"/><line x1="634.5" x2="634.5" y1="214.5" y2="255.3" stroke="#3FAE7F" stroke-width="1.2"/><rect x="631.0" y="225.5" width="6.9" height="21.0" fill="#3FAE7F"/><line x1="645.6" x2="645.6" y1="217.0" y2="236.7" stroke="#3FAE7F" stroke-width="1.2"/><rect x="642.2" y="219.8" width="6.9" height="5.7" fill="#3FAE7F"/><line x1="656.8" x2="656.8" y1="215.3" y2="229.8" stroke="#D0655C" stroke-width="1.2"/><rect x="653.4" y="219.8" width="6.9" height="1.2" fill="#D0655C"/><line x1="668.0" x2="668.0" y1="205.5" y2="221.4" stroke="#3FAE7F" stroke-width="1.2"/><rect x="664.5" y="210.0" width="6.9" height="10.2" fill="#3FAE7F"/><line x1="679.2" x2="679.2" y1="189.0" y2="216.7" stroke="#3FAE7F" stroke-width="1.2"/><rect x="675.7" y="189.2" width="6.9" height="20.9" fill="#3FAE7F"/><line x1="690.4" x2="690.4" y1="185.2" y2="204.8" stroke="#D0655C" stroke-width="1.2"/><rect x="686.9" y="189.2" width="6.9" height="12.5" fill="#D0655C"/><line x1="701.5" x2="701.5" y1="165.2" y2="221.9" stroke="#3FAE7F" stroke-width="1.2"/><rect x="698.1" y="169.9" width="6.9" height="31.7" fill="#3FAE7F"/><line x1="712.7" x2="712.7" y1="138.7" y2="172.3" stroke="#3FAE7F" stroke-width="1.2"/><rect x="709.3" y="152.7" width="6.9" height="17.3" fill="#3FAE7F"/><line x1="723.9" x2="723.9" y1="148.8" y2="172.7" stroke="#D0655C" stroke-width="1.2"/><rect x="720.4" y="152.7" width="6.9" height="1.6" fill="#D0655C"/><line x1="735.1" x2="735.1" y1="150.8" y2="159.5" stroke="#D0655C" stroke-width="1.2"/><rect x="731.6" y="154.3" width="6.9" height="4.2" fill="#D0655C"/><line x1="746.3" x2="746.3" y1="154.8" y2="180.8" stroke="#D0655C" stroke-width="1.2"/><rect x="742.8" y="158.5" width="6.9" height="7.9" fill="#D0655C"/><line x1="757.4" x2="757.4" y1="162.4" y2="194.6" stroke="#D0655C" stroke-width="1.2"/><rect x="754.0" y="166.4" width="6.9" height="12.7" fill="#D0655C"/><line x1="768.6" x2="768.6" y1="156.1" y2="184.9" stroke="#3FAE7F" stroke-width="1.2"/><rect x="765.1" y="171.1" width="6.9" height="8.0" fill="#3FAE7F"/><line x1="779.8" x2="779.8" y1="142.3" y2="172.0" stroke="#3FAE7F" stroke-width="1.2"/><rect x="776.3" y="146.9" width="6.9" height="24.2" fill="#3FAE7F"/><line x1="791.0" x2="791.0" y1="139.6" y2="163.6" stroke="#D0655C" stroke-width="1.2"/><rect x="787.5" y="146.9" width="6.9" height="10.1" fill="#D0655C"/><line x1="802.2" x2="802.2" y1="143.8" y2="172.3" stroke="#3FAE7F" stroke-width="1.2"/><rect x="798.7" y="144.0" width="6.9" height="13.0" fill="#3FAE7F"/><line x1="813.3" x2="813.3" y1="112.5" y2="148.7" stroke="#3FAE7F" stroke-width="1.2"/><rect x="809.9" y="127.1" width="6.9" height="16.9" fill="#3FAE7F"/><line x1="824.5" x2="824.5" y1="91.1" y2="135.5" stroke="#3FAE7F" stroke-width="1.2"/><rect x="821.0" y="96.4" width="6.9" height="30.6" fill="#3FAE7F"/><line x1="835.7" x2="835.7" y1="75.1" y2="103.1" stroke="#3FAE7F" stroke-width="1.2"/><rect x="832.2" y="88.1" width="6.9" height="8.3" fill="#3FAE7F"/><line x1="846.9" x2="846.9" y1="64.8" y2="89.9" stroke="#3FAE7F" stroke-width="1.2"/><rect x="843.4" y="79.2" width="6.9" height="8.9" fill="#3FAE7F"/><line x1="858.1" x2="858.1" y1="75.0" y2="81.1" stroke="#D0655C" stroke-width="1.2"/><rect x="854.6" y="79.2" width="6.9" height="1.2" fill="#D0655C"/><line x1="869.2" x2="869.2" y1="76.7" y2="118.1" stroke="#D0655C" stroke-width="1.2"/><rect x="865.8" y="79.9" width="6.9" height="14.7" fill="#D0655C"/><line x1="880.4" x2="880.4" y1="92.6" y2="114.1" stroke="#D0655C" stroke-width="1.2"/><rect x="876.9" y="94.6" width="6.9" height="3.1" fill="#D0655C"/><polyline fill="none" stroke="#E2C16B" stroke-width="1.6" points="19.6,407.4 30.8,409.2 41.9,406.8 53.1,404.2 64.3,399.2 75.5,398.1 86.7,400.8 97.8,399.5 109.0,401.6 120.2,399.5 131.4,397.5 142.6,398.1 153.7,397.7 164.9,395.5 176.1,391.1 187.3,389.8 198.5,386.3 209.6,378.0 220.8,372.8 232.0,361.9 243.2,349.0 254.4,335.9 265.5,319.5 276.7,308.1 287.9,297.9 299.1,286.9 310.3,274.0 321.4,265.5 332.6,262.6 343.8,258.4 355.0,244.4 366.2,232.3 377.3,221.2 388.5,207.8 399.7,201.4 410.9,196.2 422.1,192.7 433.2,190.7 444.4,188.6 455.6,181.2 466.8,174.3 477.9,172.8 489.1,175.9 500.3,179.9 511.5,186.3 522.7,191.7 533.8,195.5 545.0,203.4 556.2,212.2 567.4,224.4 578.6,231.2 589.7,232.2 600.9,235.7 612.1,237.7 623.3,239.5 634.5,236.7 645.6,233.3 656.8,230.7 668.0,226.6 679.2,219.1 690.4,215.6 701.5,206.5 712.7,195.7 723.9,187.4 735.1,181.6 746.3,178.6 757.4,178.7 768.6,177.2 779.8,171.1 791.0,168.3 802.2,163.4 813.3,156.2 824.5,144.2 835.7,133.0 846.9,122.2 858.1,113.8 869.2,109.9 880.4,107.5"/><polyline fill="none" stroke="#6FA3D8" stroke-width="1.6" points="19.6,407.4 30.8,408.2 41.9,407.2 53.1,406.0 64.3,403.6 75.5,402.7 86.7,403.5 97.8,402.6 109.0,403.3 120.2,402.2 131.4,401.0 142.6,401.0 153.7,400.6 164.9,399.3 176.1,396.9 187.3,395.8 198.5,393.7 209.6,389.2 220.8,385.8 232.0,379.7 243.2,372.2 254.4,364.2 265.5,354.1 276.7,345.8 287.9,337.7 299.1,329.1 310.3,319.4 321.4,311.4 332.6,305.9 343.8,300.1 355.0,289.9 366.2,280.3 377.3,270.9 388.5,260.3 399.7,252.6 410.9,245.6 422.1,239.5 433.2,234.3 444.4,229.4 455.6,222.3 466.8,215.5 477.9,211.0 489.1,209.0 500.3,207.8 511.5,208.2 522.7,208.6 533.8,208.8 545.0,211.2 556.2,214.5 567.4,219.8 578.6,223.3 589.7,224.5 600.9,226.8 612.1,228.5 623.3,230.2 634.5,229.7 645.6,228.8 656.8,228.0 668.0,226.4 679.2,223.0 690.4,221.1 701.5,216.4 712.7,210.6 723.9,205.5 735.1,201.2 746.3,198.1 757.4,196.3 768.6,194.1 779.8,189.8 791.0,186.8 802.2,182.9 813.3,177.8 824.5,170.4 835.7,162.9 846.9,155.3 858.1,148.5 869.2,143.6 880.4,139.4"/><line x1="164.9" x2="388.5" y1="406.0" y2="406.0" stroke="#D0655C" stroke-dasharray="5 4"/><text x="168.9" y="421.0" class="lb" fill="#E79A92">Stop</text><line x1="164.9" x2="388.5" y1="365.8" y2="365.8" stroke="#8FA3BF" stroke-dasharray="2 4"/><path d="M164.9 406.3 l-7 11 h14z" fill="#3FAE7F"/><text x="150.9" y="432.3" class="lb" fill="#7FD3AC">Long entry</text><path d="M388.5 135.4 l-7 -11 h14z" fill="#E2C16B"/><text x="364.5" y="118.4" class="lb" fill="#EBD08C">Target exit</text><line x1="858.1" x2="858.1" y1="40" y2="450" stroke="#BDA780" stroke-dasharray="4 4" opacity=".7"/><text x="852.1" y="54" class="lb" text-anchor="end" fill="#D8C7A4">Auto-flatten</text><rect width="960" height="28" fill="#111A29"/><text x="12" y="19" class="hd">NQ 03-27 · 5 Minute</text><text x="196" y="19" class="hd" fill="#E2C16B">EMA(9)</text><text x="256" y="19" class="hd" fill="#6FA3D8">EMA(21)</text><text x="948" y="19" class="hd" text-anchor="end" fill="#97A3B8">Illustrative · synthetic data</text><text x="12" y="502" class="ft">Illustrative concept · synthetic data · not a trading result</text></svg>
+          </div></div><div class="bx-neck"></div><div class="bx-foot"></div></div>
+          <div class="bx-pan bx-p1" data-fx-depth=".25">
+            <h4>Strategy configuration</h4>
+            <dl><dt>Instrument</dt><dd>NQ / MNQ</dd><dt>Session</dt><dd>NY 9:30–11:30 ET</dd><dt>Entry</dt><dd>Opening range</dd><dt>Exit</dt><dd>Target · stop</dd><dt>Flatten</dt><dd>Before close</dd><dt>Direction</dt><dd>Long and short</dd></dl>
+          </div>
+          <div class="bx-pan bx-p2" data-fx-depth=".4">
+            <h4>Account restrictions</h4>
+            <dl id="bxRules"></dl>
+          </div>
+          <div class="bx-pan bx-p3" data-fx-depth=".55">
+            <h4>Risk parameters <span>Engine v1.1</span></h4>
+            <dl id="bxRisk"></dl>
+          </div>
+        </div>
+        <p class="bx-cap">Illustrative concept · synthetic data · not a trading result. Panels: example account, computed by the Morning Plan engine v1.1, not live data.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec bg-white" id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="kicker">Pricing</div><h2>Custom development starting at $499.</h2></div>
+      <p class="lead">Essentials covers one strategy with account-aware risk controls. Multi-account, multi-instrument or more complex logic is Pro, priced by written quote.</p>
+    </div>
+    <div class="g2 bx-tiers">
+      <div class="card tier bx-ess">
+        <span class="pill pill-live" style="align-self:flex-start">Essentials · limited to 6 builds in December</span>
+        <div class="p">$499<small>$249.50 deposit (half the $499 price) to start</small></div>
+        <ol class="bx-terms">
+          <li><b>Deposit</b><span>Pay $249.50 to start.</span></li>
+          <li><b>Written scope within 24 hours</b><span>If we can’t build it, your deposit is refunded in full. Once you approve the scope, the deposit is non-refundable.</span></li>
+          <li><b>Delivery in 5 to 7 days</b><span>Counted from your scope approval.</span></li>
+          <li><b>Balance $249.50</b><span>Due after you’ve reviewed the strategy on your sim account.</span></li>
+        </ol>
+        <h3 class="bx-h">What’s included</h3>
+        <ul class="check">
+          <li>A working, original NinjaTrader&nbsp;8 strategy (NinjaScript)</li>
+          <li>Configurable strategy parameters</li>
+          <li>Risk controls: daily loss lock, trailing drawdown buffer, profit lock, auto-flatten before session end</li>
+          <li>Firm-limit settings for your account</li>
+          <li>Simulation testing: compiles cleanly, written test cases, Strategy Analyzer mechanics check and Market Replay (Playback) sessions before delivery</li>
+          <li>Full commented source code you own</li>
+          <li>Install guide and a recorded walkthrough, with email Q&amp;A</li>
+          <li>2 rounds of revisions</li>
+        </ul>
+        <p class="note">Strategy Analyzer and Playback check mechanics (orders, stops, lockouts), not performance. See the <a href="https://www.tradequantfutures.com/legal/refunds.html">refund terms</a>.</p>
+        <div class="btn-row stack-m"><a class="btn btn-primary" href="customize.html">Configure Your Algorithm</a><a class="btn btn-ghost" data-deposit href="https://stan.store/tradequantfutures/p/custom-ninjatrader-8-strategy-build" target="_blank" rel="noopener">Pay $249.50 deposit</a></div>
+      </div>
+      <div class="card tier pro">
+        <span class="pill pill-live" style="align-self:flex-start">Pro · by quote</span>
+        <div class="p">$1,250–$2,500<small>By written quote, after we review your brief</small></div>
+        <ul class="check">
+          <li>Everything in Essentials</li>
+          <li>Multi-account or multi-instrument logic</li>
+          <li>More complex entries, exits or session rules</li>
+          <li>Timeline agreed in the written quote</li>
+        </ul>
+        <div class="btn-row stack-m"><a class="btn btn-ghost" href="mailto:tradequantfutures@gmail.com?subject=TradeQuant%20Bespoke%20Pro%20quote">Request a Pro quote</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec bg-ivory" id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="kicker">Process</div><h2>From brief to simulation.</h2></div>
+      <p class="lead">The clock starts when you approve the written scope, not when you pay the deposit. You test in simulation before any live or funded use.</p>
+    </div>
+    <ol class="steps5">
+      <li><b>01</b><strong>Brief</strong><span>Configure it in about five minutes.</span></li>
+      <li><b>02</b><strong>Scope</strong><span>Written scope within 24 hours.</span></li>
+      <li><b>03</b><strong>Build</strong><span>Original NinjaScript for NT8, delivered in 5 to 7 days.</span></li>
+      <li><b>04</b><strong>Verify</strong><span>Test cases, Strategy Analyzer mechanics, Market Replay.</span></li>
+      <li><b>05</b><strong>Your simulation</strong><span>You review it on sim; then the balance is due.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec bg-white" id="deliverables">
+  <div class="wrap g2">
+    <div>
+      <div class="kicker">Deliverables</div>
+      <h2 style="margin-bottom:28px">What you receive.</h2>
+      <ul class="check">
+        <li>The working NinjaTrader&nbsp;8 strategy, with full commented source code you own</li>
+        <li>Written test cases describing each rule and its expected behaviour</li>
+        <li>A Strategy Analyzer mechanics check (that orders, stops and lockouts behave as specified; not a performance claim)</li>
+        <li>Market Replay (Playback) session notes</li>
+        <li>Install guide and a recorded walkthrough, with email Q&amp;A</li>
+      </ul>
+    </div>
+    <div class="won">
+      <div class="kicker">What we won’t do</div>
+      <h2 style="margin-bottom:28px">Clear limits.</h2>
+      <ul class="check cross">
+        <li>No performance promises. No build is guaranteed to pass an evaluation, earn a profit or qualify for a payout.</li>
+        <li>No firm-rule evasion. We won’t build anything designed to get around a prop firm’s rules.</li>
+        <li>No access to your accounts or passwords. You install and run the strategy yourself.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec bg-mist" id="faq">
+  <div class="wrap" style="max-width:980px">
+    <div class="kicker">FAQ</div>
+    <h2 style="margin-bottom:36px">Questions, answered.</h2>
+    <div class="faq">
+      <details open><summary>When does the 5 to 7 day clock start?</summary><p>When you approve the written scope. If the scope changes after approval, we agree a new date in writing.</p></details>
+      <details><summary>How do the deposit and balance work?</summary><p>Essentials is $499 in total. The $249.50 deposit (half the price) starts the work, and you get a written scope within 24 hours. If we can’t build it, your deposit is refunded in full. Once you approve the scope, the deposit is non-refundable. The $249.50 balance is due after you’ve reviewed the strategy on your sim account.</p></details>
+      <details><summary>Do you guarantee results?</summary><p>No. We build and test the mechanics you specify. Whether a strategy makes money depends on the strategy and the market. Test in simulation first.</p></details>
+      <details><summary>Which firms do you build for?</summary><p>Any firm that permits automated or semi-automated trading on NinjaTrader&nbsp;8. Check your firm’s automation policy first; we will flag firms that prohibit it.</p></details>
+      <details><summary>How do I get help installing it?</summary><p>Every build comes with an install guide and a recorded walkthrough of your strategy, plus email Q&amp;A.</p></details>
+      <details><summary>What about refunds?</summary><p>See the <a href="https://www.tradequantfutures.com/legal/refunds.html">refund policy</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec bg-ivory final">
+  <div class="wrap">
+    <div class="kicker" style="justify-content:center">TradeQuant Bespoke</div>
+    <h2>Brief us on the strategy you want built.</h2>
+    <p class="lead">Limited to 6 builds in December. The brief takes about five minutes.</p>
+    <div class="btn-row stack-m"><a class="btn btn-primary" href="customize.html">Configure Your Algorithm</a><a class="btn btn-ghost" data-deposit href="https://stan.store/tradequantfutures/p/custom-ninjatrader-8-strategy-build" target="_blank" rel="noopener">Pay $249.50 deposit</a></div>
+  </div>
+</section>
+</main>
+<footer class="ftr"><div class="wrap">
+  <div class="ftr-top">
+    <div><a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#142039"/><path d="M8 24.5h4.2l4-7 3.6 4.2L26 10" fill="none" stroke="#BDA780" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="10" r="2.2" fill="#BDA780"/></svg><span class="brand-name">TradeQuant</span><span class="brand-sub">Futures</span></a>
+      <p style="margin-top:20px;max-width:340px">The Quant Prop Way. Quantitative intelligence and customized automation for futures prop traders on NinjaTrader&nbsp;8.</p>
+      <p style="margin-top:16px"><a href="mailto:tradequantfutures@gmail.com">tradequantfutures@gmail.com</a></p></div>
+    <div><h4>Products</h4><ul><li><a href="product-morning-plan.html">Morning Plan</a></li><li><a href="algorithms.html">Algorithms · early access</a></li><li><a href="index.html#methodology">Risk Engine · in development</a></li></ul></div>
+    <div><h4>Development</h4><ul><li><a href="customize.html">Customize My Algorithm</a></li><li><a href="bespoke.html">TradeQuant Bespoke</a></li><li><a href="index.html#methodology">How we test</a></li></ul></div>
+    <div><h4>Free tools</h4><ul><li><a href="https://www.tradequantfutures.com/intel/compare.html">Prop Finder</a></li><li><a href="https://www.tradequantfutures.com/tools/prop-firm-matcher.html">Prop firm matcher</a></li><li><a href="https://www.tradequantfutures.com/tools/">All calculators</a></li><li><a href="https://www.tradequantfutures.com/research.html">Quant Research</a></li><li><a href="support.html">Support</a></li><li><a href="performance-lab.html">Performance Lab</a></li><li><a href="index.html#about">About</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="https://www.tradequantfutures.com/legal/risk-disclosure.html">Risk disclosure</a></li><li><a href="https://www.tradequantfutures.com/legal/terms.html">Terms</a></li><li><a href="https://www.tradequantfutures.com/legal/privacy.html">Privacy</a></li><li><a href="https://www.tradequantfutures.com/legal/refunds.html">Refunds</a></li><li><a href="https://www.tradequantfutures.com/legal/affiliate-disclosure.html">Affiliate disclosure</a></li></ul></div>
+  </div>
+  <div class="risk"><h4>Risk disclosure</h4><div>
+    <p>Futures trading involves substantial risk of loss and is not suitable for every investor. You can lose more than your initial deposit. TradeQuant Futures provides software, tools and education. Nothing on this site is a recommendation to trade: it is not financial advice or investment advice. We do not manage money or place trades for you.</p>
+    <p>Simulated or hypothetical results have inherent limitations and do not represent actual trading. No product, algorithm or custom build is guaranteed to pass an evaluation, earn a profit or qualify for a payout. Prop firm rules change; confirm every rule on the firm’s own page.</p>
+    <p>NinjaTrader is a registered trademark of NinjaTrader Group, LLC. TradeQuant Futures is not affiliated with NinjaTrader or with any prop firm named on this site. People pictured are AI-generated fictional brand characters.</p>
+  </div></div>
+  <div class="ftr-bot"><span>© 2026 TradeQuant Futures</span><nav aria-label="Legal"><a href="https://www.tradequantfutures.com/legal/risk-disclosure.html">Risk disclosure</a><a href="https://www.tradequantfutures.com/legal/terms.html">Terms</a><a href="https://www.tradequantfutures.com/legal/privacy.html">Privacy</a><a href="https://www.tradequantfutures.com/legal/refunds.html">Refunds</a></nav></div>
+</div></footer>
+<script src="assets/engine.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/fx/market.js"></script>
+<script src="assets/fx/fx.js"></script>
+<script>
+/* Panels: every number comes from the engine (example account A, TQ.settings), never typed by hand. */
+(function () {
+  var A = tqExamples()[0], s = TQ.settings, F = tqFacts([A], s), p = F.plans[0];
+  var rule = (window.TQ_RULES || []).filter(function (r) { return r.id === 'lucid'; })[0];
+  var dd = { eod: 'EOD trailing', intraday: 'Intraday trailing', static: 'Static' }[A.ddt] || A.ddt;
+  var auto = rule ? { allowed: 'Allowed', prohibited: 'Prohibited', conditional: 'Conditional' }[rule.auto] : 'Check firm page';
+  var row = function (k, v, c) { return '<dt>' + k + '</dt><dd' + (c ? ' class="' + c + '"' : '') + '>' + v + '</dd>'; };
+  document.getElementById('bxRules').innerHTML =
+    row('Firm', 'Lucid Direct 50K') + row('Drawdown', dd) + row('Max drawdown', tqMoney(A.dd)) + row('Daily limit', tqMoney(A.dl)) +
+    row('Contract cap', A.maxMinis + ' NQ · ' + A.maxMicros + ' MNQ') + row('Automation', auto, rule && rule.auto === 'allowed' ? 'ok' : 'warn');
+  var lab = { TRADE: ['Eligible', 'ok'], REDUCE: ['Reduced', 'warn'], LOCK: ['Blocked', 'stop'] }[p.status];
+  document.getElementById('bxRisk').innerHTML =
+    row('Stop', s.stopTicks + ' + ' + s.slippage + ' ticks') + row('Risk per contract', tqMoney(F.per)) +
+    row('Daily lockout', tqMoney(p.lockout)) + row('Room above floor', tqMoney(p.room)) +
+    row('Contracts today', p.qty + ' ' + s.instrument) + row('Status', lab[0], lab[1]);
+})();
+</script>
+</body>
+</html>

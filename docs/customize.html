@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customize My Algorithm — TradeQuant Bespoke custom NinjaTrader 8 strategy · TradeQuant Futures</title>
+<meta name="description" content="Configure a custom NinjaTrader 8 strategy around your prop account: instrument, firm, drawdown, session, entries, exits and risk controls. $499 total, $249.50 deposit.">
+<link rel="stylesheet" href="assets/tq.css">
+<link rel="stylesheet" href="assets/fx/fx.css">
+<style>
+.ch{position:relative;overflow:hidden;padding:64px 0 56px;color:#C9D0DC;background:radial-gradient(1000px 600px at 78% 0%,#22375E 0%,rgba(34,55,94,0) 65%),linear-gradient(180deg,#0E172A 0%,#0A1222 100%)}
+.ch>.wrap{position:relative;z-index:1}
+.ch::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(189,167,128,.5),transparent)}
+.ch h1{color:#F6F4EF}.ch .lead{color:#C9D0DC}
+.ch .fx-illus{position:absolute;right:40px;bottom:14px;z-index:1}
+.ch .grid12{align-items:end}
+.ch-copy{grid-column:1/span 7}
+.ch-copy h1{font-size:68px;margin-bottom:20px}
+.ch-terms{grid-column:9/span 4;display:grid;gap:0;border-top:1px solid rgba(255,255,255,.14)}
+.ch-terms div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:15.5px;color:#A7B3C6}
+.ch-terms b{font:600 26px/1 var(--sans);color:#F4F1EA;font-variant-numeric:tabular-nums lining-nums}
+.ch-terms strong{font-weight:600;color:#F4F1EA}
+
+.cfg{padding:56px 0 120px;background:#fff}
+.cfg .grid12{align-items:start}
+.cfg-main{grid-column:1/span 7}
+.cfg-side{grid-column:8/span 5;position:sticky;top:100px}
+.stepper{display:flex;gap:0;margin-bottom:40px;position:relative;--pct:0%}
+.stepper::before,.stepper::after{content:"";position:absolute;left:22px;right:22px;top:21px;height:2px;border-radius:2px;background:var(--line)}
+.stepper::after{right:auto;width:calc((100% - 44px) * var(--pct));background:linear-gradient(90deg,var(--midnight),var(--blue));transition:width .35s}
+@media (prefers-reduced-motion:reduce){.stepper::after{transition:none}}
+.stepper button{flex:1;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:9px;min-height:44px;padding:0;border:0;background:none;font:600 13.5px/1.2 var(--sans);color:var(--mute);cursor:pointer}
+.stepper button:first-child{align-items:flex-start}.stepper button:last-child{align-items:flex-end}
+.stepper button i{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid var(--line);font-style:normal;font-size:14px;font-weight:700;color:var(--midnight);font-variant-numeric:tabular-nums;transition:background .2s,border-color .2s}
+.stepper button[aria-current=step]{border-color:var(--midnight);color:var(--midnight)}
+.stepper button[aria-current=step] i{background:var(--midnight);border-color:var(--midnight);color:#fff;box-shadow:0 0 0 5px rgba(82,118,157,.18)}
+.stepper button.done i{background:#EAF0F6;border-color:var(--blue);color:#476A90}
+.stepper button:hover i{border-color:var(--blue)}
+.prog{display:none}
+.panel h2{font-size:44px;margin-bottom:10px}
+.panel>p.lead{margin-bottom:34px}
+.q{margin:0 0 34px;padding:0;border:0}
+.q legend{font:600 17px/1.3 var(--sans);color:var(--midnight);margin-bottom:6px;padding:0}
+.q .hint{font-size:15px;color:var(--mute);margin-bottom:14px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.opts.c2{grid-template-columns:repeat(2,1fr)}
+.opts.c4{grid-template-columns:repeat(4,1fr)}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt span{display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:56px;padding:12px 16px;border:1px solid rgba(39,43,48,.16);border-radius:12px;background:#fff;cursor:pointer;font:600 15.5px/1.3 var(--sans);color:var(--midnight);transition:border-color .15s,box-shadow .15s}
+.opt span small{font:500 13.5px/1.35 var(--sans);color:var(--mute)}
+.opt span:hover{border-color:var(--blue)}
+.opt input:checked+span{border-color:var(--midnight);background:var(--midnight);color:#F6F4EF;box-shadow:0 8px 20px -10px rgba(20,32,57,.6)}
+.opt input:checked+span small{color:#B9C3D3}
+.opt input:focus-visible+span{outline:2px solid var(--blue-2);outline-offset:2px}
+.opt .tag{position:absolute;top:-9px;right:10px;font:600 12px/1 var(--sans);padding:5px 8px;border-radius:6px;pointer-events:none}
+.tag.no{background:#F6E3E0;color:#A34A41}.tag.chk{background:#F6EBD6;color:#7F5A1B}.tag.ok{background:#E0F1E8;color:#2C7655}
+.nums{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.nav-row{display:flex;justify-content:space-between;gap:12px;padding-top:28px;border-top:1px solid var(--line);margin-top:8px}
+.warn{border-radius:14px;padding:16px 18px;font-size:15px;line-height:1.5;margin-bottom:12px;border:1px solid}
+.warn b{display:block;margin-bottom:2px}
+.warn a{font-weight:600}
+.warn.no{background:#FBEFED;border-color:#EFC9C3;color:#6E2C25}
+.warn.chk{background:#FBF4E6;border-color:#EBD5A9;color:#5E4313}
+.warn.ok{background:#EDF6F1;border-color:#C3E0CF;color:#1F5A3F}
+.warn.info{background:#EEF2F7;border-color:#CCD8E6;color:#2A3B55}
+#warns{margin-bottom:8px}
+.step-warns{margin:-8px 0 24px}
+
+.doc{position:relative;background:radial-gradient(420px 220px at 100% 0%,rgba(82,118,157,.28),transparent 70%),linear-gradient(170deg,#16233C,#0F1A2E);color:#D6DCE6;border-radius:22px;padding:26px 28px 24px;box-shadow:0 0 0 1px rgba(189,167,128,.28) inset,var(--sh-3);font-variant-numeric:tabular-nums lining-nums}
+.doc .spec-id{display:flex;justify-content:space-between;font:600 12.5px/1 var(--sans);color:#A7B3C6;letter-spacing:.02em;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.doc .spec-id b{color:var(--champagne);font-weight:600}
+.doc .tier-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font-size:14px}
+.doc .tier-row b{color:#F4F1EA;font-weight:700}
+.doc-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.doc-h h2{font-size:30px;color:#F4F1EA}
+.doc-h span{font:600 13px/1 var(--sans);color:var(--champagne)}
+.doc .meter{height:4px;border-radius:4px;background:rgba(255,255,255,.08);margin:16px 0 20px;overflow:hidden}
+.doc .meter i{display:block;height:100%;background:var(--champagne);transition:width .3s}
+.doc dl{margin:0;display:grid;grid-template-columns:118px 1fr;gap:0;font-size:14.5px;line-height:1.4}
+.doc dt,.doc dd{padding:8px 0;border-bottom:1px dashed rgba(255,255,255,.09)}
+.doc dt{color:#A7B3C6}
+.doc dd{margin:0;color:#EEF1F5;font-weight:600;text-align:right}
+.doc dd.empty{color:#A7B3C6;font-weight:500}
+.doc .sw{margin-top:18px;display:grid;gap:8px}
+.doc .sw div{font-size:14px;line-height:1.45;padding:10px 12px;border-radius:10px}
+.doc .sw .no{background:rgba(219,124,115,.14);color:#F1C3BD}
+.doc .sw .chk{background:rgba(217,168,91,.14);color:#EBD3A6}
+.doc-f{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;font-size:14px;color:#A9B3C4}
+.doc-f b{color:#F4F1EA;font-weight:600}
+.side-note{font-size:14.5px;color:var(--mute);margin-top:16px;line-height:1.5}
+
+.result{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 24px}
+.result .rc{border-radius:16px;padding:20px 22px;background:var(--ivory);border:1px solid var(--line)}
+.result .rc.hero{grid-column:1/-1;background:linear-gradient(165deg,#16233C,#0F1A2E);border-color:rgba(189,167,128,.4);color:#C9D0DC}
+.result .rc small{display:block;font:600 13px/1.2 var(--sans);color:var(--mute);margin-bottom:8px}
+.result .rc.hero small{color:var(--champagne)}
+.result .rc b{display:block;font:600 30px/1.05 var(--sans);color:var(--midnight);font-variant-numeric:tabular-nums lining-nums}
+.result .rc.hero b{color:#F4F1EA}
+.result .rc p{font-size:14.5px;margin:8px 0 0;color:#4A505B}
+.result .rc.hero p{color:#C3CBD8}
+.result .rc.hero ul{margin:10px 0 0;padding-left:18px;font-size:14.5px;color:#C3CBD8}
+.review h3.bt{font:600 16px/1.3 var(--sans);color:var(--midnight);margin:0 0 10px}
+.review pre{white-space:pre-wrap;font:500 14.5px/1.6 var(--sans);background:var(--ivory);border:1px solid var(--line);border-radius:16px;padding:24px;margin:0 0 24px;color:var(--charcoal);max-height:560px;overflow:auto}
+.review .btn-row{margin-bottom:16px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:8px}
+.how div{border-top:1px solid var(--line);padding-top:18px}
+.how b{display:block;font:500 15px/1 var(--sans);color:var(--champagne-ink);margin-bottom:10px}
+.how strong{display:block;color:var(--midnight);margin-bottom:6px}
+.how p{font-size:15px;color:var(--mute)}
+.mobile-brief{display:none}
+.cfg-bar{display:none}
+
+@media (max-width:1180px){.opts.c4{grid-template-columns:repeat(2,1fr)}.cfg-main{grid-column:1/span 7}.cfg-side{grid-column:8/span 5}}
+@media (max-width:900px){
+  .grid12{display:block}
+  .ch{padding:28px 0 32px}
+  .ch-copy h1{font-size:42px}
+  .ch-terms{margin-top:26px}
+  .ch-terms b{font-size:26px}
+  .cfg{padding:24px 0 120px}
+  .stepper{display:none}
+  .prog{display:block;margin-bottom:22px}
+  .prog .t{display:flex;justify-content:space-between;font:600 14.5px/1 var(--sans);color:var(--midnight);margin-bottom:10px}
+  .prog .t span{color:var(--mute);font-weight:500}
+  .prog .bar{height:4px;border-radius:4px;background:var(--ivory);overflow:hidden}
+  .prog .bar i{display:block;height:100%;background:var(--midnight);transition:width .3s}
+  .panel h2{font-size:34px}
+  .panel>p.lead{margin-bottom:26px}
+  .opts,.opts.c4{grid-template-columns:1fr 1fr}
+  .opts.c2{grid-template-columns:1fr}
+  .opt span{min-height:52px;padding:10px 14px;font-size:15px}
+  .nums,.contact{grid-template-columns:1fr}
+  .nav-row{display:none}
+  .cfg-side{display:none}
+  .mobile-brief{display:block;margin-top:32px}
+  .mobile-brief summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 18px;border-radius:14px;background:var(--midnight);color:#F4F1EA;font-weight:600}
+  .mobile-brief summary::-webkit-details-marker{display:none}
+  .mobile-brief summary span{color:var(--champagne);font-size:14px}
+  .mobile-brief .doc{border-radius:0 0 18px 18px;margin-top:-8px;padding:22px 18px;box-shadow:none}
+  .doc dl{grid-template-columns:104px 1fr;font-size:14px}
+  .cfg-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(248,246,240,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+  .cfg-bar .btn{flex:1;min-height:48px}
+  .cfg-bar .btn-ghost{flex:0 0 96px}
+  .how{grid-template-columns:1fr 1fr;gap:16px}
+  .review pre{padding:18px;font-size:14px}
+  .result{grid-template-columns:1fr}
+  .result .rc b{font-size:26px}
+  .ch .fx-illus{right:22px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="TradeQuant Futures home"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#142039"/><path d="M8 24.5h4.2l4-7 3.6 4.2L26 10" fill="none" stroke="#BDA780" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="10" r="2.2" fill="#BDA780"/></svg><span class="brand-name">TradeQuant</span><span class="brand-sub">Futures</span></a>
+  <nav class="nav" aria-label="Main"><a href="algorithms.html">Algorithms</a><a href="customize.html" aria-current="page">Custom Development</a><a href="product-morning-plan.html">Prop Trading Tools</a><a href="performance-lab.html">Performance Lab</a><a href="https://www.tradequantfutures.com/intel/compare.html">Prop Finder</a><a href="https://www.tradequantfutures.com/research.html">Quant Research</a><a href="support.html">Support</a></nav>
+  <div class="hdr-cta"><a class="btn btn-ghost btn-sm" href="customize.html">Customize</a><a class="btn btn-primary btn-sm" href="product-morning-plan.html#buy">Buy · $39</a></div>
+  <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+</div></header>
+<div class="sheet" role="dialog" aria-label="Menu"><div class="sheet-top"><a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#142039"/><path d="M8 24.5h4.2l4-7 3.6 4.2L26 10" fill="none" stroke="#BDA780" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="10" r="2.2" fill="#BDA780"/></svg><span class="brand-name">TradeQuant</span></a><button class="menu-btn sheet-close" style="display:inline-flex" aria-label="Close menu"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <nav aria-label="Mobile"><a href="algorithms.html">Algorithms</a><a href="customize.html">Custom Development</a><a href="product-morning-plan.html">Prop Trading Tools</a><a href="performance-lab.html">Performance Lab</a><a href="https://www.tradequantfutures.com/intel/compare.html">Prop Finder</a><a href="https://www.tradequantfutures.com/research.html">Quant Research</a><a href="support.html">Support</a></nav>
+  <div class="btn-row"><a class="btn btn-primary" href="product-morning-plan.html#buy">Buy Morning Plan · $39</a><a class="btn btn-ghost" href="customize.html">Build Your Algorithm</a></div>
+</div>
+<main id="main">
+<section class="ch on-dark fx-scene" data-fx-scene>
+  <canvas class="fx-market fx-fade-y" data-fx-market data-theme="dark" data-seed="71" data-opacity=".14" data-layers="2" aria-hidden="true"></canvas>
+  <span class="fx-illus on-d">Background chart: illustrative synthetic data</span>
+  <div class="wrap grid12">
+    <div class="ch-copy">
+      <div class="kicker">TradeQuant Bespoke · Algorithm configurator</div>
+      <h1>Build your algorithm.</h1>
+      <p class="lead">Seven steps turn your idea into a development specification for an original NinjaTrader&nbsp;8 strategy, sized and limited around your prop account’s rules.</p>
+    </div>
+    <div class="ch-terms">
+      <div><span>Custom development from</span><b class="num">$499</b></div>
+      <div><span>Deposit to start</span><b class="num">$249.50</b></div>
+      <div><span>Written scope</span><strong>Within 24 hours</strong></div>
+      <div><span>Delivery</span><strong>5 to 7 days from scope approval</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="cfg">
+  <div class="wrap grid12">
+    <div class="cfg-main">
+      <nav class="stepper" id="stepper" aria-label="Configurator steps"></nav>
+      <div class="prog" aria-hidden="true"><div class="t"><b id="pgName"></b><span id="pgNum"></span></div><div class="bar"><i id="pgBar"></i></div></div>
+      <form id="cfgForm" onsubmit="return false" novalidate>
+        <div id="panels"></div>
+      </form>
+      <div class="nav-row"><button class="btn btn-ghost" id="back" type="button">Back</button><button class="btn btn-primary" id="next" type="button">Continue</button></div>
+      <details class="mobile-brief"><summary>Your development brief <span id="mbCount"></span></summary><div class="doc" id="docM"></div></details>
+    </div>
+    <aside class="cfg-side" aria-label="Development brief">
+      <div class="doc" id="doc"></div>
+      <p class="side-note">Your selections are saved in this browser until you send them. Nothing is sent until you press Send brief.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="sec-tight bg-ivory">
+  <div class="wrap">
+    <div class="kicker">What happens next</div>
+    <div class="how">
+      <div><b>01</b><strong>You send the brief</strong><p>It opens in your email app, addressed to us, ready to send.</p></div>
+      <div><b>02</b><strong>Written scope within 24 hours</strong><p>What will be built, and anything the firm’s rules rule out. If we can’t build it, your deposit is refunded in full.</p></div>
+      <div><b>03</b><strong>Approve and build</strong><p>Once you approve the scope, the deposit is non-refundable. Delivery in 5 to 7 days.</p></div>
+      <div><b>04</b><strong>Review on sim, then balance</strong><p>The $249.50 balance is due after you’ve reviewed the strategy on your sim account.</p></div>
+    </div>
+    <p class="note" style="margin-top:28px;max-width:900px">Custom builds are software to your specification. They carry no promise of performance, evaluation passes or payouts. Automated trading can lose money quickly; check every firm rule on the firm’s own page.</p>
+  </div>
+</section>
+</main>
+<footer class="ftr"><div class="wrap">
+  <div class="ftr-top">
+    <div><a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#142039"/><path d="M8 24.5h4.2l4-7 3.6 4.2L26 10" fill="none" stroke="#BDA780" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="10" r="2.2" fill="#BDA780"/></svg><span class="brand-name">TradeQuant</span><span class="brand-sub">Futures</span></a>
+      <p style="margin-top:20px;max-width:340px">The Quant Prop Way. Quantitative intelligence and customized automation for futures prop traders on NinjaTrader&nbsp;8.</p>
+      <p style="margin-top:16px"><a href="mailto:tradequantfutures@gmail.com">tradequantfutures@gmail.com</a></p></div>
+    <div><h4>Products</h4><ul><li><a href="product-morning-plan.html">Morning Plan</a></li><li><a href="algorithms.html">Algorithms · early access</a></li><li><a href="index.html#methodology">Risk Engine · in development</a></li></ul></div>
+    <div><h4>Development</h4><ul><li><a href="customize.html">Customize My Algorithm</a></li><li><a href="bespoke.html">TradeQuant Bespoke</a></li><li><a href="index.html#methodology">How we test</a></li></ul></div>
+    <div><h4>Free tools</h4><ul><li><a href="https://www.tradequantfutures.com/intel/compare.html">Prop Finder</a></li><li><a href="https://www.tradequantfutures.com/tools/prop-firm-matcher.html">Prop firm matcher</a></li><li><a href="https://www.tradequantfutures.com/tools/">All calculators</a></li><li><a href="https://www.tradequantfutures.com/research.html">Quant Research</a></li><li><a href="support.html">Support</a></li><li><a href="performance-lab.html">Performance Lab</a></li><li><a href="index.html#about">About</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="https://www.tradequantfutures.com/legal/risk-disclosure.html">Risk disclosure</a></li><li><a href="https://www.tradequantfutures.com/legal/terms.html">Terms</a></li><li><a href="https://www.tradequantfutures.com/legal/privacy.html">Privacy</a></li><li><a href="https://www.tradequantfutures.com/legal/refunds.html">Refunds</a></li><li><a href="https://www.tradequantfutures.com/legal/affiliate-disclosure.html">Affiliate disclosure</a></li></ul></div>
+  </div>
+  <div class="risk"><h4>Risk disclosure</h4><div>
+    <p>Futures trading involves substantial risk of loss and is not suitable for every investor. You can lose more than your initial deposit. TradeQuant Futures provides software, tools and education. Nothing on this site is a recommendation to trade: it is not financial advice or investment advice. We do not manage money or place trades for you.</p>
+    <p>Simulated or hypothetical results have inherent limitations and do not represent actual trading. No product, algorithm or custom build is guaranteed to pass an evaluation, earn a profit or qualify for a payout. Prop firm rules change; confirm every rule on the firm’s own page.</p>
+    <p>NinjaTrader is a registered trademark of NinjaTrader Group, LLC. TradeQuant Futures is not affiliated with NinjaTrader or with any prop firm named on this site. People pictured are AI-generated fictional brand characters.</p>
+  </div></div>
+  <div class="ftr-bot"><span>© 2026 TradeQuant Futures</span><nav aria-label="Legal"><a href="https://www.tradequantfutures.com/legal/risk-disclosure.html">Risk disclosure</a><a href="https://www.tradequantfutures.com/legal/terms.html">Terms</a><a href="https://www.tradequantfutures.com/legal/privacy.html">Privacy</a><a href="https://www.tradequantfutures.com/legal/refunds.html">Refunds</a></nav></div>
+</div></footer>
+<div class="cfg-bar"><button class="btn btn-ghost" id="backM" type="button">Back</button><button class="btn btn-primary" id="nextM" type="button">Continue</button></div>
+
+<script src="assets/site.js"></script>
+<script src="assets/fx/market.js"></script>
+<script src="assets/fx/fx.js"></script>
+<script>
+/* Firm rule facts (Prop Finder dataset, firm-owned pages, verified 2026-12-01). Inlined so this page is self-contained. */
+var TQ_RULES = [{"id":"alpha","name":"Alpha Futures","auto":"prohibited","auto_note":"Bots and full automation are prohibited on all account types.","semi":"allowed","semi_note":"Indicator signals are allowed if you place, monitor and manage each trade by hand.","nt8":false,"nt8_note":"NinjaTrader is no longer offered for new Alpha Futures accounts.","copier":true,"copier_note":"Copy trading is allowed when one person trades their own Alpha accounts.","verified_on":"2026-12-01","source":"https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices"},{"id":"apex","name":"Apex Trader Funding","auto":"prohibited","auto_note":"Automation and algorithm use are prohibited.","semi":null,"semi_note":"Manual execution of indicator signals is not addressed on the page we could verify.","nt8":null,"nt8_note":"Platform support could not be verified.","copier":null,"copier_note":"Copying with other traders is forbidden; copying your own accounts was not verified.","verified_on":"2026-12-01","source":"https://apextraderfunding.com/help-center/getting-started/prohibited-activities/"},{"id":"lucid","name":"Lucid Trading","auto":"allowed","auto_note":"Automated systems and trade copiers are permitted; high-frequency trading is prohibited.","semi":"allowed","semi_note":"Automation is allowed, so manual execution of signals is too.","nt8":true,"nt8_note":"NinjaTrader is listed as supported on all Lucid account types (CQG).","copier":true,"copier_note":"Trade copiers are permitted.","verified_on":"2026-12-01","source":"https://intercom.help/lucid-trading/en/articles/11404728-permitted-activities"},{"id":"mff","name":"My Funded Futures","auto":"allowed","auto_note":"Automated strategies are allowed; high-frequency trading is not.","semi":"allowed","semi_note":"Automation is allowed, so manual execution of signals is too.","nt8":true,"nt8_note":"Connects through NinjaTrader Desktop (My NinjaTrader connection).","copier":true,"copier_note":"Copy trading across your own accounts is allowed on all account types.","verified_on":"2026-12-01","source":"https://help.myfundedfutures.com/en/articles/8444599-fair-play-and-prohibited-trading-practices"},{"id":"tpt","name":"Take Profit Trader","auto":"prohibited","auto_note":"Bots, algos and automated execution are not permitted on any account.","semi":null,"semi_note":"All trades must be placed manually; indicator signals are not addressed separately.","nt8":true,"nt8_note":"NinjaTrader is supported through the CQG data feed.","copier":"conditional","copier_note":"Copiers are allowed on your own accounts with approved copiers only.","verified_on":"2026-12-01","source":"https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/34431153546397-TakeProfitTrader-Universal-Trading-Policies-UTP"},{"id":"topstep","name":"Topstep","auto":"allowed","auto_note":"Automated strategies are allowed in the Trading Combine and funded accounts.","semi":"allowed","semi_note":"Automation is allowed, so manual execution of signals is too.","nt8":false,"nt8_note":"New Trading Combines run on TopstepX; NinjaTrader 8 is not available for new accounts.","copier":true,"copier_note":"A trade copier across your own accounts is allowed.","verified_on":"2026-12-01","source":"https://help.topstep.com/en/articles/8284097-can-automated-strategies-be-used-in-the-trading-combine-and-funded-account"},{"id":"tradeify","name":"Tradeify","auto":"conditional","auto_note":"Bots are allowed only if you are the sole owner, use them only at Tradeify, and they are not HFT.","semi":"allowed","semi_note":"Personal bots are allowed with conditions, so manual execution of signals is too.","nt8":"limited","nt8_note":"NinjaTrader is available only at the Elite Live stage, not for Select evaluations.","copier":"conditional","copier_note":"Copying your own accounts only where the help center permits; never with other people.","verified_on":"2026-12-01","source":"https://help.tradeify.co/en/articles/10468318-guidelines-for-traders"}];
+(function () {
+  var EMAIL = 'tradequantfutures@gmail.com';
+  var DEPOSIT = 'https://stan.store/tradequantfutures/p/custom-ninjatrader-8-strategy-build';
+  var KEY = 'tq-bespoke-brief-v1';
+  var FIRMS = TQ_RULES.map(function (r) { return [r.id, r.name]; }).concat([['personal', 'Personal / live account'], ['other', 'Another firm'], ['undecided', 'Not decided yet']]);
+  function rule(id) { return TQ_RULES.filter(function (r) { return r.id === id; })[0]; }
+
+  // Step definitions: [key, legend, hint, type, options, columns]
+  var STEPS = [
+    { name: 'Market', title: 'Which market will it trade?', lead: 'Pick the contract the strategy is written for. Micros give finer sizing on smaller accounts.', qs: [
+      ['instrument', 'Instrument', '', 'radio', [['MNQ', 'MNQ', 'Micro Nasdaq'], ['NQ', 'NQ', 'E-mini Nasdaq'], ['MES', 'MES', 'Micro S&P 500'], ['ES', 'ES', 'E-mini S&P 500'], ['MYM', 'MYM', 'Micro Dow'], ['YM', 'YM', 'E-mini Dow'], ['MGC', 'MGC', 'Micro Gold'], ['GC', 'GC', 'Gold'], ['MCL', 'MCL', 'Micro Crude'], ['CL', 'CL', 'Crude Oil']], 'c4']] },
+    { name: 'Account', title: 'Which account will run it?', lead: 'We build the firm’s limits into the strategy. We also check the firm’s automation and NinjaTrader rules as you choose.', qs: [
+      ['firm', 'Prop firm', 'Rules verified 1 Dec 2026 from each firm’s own pages.', 'radio', FIRMS.map(function (f) { return [f[0], f[1]]; }), ''],
+      ['size', 'Account size', '', 'radio', [['25K', '25K'], ['50K', '50K'], ['100K', '100K'], ['150K', '150K'], ['Other', 'Other']], 'c4'],
+      ['stage', 'Stage', '', 'radio', [['Evaluation', 'Evaluation', 'Pass efficiently within the rules'], ['Funded', 'Funded', 'Protect the account and payouts'], ['Both', 'Both', 'Settings for each stage']], ''],
+      ['dd', 'Drawdown type', '', 'radio', [['End-of-day trailing', 'End-of-day trailing'], ['Intraday trailing', 'Intraday trailing'], ['Static', 'Static'], ['Not sure', 'Not sure', 'We’ll check the plan']], 'c4']] },
+    { name: 'Strategy', title: 'What kind of strategy?', lead: 'The session, the idea and the direction. Bring your own concept if you have one.', qs: [
+      ['session', 'Session', 'Times in US Eastern.', 'radio', [['New York open', 'New York open', '9:30–11:00'], ['Full regular session', 'Full regular session', '9:30–16:00'], ['London', 'London', '3:00–8:00'], ['Overnight / Asia', 'Overnight / Asia'], ['Custom window', 'Custom window', 'Describe in notes']], ''],
+      ['type', 'Strategy type', '', 'radio', [['Opening-range breakout', 'Opening-range breakout'], ['Trend / momentum', 'Trend / momentum'], ['Mean reversion', 'Mean reversion'], ['VWAP', 'VWAP-based'], ['Breakout and retest', 'Breakout and retest'], ['My own idea', 'My own idea', 'Describe in notes']], ''],
+      ['direction', 'Direction', '', 'radio', [['Long and short', 'Long and short'], ['Long only', 'Long only'], ['Short only', 'Short only']], '']] },
+    { name: 'Entries', title: 'How does it get in and out?', lead: 'Choose all that apply. We will turn them into exact, testable rules in the scope.', qs: [
+      ['entries', 'Entries', '', 'check', [['Range breakout', 'Range breakout'], ['Pullback to moving average or VWAP', 'Pullback to MA / VWAP'], ['Indicator cross', 'Indicator cross'], ['Price-action pattern', 'Price-action pattern'], ['Time-based entry', 'Time-based entry'], ['Limit order at a level', 'Limit at a level']], ''],
+      ['exits', 'Exits', '', 'check', [['Fixed stop and target', 'Fixed stop and target'], ['ATR-based stop and target', 'ATR-based stop / target'], ['Trailing stop', 'Trailing stop'], ['Move to breakeven', 'Move to breakeven'], ['Partial take-profits', 'Partial take-profits'], ['Flatten at session end', 'Flatten at session end']], '']] },
+    { name: 'Risk', title: 'Which risk controls?', lead: 'The part generic bots leave out. Leave a number blank and we’ll propose one from your account’s rules.', qs: [
+      ['risk', 'Controls', '', 'check', [['Size from remaining drawdown room', 'Size from remaining room', 'Contracts shrink as room shrinks'], ['Daily loss lockout', 'Daily loss lockout'], ['Daily profit lock', 'Daily profit lock'], ['Drawdown-floor buffer', 'Drawdown-floor buffer'], ['News-window pause', 'News-window pause'], ['Consistency-rule guard', 'Consistency-rule guard']], 'c2'],
+      ['nums', 'Your numbers (optional)', '', 'nums', [['lockout', 'Daily loss lockout ($)'], ['maxc', 'Max contracts'], ['maxt', 'Max trades per day'], ['buffer', 'Floor buffer ($)']], '']] },
+    { name: 'Automation', title: 'How automated should it be?', lead: 'Hybrid keeps you in the loop. Full automation needs a firm that allows it.', qs: [
+      ['auto', 'Automation level', '', 'radio', [['Hybrid', 'Hybrid', 'Strategy manages; you confirm entries'], ['Full automation', 'Full automation', 'Enters and exits on its own'], ['Signals only', 'Signals only', 'Alerts; you place every trade']], ''],
+      ['extras', 'Extras', '', 'check', [['ATM strategy template', 'ATM strategy template'], ['Multi-account use', 'Multi-account use'], ['On-chart status panel', 'On-chart status panel'], ['Sound and pop-up alerts', 'Sound and pop-up alerts'], ['Settings guide', 'Settings guide']], 'c2'],
+      ['notes', 'Notes', 'Anything else: your idea in your own words, indicators you use, times to avoid.', 'text', [], '']] },
+    { name: 'Review', title: 'Your development brief.', lead: 'Check it, add your name, then send it. We reply with the scope before anything is built.', qs: [] }
+  ];
+
+  var st = { step: 0, v: { instrument: 'MNQ', size: '50K', stage: 'Evaluation', session: 'New York open', direction: 'Long and short', auto: 'Hybrid', entries: [], exits: [], risk: ['Size from remaining drawdown room', 'Daily loss lockout'], extras: [], nums: {}, notes: '', name: '', email: '' } };
+  try { var saved = JSON.parse(localStorage.getItem(KEY)); if (saved && saved.v) st = saved; } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var $ = function (id) { return document.getElementById(id); };
+
+  function firmTag(id) {
+    var r = rule(id); if (!r) return '';
+    if (r.auto === 'prohibited' || r.nt8 === false) return '<em class="tag no">Restrictions</em>';
+    if (r.auto !== 'allowed' || r.nt8 !== true) return '<em class="tag chk">Check rules</em>';
+    return '<em class="tag ok">Bots + NT8</em>';
+  }
+
+  function renderPanels() {
+    $('panels').innerHTML = STEPS.map(function (s, i) {
+      var body = s.qs.map(function (q) {
+        var key = q[0], type = q[3], cols = q[5];
+        if (type === 'nums') return '<fieldset class="q"><legend>' + q[1] + '</legend><div class="nums">' + q[4].map(function (n) { return '<label class="field"><span>' + n[1] + '</span><input type="number" min="0" inputmode="numeric" data-num="' + n[0] + '" value="' + esc(st.v.nums[n[0]] || '') + '"></label>'; }).join('') + '</div></fieldset>';
+        if (type === 'text') return '<label class="q field" style="display:flex"><span style="font-size:17px">' + q[1] + '</span><small>' + q[2] + '</small><textarea id="notes" rows="4" data-text="notes">' + esc(st.v.notes) + '</textarea></label>';
+        var inputType = type === 'check' ? 'checkbox' : 'radio';
+        return '<fieldset class="q"><legend>' + q[1] + '</legend>' + (q[2] ? '<p class="hint">' + q[2] + '</p>' : '') + '<div class="opts ' + cols + '">' + q[4].map(function (o) {
+          var on = type === 'check' ? (st.v[key] || []).indexOf(o[0]) >= 0 : st.v[key] === o[0];
+          return '<label class="opt">' + (key === 'firm' ? firmTag(o[0]) : '') + '<input type="' + inputType + '" name="' + key + '" value="' + esc(o[0]) + '"' + (on ? ' checked' : '') + '><span>' + esc(o[1]) + (o[2] ? '<small>' + esc(o[2]) + '</small>' : '') + '</span></label>';
+        }).join('') + '</div></fieldset>';
+      }).join('');
+      if (i === STEPS.length - 1) body = '<div class="review"><div class="result" id="result"></div><div id="warns"></div><div class="contact"><label class="field"><span>Your name</span><input type="text" data-text="name" autocomplete="name" value="' + esc(st.v.name) + '"></label><label class="field"><span>Your email</span><input type="email" data-text="email" autocomplete="email" value="' + esc(st.v.email) + '"></label></div><h3 class="bt">Generated development brief</h3><pre id="briefText" aria-label="Brief text"></pre>' +
+        '<div class="btn-row stack-m"><a class="btn btn-primary" id="send" href="#">Send brief</a><a class="btn btn-ghost" id="dep" href="' + DEPOSIT + '" target="_blank" rel="noopener">Pay $249.50 deposit</a><a class="btn btn-ghost" id="proq" style="display:none" href="mailto:' + EMAIL + '?subject=TradeQuant%20Bespoke%20Pro%20quote">Request a Pro quote</a><button class="btn btn-ghost" id="copy" type="button">Copy brief</button></div>' +
+        '<p class="note">Send brief opens your email app with the brief addressed to ' + EMAIL + '. Send the brief first; pay the deposit when you are ready to start. See the <a href="https://www.tradequantfutures.com/legal/refunds.html">refund terms</a>.</p></div>';
+      else body = body + '<div class="step-warns" aria-live="polite"></div>';
+      return '<section class="panel" data-step="' + i + '"' + (i === st.step ? '' : ' hidden') + '><h2>' + s.title + '</h2><p class="lead">' + s.lead + '</p>' + body + '</section>';
+    }).join('');
+  }
+
+  function warnings() {
+    var v = st.v, out = [], r = rule(v.firm);
+    if (r) {
+      var src = r.source ? ' <a href="' + esc(r.source) + '" target="_blank" rel="noopener">Firm page</a> · checked ' + esc(r.verified_on) + '.' : '';
+      if (r.auto === 'prohibited') {
+        if (v.auto === 'Full automation' || v.auto === 'Hybrid') out.push(['no', r.name + ' prohibits automated trading.', esc(r.auto_note) + (r.semi === 'allowed' ? ' ' + esc(r.semi_note) + ' Consider “Signals only”.' : ' Consider a firm that allows automation, or “Signals only” if the firm permits manual execution of signals.') + src]);
+        else out.push(['chk', 'Signals only at ' + r.name + '.', (r.semi === 'allowed' ? esc(r.semi_note) : 'Manual execution of signals could not be verified on the firm’s pages. Confirm with the firm before use.') + src]);
+      } else if (r.auto === 'conditional') {
+        out.push(['chk', r.name + ' allows bots only with conditions.', esc(r.auto_note) + src]);
+      } else if (r.auto === 'allowed') {
+        out.push(['ok', r.name + ' allows automated strategies.', esc(r.auto_note) + src]);
+      }
+      if (r.nt8 === false) out.push(['no', 'NinjaTrader 8 is not available for new ' + r.name + ' accounts.', esc(r.nt8_note) + ' A NinjaTrader 8 strategy could not run there.' + src]);
+      else if (r.nt8 === 'limited') out.push(['chk', 'NinjaTrader 8 is limited at ' + r.name + '.', esc(r.nt8_note) + src]);
+      else if (r.nt8 == null) out.push(['chk', 'NinjaTrader 8 support at ' + r.name + ' could not be verified.', esc(r.nt8_note) + ' Confirm with the firm.' + src]);
+    } else if (v.firm === 'other' || v.firm === 'undecided') {
+      out.push(['info', 'We will check the firm’s rules with you.', 'Automation policy and NinjaTrader&nbsp;8 support vary by firm. Name the firm in your notes and we will check its own pages during scoping.']);
+    }
+    if (v.size === '25K' && /^(NQ|ES|YM|GC|CL)$/.test(v.instrument)) out.push(['info', 'Full-size contracts on a 25K plan.', 'One ' + v.instrument + ' contract can use a large share of a 25K drawdown. The micro (M' + v.instrument.replace('M', '') + ') allows finer sizing.']);
+    if (v.dd === 'Intraday trailing' && (v.exits || []).indexOf('Trailing stop') < 0) out.push(['info', 'Intraday trailing drawdown.', 'Open profit raises the floor during the trade. We usually add a give-back limit for these plans.']);
+    return out;
+  }
+
+  function label(k) { return { instrument: 'Instrument', firm: 'Prop firm', size: 'Account size', stage: 'Stage', dd: 'Drawdown', session: 'Session', type: 'Strategy', direction: 'Direction', entries: 'Entries', exits: 'Exits', risk: 'Risk controls', auto: 'Automation', extras: 'Extras' }[k]; }
+  function firmName(id) { var f = FIRMS.filter(function (x) { return x[0] === id; })[0]; return f ? f[1] : ''; }
+  function val(k) { var v = st.v[k]; if (k === 'firm') return firmName(v); return Array.isArray(v) ? v.join(', ') : (v || ''); }
+  var KEYS = ['instrument', 'firm', 'size', 'stage', 'dd', 'session', 'type', 'direction', 'entries', 'exits', 'risk', 'auto', 'extras'];
+
+  function briefText() {
+    var v = st.v, n = v.nums || {}, w = warnings();
+    var nums = [['lockout', 'Daily loss lockout $'], ['maxc', 'Max contracts'], ['maxt', 'Max trades per day'], ['buffer', 'Floor buffer $']].filter(function (x) { return n[x[0]]; }).map(function (x) { return x[1] + ' ' + n[x[0]]; });
+    var L = ['TRADEQUANT BESPOKE — DEVELOPMENT BRIEF', 'Custom NinjaTrader 8 strategy · ' + new Date().toISOString().slice(0, 10), '',
+      'MARKET', 'Instrument: ' + (v.instrument || '—'), '',
+      'ACCOUNT', 'Firm: ' + (firmName(v.firm) || '—'), 'Size: ' + (v.size || '—') + ' · Stage: ' + (v.stage || '—'), 'Drawdown: ' + (v.dd || '—'), '',
+      'STRATEGY', 'Session: ' + (v.session || '—'), 'Type: ' + (v.type || '—'), 'Direction: ' + (v.direction || '—'), '',
+      'ENTRIES: ' + ((v.entries || []).join(', ') || '—'), 'EXITS: ' + ((v.exits || []).join(', ') || '—'), '',
+      'RISK CONTROLS: ' + ((v.risk || []).join(', ') || '—'), 'Numbers: ' + (nums.join(' · ') || 'please propose from my account rules'), '',
+      'AUTOMATION: ' + (v.auto || '—'), 'EXTRAS: ' + ((v.extras || []).join(', ') || '—'), '',
+      'NOTES', (v.notes || '—').trim(), ''];
+    if (w.length) { L.push('FIRM RULE CHECKS (verified 2026-12-01)'); w.forEach(function (x) { L.push('- ' + x[1] + ' ' + x[2].replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/Firm page · /, '').trim()); }); L.push(''); }
+    L.push('CONTACT', 'Name: ' + (v.name || '—'), 'Email: ' + (v.email || '—'), '', 'ESTIMATED TIER: ' + tier().name + (tier().why.length ? ' (' + tier().why.join('; ') + ')' : ''), 'Terms: Essentials $499; $249.50 deposit (half the price). Written scope within 24 hours; if it can\'t be built the deposit is refunded in full; once the scope is approved the deposit is non-refundable. Delivery in 5 to 7 days; balance due after review on sim. No performance promises.');
+    return L.join('\n');
+  }
+
+  // Tier estimate, per OFFERS.md: Pro = multi-account, ATM integration, partial take-profits (multiple targets), news-window blocks
+  function tier() {
+    var v = st.v, why = [];
+    if ((v.extras || []).indexOf('Multi-account use') >= 0) why.push('Multi-account use');
+    if ((v.extras || []).indexOf('ATM strategy template') >= 0) why.push('ATM strategy integration');
+    if ((v.exits || []).indexOf('Partial take-profits') >= 0) why.push('Partial take-profits (multiple targets)');
+    if ((v.risk || []).indexOf('News-window pause') >= 0) why.push('News-window pause');
+    return why.length ? { pro: true, name: 'Pro · by quote', why: why } : { pro: false, name: 'Essentials · $499', why: [] };
+  }
+  function completion() { var req = ['instrument', 'firm', 'size', 'stage', 'dd', 'session', 'type', 'direction', 'auto'], c = req.filter(function (k) { return st.v[k]; }).length; c += (st.v.entries || []).length ? 1 : 0; c += (st.v.exits || []).length ? 1 : 0; return Math.round(c / (req.length + 2) * 100); }
+
+  function renderDoc() {
+    var w = warnings(), pct = completion();
+    var T = tier();
+    var html = '<div class="spec-id"><span>SPEC TQ-B · ' + new Date().toISOString().slice(0, 10) + '</span><b>NinjaTrader 8</b></div><div class="doc-h"><h2>Development brief</h2><span>' + pct + '% complete</span></div><div class="meter"><i style="width:' + pct + '%"></i></div><dl>' +
+      KEYS.map(function (k) { var x = val(k); return '<dt>' + label(k) + '</dt><dd' + (x ? '' : ' class="empty"') + '>' + esc(x || 'Not chosen') + '</dd>'; }).join('') + '</dl>' +
+      (w.filter(function (x) { return x[0] === 'no' || x[0] === 'chk'; }).length ? '<div class="sw">' + w.filter(function (x) { return x[0] === 'no' || x[0] === 'chk'; }).map(function (x) { return '<div class="' + x[0] + '">' + esc(x[1]) + '</div>'; }).join('') + '</div>' : '') +
+      '<div class="tier-row"><span>Estimated tier</span><b>' + esc(T.name) + '</b></div>' +
+      '<div class="doc-f"><span>' + (T.pro ? 'Price <b>by written quote</b>' : 'Build <b>$499</b>') + '</span><span>' + (T.pro ? 'Timeline <b>per quote</b>' : 'Deposit <b>$249.50</b>') + '</span></div>';
+    $('doc').innerHTML = html; $('docM').innerHTML = html;
+    $('mbCount').textContent = pct + '%';
+    var wh = w.map(function (x) { return '<div class="warn ' + x[0] + '" role="' + (x[0] === 'no' ? 'alert' : 'status') + '"><b>' + esc(x[1]) + '</b>' + x[2] + '</div>'; }).join('');
+    document.querySelectorAll('.step-warns').forEach(function (el, i) { el.innerHTML = i === 1 || i === 5 ? wh : ''; });
+    var wr = $('warns'); if (wr) wr.innerHTML = wh;
+    var bt = $('briefText'); if (bt) bt.textContent = briefText();
+    var rs = $('result');
+    if (rs) rs.innerHTML = T.pro
+      ? '<div class="rc hero"><small>Estimated tier</small><b>Pro · by written quote</b><p>$1,250–$2,500, fixed in a written quote after we review your brief.</p><ul>' + T.why.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
+        '<div class="rc"><small>Timeline</small><b>2–4 weeks</b><p>Agreed in the quote, with milestones.</p></div><div class="rc"><small>Next step</small><b>Send the brief</b><p>We reply with a written quote. Or simplify the options above to fit Essentials.</p></div>'
+      : '<div class="rc hero"><small>Estimated tier</small><b>Essentials · $499</b><p>$249.50 deposit (half the price) to start. The $249.50 balance is due after you’ve reviewed the strategy on your sim account.</p></div>' +
+        '<div class="rc"><small>Written scope</small><b>Within 24 hours</b><p>If we can’t build it, your deposit is refunded in full. Once you approve the scope, the deposit is non-refundable.</p></div><div class="rc"><small>Delivery</small><b>5 to 7 days</b><p>From scope approval. Limited to 6 builds in December.</p></div>';
+    var dep = $('dep'); if (dep) dep.style.display = T.pro ? 'none' : '';
+    var pq = $('proq'); if (pq) pq.style.display = T.pro ? '' : 'none';
+    var send = $('send');
+    if (send) {
+      var subj = 'Custom algorithm brief — ' + (st.v.instrument || '') + (st.v.type ? ' · ' + st.v.type : '');
+      send.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(briefText());
+    }
+  }
+
+  function renderStepper() {
+    $('stepper').innerHTML = STEPS.map(function (s, i) { return '<button type="button" data-go="' + i + '"' + (i === st.step ? ' aria-current="step"' : '') + (i < st.step ? ' class="done"' : '') + '><i>' + (i + 1) + '</i>' + s.name + '</button>'; }).join('');
+    $('pgName').textContent = STEPS[st.step].name; $('pgNum').textContent = 'Step ' + (st.step + 1) + ' of ' + STEPS.length;
+    $('pgBar').style.width = ((st.step + 1) / STEPS.length * 100) + '%';
+    $('stepper').style.setProperty('--pct', (st.step / (STEPS.length - 1)).toFixed(3));
+    var last = st.step === STEPS.length - 1;
+    $('back').style.visibility = st.step === 0 ? 'hidden' : 'visible'; $('backM').style.display = st.step === 0 ? 'none' : '';
+    ['next', 'nextM'].forEach(function (id) { $(id).textContent = last ? 'Send brief' : (st.step === STEPS.length - 2 ? 'Review brief' : 'Continue'); });
+  }
+
+  function go(i, focus) {
+    st.step = Math.max(0, Math.min(STEPS.length - 1, i)); save();
+    document.querySelectorAll('.panel').forEach(function (p) { p.hidden = +p.getAttribute('data-step') !== st.step; });
+    renderStepper(); renderDoc();
+    if (focus) { var top = document.querySelector('.cfg').getBoundingClientRect().top + window.scrollY - 80; window.scrollTo({ top: top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); var h = document.querySelector('.panel:not([hidden]) h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
+  }
+  function next() { if (st.step === STEPS.length - 1) { $('send').click(); return; } go(st.step + 1, true); }
+
+  renderPanels(); go(st.step, false);
+
+  var form = $('cfgForm');
+  form.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.type === 'radio') st.v[t.name] = t.value;
+    else if (t.type === 'checkbox') { var a = st.v[t.name] || []; if (t.checked) { if (a.indexOf(t.value) < 0) a.push(t.value); } else a = a.filter(function (x) { return x !== t.value; }); st.v[t.name] = a; }
+    save(); renderDoc(); renderStepper();
+  });
+  form.addEventListener('input', function (e) {
+    var t = e.target;
+    if (t.getAttribute('data-num')) { st.v.nums = st.v.nums || {}; st.v.nums[t.getAttribute('data-num')] = t.value; }
+    if (t.getAttribute('data-text')) st.v[t.getAttribute('data-text')] = t.value;
+    save(); renderDoc();
+  });
+  $('stepper').addEventListener('click', function (e) { var b = e.target.closest('[data-go]'); if (b) go(+b.getAttribute('data-go'), true); });
+  $('back').addEventListener('click', function () { go(st.step - 1, true); });
+  $('backM').addEventListener('click', function () { go(st.step - 1, true); });
+  $('next').addEventListener('click', next);
+  $('nextM').addEventListener('click', next);
+  document.addEventListener('click', function (e) {
+    if (e.target && e.target.id === 'copy') {
+      var txt = briefText(), b = e.target;
+      (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { b.textContent = 'Copied'; }, function () { var r = document.createRange(); r.selectNodeContents($('briefText')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected — press Ctrl/⌘+C'; });
+      setTimeout(function () { b.textContent = 'Copy brief'; }, 2400);
+    }
+  });
+  // ?step=N for previews
+  var m = /[?&]step=(\d)/.exec(location.search); if (m) go(+m[1], false);
+  var f = /[?&]firm=([a-z]+)/.exec(location.search); if (f) { st.v.firm = f[1]; renderPanels(); go(st.step, false); }
+  var au = /[?&]auto=(\w+)/.exec(location.search); if (au) { st.v.auto = au[1] === 'full' ? 'Full automation' : st.v.auto; renderPanels(); go(st.step, false); }
+})();
+</script>
+</body>
+</html>
