@@ -133,6 +133,16 @@
   .so{padding:22px 18px}
 }
 @media (max-width:380px){.hx2 h1{font-size:36px}}
+/* ---- Lead magnet block (support agent) ---- */
+.lm-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:56px;align-items:center}
+.lm-card{margin:0;background:var(--ivory);border:1px solid var(--line);border-radius:18px;padding:22px 22px 16px;box-shadow:var(--sh-1)}
+.lm-h{display:flex;justify-content:space-between;gap:12px;font:600 13px/1.3 var(--sans);color:var(--champagne-ink);margin-bottom:12px}
+.lm-card table{width:100%;border-collapse:collapse;font-size:15px}
+.lm-card th{text-align:left;font:600 13px/1.3 var(--sans);color:var(--mute);padding:8px 8px 8px 0;border-bottom:1px solid var(--line)}
+.lm-card td{padding:11px 8px 11px 0;border-bottom:1px solid var(--line);color:var(--charcoal)}
+.lm-card td:first-child{font-weight:600;color:var(--midnight)}
+.lm-card figcaption{font-size:13px;color:var(--mute);margin-top:12px}
+@media (max-width:900px){.lm-grid{grid-template-columns:1fr;gap:30px}.lm-card{padding:16px 14px 12px}.lm-card table{font-size:13.5px}.lm-card th{font-size:12px}.lm-h{flex-direction:column;gap:4px}}
 </style>
 <link rel="canonical" href="https://www.tradequantfutures.com/">
 <meta property="og:type" content="website">
@@ -248,7 +258,7 @@
           </ul>
           <p class="compat"><b>Compatibility:</b> NinjaTrader&nbsp;8 desktop, at firms that allow automated trading. Written scope within 24 hours.</p>
         </div>
-        <div class="dev"><span class="pill pill-dev">In development</span><span>Multi-account suite · not for sale</span></div>
+        <div class="dev"><span class="pill pill-dev">In development</span><span><a href="os.html">TradeQuant OS</a>, a multi-account manager · free waitlist</span></div>
         <div class="spacer"></div>
         <a class="btn btn-primary" data-deposit href="https://stan.store/tradequantfutures/p/custom-ninjatrader-8-strategy-build">Pay deposit · $249.50</a>
       </article>
@@ -276,6 +286,31 @@
       </form>
       <div class="sel-out"><div class="so" id="selOut" aria-live="polite"></div></div>
     </div>
+  </div>
+</section>
+
+<!-- 3b · FREE LEAD MAGNET (support agent, 2 Dec 2026). Link target = LEADMAGNET_URL in assets/site.js. -->
+<section class="sec bg-white lm" id="cheatsheet">
+  <div class="wrap lm-grid">
+    <div>
+      <div class="kicker">Free download</div>
+      <h2>Prop Firm Rules Cheat Sheet, December&nbsp;2026.</h2>
+      <p class="lead" style="margin-top:18px">One page with the key 50K evaluation and funded rules for Alpha Futures, Lucid Trading, My Funded Futures, Take Profit Trader, Topstep and Tradeify: drawdown type, daily limit, target, consistency and contract caps. Every row links to the firm’s own page with the date we checked it.</p>
+      <div class="btn-row stack-m" style="margin-top:28px"><a class="btn btn-primary" data-lm href="https://stan.store/tradequantfutures">Get the free cheat sheet</a></div>
+      <p class="note" style="margin-top:14px">Free. Delivered by email through our Stan store; you can unsubscribe any time. Firm rules change: confirm on the firm’s page. Not financial advice.</p>
+    </div>
+    <figure class="lm-card" aria-label="Preview of three rows from the cheat sheet">
+      <div class="lm-h"><span>Preview · 50K evaluations</span><span>Checked 2 Dec 2026</span></div>
+      <table>
+        <thead><tr><th scope="col">Plan</th><th scope="col">Max drawdown</th><th scope="col">Daily limit</th><th scope="col">Consistency</th></tr></thead>
+        <tbody>
+          <tr><td>MFF Rapid 50K</td><td>$2,000 EOD</td><td>None</td><td>50%</td></tr>
+          <tr><td>Topstep Combine 50K</td><td>$2,000 EOD</td><td>$1,000 (optional)</td><td>55%</td></tr>
+          <tr><td>LucidFlex Eval 50K</td><td>$2,000 EOD</td><td>Optional add-on</td><td>40%</td></tr>
+        </tbody>
+      </table>
+      <figcaption>Copied from each firm’s own rules page. Full sheet: 9 plans, 6 firms, sources and dates.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -324,9 +359,9 @@
     <div><a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#142039"/><path d="M8 24.5h4.2l4-7 3.6 4.2L26 10" fill="none" stroke="#BDA780" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="10" r="2.2" fill="#BDA780"/></svg><span class="brand-name">TradeQuant</span><span class="brand-sub">Futures</span></a>
       <p style="margin-top:20px;max-width:340px">The Quant Prop Way. Quantitative intelligence and customized automation for futures prop traders on NinjaTrader&nbsp;8.</p>
       <p style="margin-top:16px"><a href="mailto:tradequantfutures@gmail.com">tradequantfutures@gmail.com</a></p></div>
-    <div><h4>Products</h4><ul><li><a href="product-morning-plan.html">Morning Plan</a></li><li><a href="https://stan.store/tradequantfutures/p/prop-eval-risk-kit">Prop Eval Risk Kit</a></li><li><a href="https://stan.store/tradequantfutures/p/tradequant-hybrid-method-toolkit">Hybrid Method Toolkit</a></li><li><a href="algorithms.html">Algorithms · early access</a></li><li><a href="index.html#products">All products by stage</a></li><li><a href="performance-lab.html">Risk Engine · in development</a></li></ul></div>
+    <div><h4>Products</h4><ul><li><a href="product-morning-plan.html">Morning Plan</a></li><li><a href="https://stan.store/tradequantfutures/p/prop-eval-risk-kit">Prop Eval Risk Kit</a></li><li><a href="https://stan.store/tradequantfutures/p/tradequant-hybrid-method-toolkit">Hybrid Method Toolkit</a></li><li><a href="algorithms.html">Algorithms · early access</a></li><li><a href="index.html#products">All products by stage</a></li><li><a href="performance-lab.html">Risk Engine · in development</a></li><li><a href="os.html">TradeQuant OS · in development</a></li></ul></div>
     <div><h4>Development</h4><ul><li><a href="customize.html">Customize My Algorithm</a></li><li><a href="bespoke.html">TradeQuant Bespoke</a></li><li><a href="performance-lab.html">How we test</a></li></ul></div>
-    <div><h4>Free tools</h4><ul><li><a href="https://www.tradequantfutures.com/intel/compare.html">Prop Finder</a></li><li><a href="https://www.tradequantfutures.com/tools/prop-firm-matcher.html">Prop firm matcher</a></li><li><a href="https://www.tradequantfutures.com/tools/">All calculators</a></li><li><a href="https://www.tradequantfutures.com/research.html">Quant Research</a></li><li><a href="support.html">Support</a></li><li><a href="performance-lab.html">Performance Lab</a></li></ul></div>
+    <div><h4>Free tools</h4><ul><li><a href="https://www.tradequantfutures.com/intel/compare.html">Prop Finder</a></li><li><a href="https://www.tradequantfutures.com/tools/prop-firm-matcher.html">Prop firm matcher</a></li><li><a href="https://www.tradequantfutures.com/tools/">All calculators</a></li><li><a href="https://www.tradequantfutures.com/research.html">Quant Research</a></li><li><a href="support.html">Support</a></li><li><a href="help.html">Help center</a></li><li><a href="performance-lab.html">Performance Lab</a></li></ul></div>
     <div><h4>Legal</h4><ul><li><a href="https://www.tradequantfutures.com/legal/risk-disclosure.html">Risk disclosure</a></li><li><a href="https://www.tradequantfutures.com/legal/terms.html">Terms</a></li><li><a href="https://www.tradequantfutures.com/legal/privacy.html">Privacy</a></li><li><a href="https://www.tradequantfutures.com/legal/refunds.html">Refunds</a></li><li><a href="https://www.tradequantfutures.com/legal/affiliate-disclosure.html">Affiliate disclosure</a></li></ul></div>
   </div>
   <div class="risk"><h4>Risk disclosure</h4><div>
@@ -410,7 +445,7 @@
     } else {
       out.push(card('hyb', 'Plans up to 10 accounts side by side by phase, with total risk, correlation warnings and a fees-vs-payouts ledger.'));
       out.push(card('mp', 'Gives every account its own contracts and lockout each morning, on one screen. ' + preTxt));
-      notes.push(['', '<span class="pill pill-dev">In development</span> Multi-account NinjaTrader 8 suite: not for sale yet.']);
+      notes.push(['', '<span class="pill pill-dev">In development</span> <a href="os.html">TradeQuant OS</a>, a multi-account portfolio manager: not for sale; free waitlist.']);
     }
     if (R) notes.push(['', tqEsc(f) + ' rules checked ' + tqEsc(R.verified_on) + ' · <a href="' + tqEsc(R.source) + '" rel="noopener">firm source</a>. Rules change; confirm on the firm’s page.']);
     $('selOut').innerHTML = '<h3>Your match</h3><p class="ctx">' + tqEsc(other ? 'Other firm' : f) + ' · ' + (ph === 'eval' ? 'Evaluation' : 'Funded') + ' · ' + k(size) + '</p>' + out.join('') +

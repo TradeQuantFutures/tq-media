@@ -1,4 +1,12 @@
 /* TradeQuant Futures — Concept B shared behaviour + product UI renderers (uses the real Morning Plan engine, assets/engine.js). */
+// ===== TRADEQUANT OS WAITLIST (free Stan product): the ONE place to set its URL. =====
+// Replace OS_WAITLIST_SLUG with the real Stan slug, then run python3 _build/build.py (it also writes this URL
+// into the static HTML of every [data-os] link, so the link works without JavaScript).
+var OS_WAITLIST = 'https://stan.store/tradequantfutures';
+// ===== FREE LEAD MAGNET (Prop Firm Rules Cheat Sheet, free Stan product): the ONE place to set its URL. =====
+// Replace LEADMAGNET_SLUG with the real Stan slug, then run python3 _build/build.py (it also writes this URL
+// into the static HTML of every [data-lm] link, so the link works without JavaScript).
+var LEADMAGNET_URL = 'https://stan.store/tradequantfutures';
 var TQ = {
   email: 'tradequantfutures@gmail.com',
   // ===== MORNING PLAN CHECKOUT URL: the ONE place to switch checkout. =====
@@ -118,6 +126,8 @@ function tqRenderPhone(el, accts, s) {
 
   // Buy buttons: Stan checkout when published, otherwise reserve by email.
   document.querySelectorAll('[data-buy]').forEach(function (a) { a.href = TQ.mpCheckout || TQ.mpReserve; });
+  document.querySelectorAll('[data-os]').forEach(function (a) { a.href = OS_WAITLIST; });
+  document.querySelectorAll('[data-lm]').forEach(function (a) { a.href = LEADMAGNET_URL; });
   document.querySelectorAll('[data-deposit]').forEach(function (a) { a.href = TQ.depositUrl; a.target = '_blank'; a.rel = 'noopener'; });
 
   var rv = document.querySelectorAll('.rv');
