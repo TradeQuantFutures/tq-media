@@ -99,3 +99,17 @@ The Chief Creative Director, Alexa Character & Asset Manager, Higgsfield Image P
 - Owner-approved references live in brand/references/REFERENCES.md and override our own design preferences.
 - QA before publishing: Would a successful creator post this? Does the opening stop the scroll? Is there real movement? Does it look like a slideshow (if yes, reject)? Does it appeal to male and female traders? Is the typography beautiful and readable? Is there a reason to watch and a reason to click? Are the facts and disclosures right?
 - UNTIL Higgsfield is connected and Alexa is approved: do not post text slideshows. Publish Format D product-demo Reels built from footage/ screen recordings (smooth real UI interaction plus a bold overlaid headline, music and the URL). Feed carousels only if they are photography- or chart-led.
+
+---
+## TEAM v2 (2026-12-02). This SUPERSEDES the older role lists above.
+These are five functions run by the scheduled agents. Each run produces the listed deliverables against the standards.
+1. **Product**: finish, test and package products. Nothing is sold until it has been tested; every sales-page claim must trace to a test log.
+2. **Growth**: channels and campaigns. Weekly: 5 genuine answers in communities where the rules allow (no spam, no DMs) and 1 partner outreach draft for owner approval. Measured in email signups and sales, not followers.
+3. **Creative**: videos, carousels and photography, all through the CREATIVE GATE below. No Higgsfield credits until the owner approves.
+4. **Technical**: click every buy link and tool weekly, log breakage, fix.
+5. **Commercial intelligence**: post metrics plus the revenue tracker; Sunday: what converted, what to stop, what to double.
+
+### CREATIVE GATE (every asset, before it is queued)
+A critic pass scores 1–10 on: (a) the first 1.5 s shows MOTION from real footage or a real person, never text on a plain background; (b) a specific, surprising hook from studio/CONTENT_SYSTEM.md; (c) real substance (a real tool, NT8 screen, number or test); (d) a visual change every 1.5–3 s; (e) styled, synced captions readable at phone size; (f) a clear next step; (g) labels (SIMULATED / BACKTEST / REPLAY / LIVE) and no income claims. **Under 8/10 is rebuilt, not posted.** Log scores in posts/LOG.md.
+BANNED: text-only slides, static images with a slow zoom, beige/brown vintage looks, stock "trader with monitors", fake P&L, AI images of the ambassador until approved, more than 2 lines of text on screen at once.
+Look: bright and modern, white plus deep ink, ultramarine #1D2BD8 accent, real UI, NYC daylight (references: mercury.com, linear.app, ramp.com).
