@@ -1,7 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /app/
 
 Sitemap: https://www.tradequantfutures.com/sitemap.xml
-
-User-agent: *
-Disallow: /app/
