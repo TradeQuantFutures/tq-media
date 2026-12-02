@@ -21,7 +21,7 @@ At most 1 in 4 posts mentions an offer directly; the rest end with "Follow for m
 5. Myth-busting: "martingale fixes it", "higher win rate = safer", "losing streaks make a win more likely" (they don't).
 
 ## Active incident rules (check first)
-- INC-001 (opened 2026-12-02): https://www.tradequantfutures.com shows a TLS certificate error in browsers. Until this line is removed, do NOT send viewers to tradequantfutures.com URLs. Use https://stan.store/tradequantfutures as the link, and say "link in bio" for free tools. Before posting, WebFetch https://www.tradequantfutures.com/ ; if it loads cleanly, log "INC-001 looks resolved" in posts/LOG.md (do not remove this rule yourself).
+- INC-001 RESOLVED 2026-12-02: the site loads over HTTPS again; links to tradequantfutures.com are fine. Morning Plan is live at https://stan.store/tradequantfutures/p/morning-plan-for-prop-traders ($39).
 - Public brand: TradeQuant Futures is a quantitative futures trading technology company. Never mention internal budgets, revenue targets, AI agents running the business, experiments about building the company, or research funding.
 - Retention: the 2026-12-01 TikTok got 104 views but 3.4 s average watch time of 26 s. The first 1.5 s must show the payoff (the number or the result), not a setup.
 
