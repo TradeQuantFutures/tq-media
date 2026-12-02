@@ -1,0 +1,7 @@
+{
+ "firms_tracked": 7,
+ "automation_and_nt8_new_accounts": 2,
+ "automation_prohibited": 3,
+ "source": "engine/prop_rules_snapshot.json",
+ "snapshot_verified_on": "2026-12-01"
+}

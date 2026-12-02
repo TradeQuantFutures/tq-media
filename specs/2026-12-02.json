@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-02",
+  "format": "D product-demo Reel (real footage only; CREATIVE RESET bans text-slide carousels, so engine/render.py slides were not used)",
+  "script": "D4 adapted: Can your bot even run there? (Prop Firm Intel, free)",
+  "pillar": "1 prop rule math / 3 automation",
+  "build": "studio/builds/build_2026-12-02.py",
+  "beats": [
+    {"t": "0-3.4", "footage": "F05 5.6s window", "on_screen": "CAN YOUR BOT EVEN run THERE?", "tag": "Source-linked · verify with your firm"},
+    {"t": "3.4-7.9", "footage": "F05 1.2s window", "on_screen": "EVERY FIRM WRITES A DIFFERENT book. / Automation. NinjaTrader 8. Copiers.", "tag": "Verified Dec 1, 2026"},
+    {"t": "7.9-13.4", "footage": "F05 focus plate", "on_screen": "Number reveal 7 -> 2: ALLOW BOTS + NT8 · NEW ACCOUNTS / Of the 7 firms we track.", "tag": "Firm-owned pages · checked Dec 1, 2026"},
+    {"t": "13.4-17.4", "footage": "F04 8.7s window (hedging warning)", "on_screen": "NO CROSS-FIRM hedging.", "tag": "Example data"},
+    {"t": "17.4-22.0", "footage": "F07 homepage hero window", "on_screen": "READ THE RULES before YOU BUY. / tradequantfutures.com/intel/compare", "tag": "Education, not financial advice"}
+  ],
+  "numbers": "posts/2026-12-02/numbers.json (computed in Python from engine/prop_rules_snapshot.json)",
+  "hooks": {"A": "CAN YOUR BOT EVEN RUN THERE?", "B": "ONLY 2 OF 7 FIRMS LET YOUR BOT TRADE NT8.", "chosen": "A"}
+}
