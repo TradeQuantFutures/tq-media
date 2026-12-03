@@ -317,3 +317,9 @@ table.deals-t .aff-note{font-size:11.5px;max-width:300px}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tnote{margin-top:-8px}
 @media(max-width:700px){table.deals-t caption{display:block;width:100%}}
+/* automation fit check */
+.fitcheck fieldset{border:1px solid rgba(21,23,26,.14);border-radius:10px;padding:14px 16px;margin:0 0 14px}
+.fitcheck legend{font-weight:600;padding:0 6px}
+.fitcheck label{display:block;padding:6px 0;cursor:pointer}
+.fitcheck input{margin-right:8px}
+#fit-result{margin-top:16px}
