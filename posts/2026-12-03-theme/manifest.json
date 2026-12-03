@@ -1,16 +1,139 @@
 {
-  "series": "TQF theme page — quote reels v1 (Dec 3)",
-  "rules": "Post one theme item per platform per open slot. Never exceed YouTube 3/day (local day) or the 10-post Buffer queue. Set isAiGenerated=true. Keep 'AI-generated imagery. Education, not financial advice.' in every caption. Log post IDs back here under 'posted'.",
-  "cdn": "https://d2ol7oe51mr4n9.cloudfront.net/user_3MtPNU3XwFgbBa5U3f7Ra8PlVj2/",
-  "items": [
-    {"id":"r1","type":"reel","file":"b08c438e-c950-4616-8cfa-7e51da2cfa81.mp4","scene":"Lake Como terrace, muse from behind","quote":"Protect the account before pursuing the payout.","body":"The payout is the reward. The account is the business. Guard the floor first, every single morning.","cta":"Save this for your next eval, and follow for calm, rules-first trading.","posted":{"instagram":"6b1147179a67767a82a3e3e4 (Dec 3 10:00 CT)"}},
-    {"id":"r2","type":"reel","file":"4668a753-839b-45f6-888a-e957f86b3ff7.mp4","scene":"Paris hotel corridor, muse in profile","quote":"Build in silence. Let your freedom speak.","body":"No screenshots, no noise. Just the same rules, followed on the days nobody is watching.","cta":"Follow for quiet, rules-first trading.","posted":{}},
-    {"id":"r3","type":"reel","file":"cbec7de3-a442-41ea-88c7-ec013643f74e.mp4","scene":"Manhattan prewar window, handwritten plan","quote":"A plan made at 6 AM beats a feeling at 9:31.","body":"Decide every account's size and lockout before the bell, while you're calm. Morning Plan does it for each prop account in minutes. $39, link in bio.","cta":"Morning Plan, link in bio.","posted":{}},
-    {"id":"r4","type":"reel","file":"4b97119f-fd17-4fea-9cf1-db4d299fb17f.mp4","scene":"London library at night, muse from behind","quote":"Nobody sees the mornings you kept the rules.","body":"Funded accounts are built on boring mornings: same plan, same size, same stop.","cta":"Share this with a trader who needs it today.","posted":{}},
-    {"id":"r5","type":"reel","file":"ca860d5f-c3a4-476b-bc2b-ccad87e29f39.mp4","scene":"Male trader, classic trading office","quote":"The market rewards discipline, not desperation.","body":"Plan before the bell, size from the room you have, and stop when the plan says stop.","cta":"Free prop firm tools, link in bio.","posted":{}},
-    {"id":"r6","type":"reel","file":"195eb692-cced-4887-b026-f63e2b3e7304.mp4","scene":"Male trader, Upper East Side street","quote":"Zero contracts is a position too.","body":"When an account is too close to its floor, the best trade is no trade. Sitting out is a decision, not a failure.","cta":"Save this for the next red day.","posted":{}},
-    {"id":"g1","type":"quote graphic 4:5","file":"6ce42e09-3430-4288-86f4-1dbd1a3a3e29.jpg","scene":"Lake Como","quote":"Calm is a competitive advantage.","body":"Most accounts aren't lost to bad strategies. They're lost to the trade after the bad one.","cta":"Follow for calm, rules-first trading.","posted":{}},
-    {"id":"g2","type":"quote graphic 4:5","file":"e7f6002c-0bde-4ba7-a353-c6e304c417d0.jpg","scene":"Male trader office","quote":"Your next trade owes you nothing.","body":"The last loss doesn't make the next win more likely. Same size, same rules.","cta":"Save this for the next revenge-trade urge.","posted":{}}
-  ],
-  "rejected": "Reference-image generations (img1-6): copied reference pose, inconsistent faces, one Apple logo. Lesson: soul_2 + face reference overrides scene; use text-only, back/profile views until a Soul ID is trained."
+ "series": "TQF theme page — quote reels v1 (Dec 3)",
+ "rules": "Post one theme item per platform per open slot. Never exceed YouTube 3/day (local day) or the 10-post Buffer queue. Set isAiGenerated=true. Keep 'AI-generated imagery. Education, not financial advice.' in every caption. Log post IDs back here under 'posted'.",
+ "cdn": "https://d2ol7oe51mr4n9.cloudfront.net/user_3MtPNU3XwFgbBa5U3f7Ra8PlVj2/",
+ "items": [
+  {
+   "id": "r1",
+   "type": "reel",
+   "file": "b08c438e-c950-4616-8cfa-7e51da2cfa81.mp4",
+   "scene": "Lake Como terrace, muse from behind",
+   "quote": "Protect the account before pursuing the payout.",
+   "body": "The payout is the reward. The account is the business. Guard the floor first, every single morning.",
+   "cta": "Save this for your next eval, and follow for calm, rules-first trading.",
+   "posted": {
+    "instagram": "6b1147179a67767a82a3e3e4 (rescheduled in Buffer to Dec 5 15:00 CT)",
+    "youtube": "6b1186b450865cf0574b2ace (Dec 5 20:45 CT)"
+   }
+  },
+  {
+   "id": "r2",
+   "type": "reel",
+   "file": "4668a753-839b-45f6-888a-e957f86b3ff7.mp4",
+   "scene": "Paris hotel corridor, muse in profile",
+   "quote": "Build in silence. Let your freedom speak.",
+   "body": "No screenshots, no noise. Just the same rules, followed on the days nobody is watching.",
+   "cta": "Follow for quiet, rules-first trading.",
+   "posted": {}
+  },
+  {
+   "id": "r3",
+   "type": "reel",
+   "file": "cbec7de3-a442-41ea-88c7-ec013643f74e.mp4",
+   "scene": "Manhattan prewar window, handwritten plan",
+   "quote": "A plan made at 6 AM beats a feeling at 9:31.",
+   "body": "Decide every account's size and lockout before the bell, while you're calm. Morning Plan does it for each prop account in minutes. $39, link in bio.",
+   "cta": "Morning Plan, link in bio.",
+   "posted": {
+    "instagram": "6b1186b350865cf0574b2a2d (Dec 3 15:45 CT)"
+   }
+  },
+  {
+   "id": "r4",
+   "type": "reel",
+   "file": "4b97119f-fd17-4fea-9cf1-db4d299fb17f.mp4",
+   "scene": "London library at night, muse from behind",
+   "quote": "Nobody sees the mornings you kept the rules.",
+   "body": "Funded accounts are built on boring mornings: same plan, same size, same stop.",
+   "cta": "Share this with a trader who needs it today.",
+   "posted": {}
+  },
+  {
+   "id": "r5",
+   "type": "reel",
+   "file": "ca860d5f-c3a4-476b-bc2b-ccad87e29f39.mp4",
+   "scene": "Male trader, classic trading office",
+   "quote": "The market rewards discipline, not desperation.",
+   "body": "Plan before the bell, size from the room you have, and stop when the plan says stop.",
+   "cta": "Free prop firm tools, link in bio.",
+   "posted": {
+    "youtube": "6b1186b450865cf0574b2a9c (Dec 4 16:00 CT)"
+   }
+  },
+  {
+   "id": "r6",
+   "type": "reel",
+   "file": "195eb692-cced-4887-b026-f63e2b3e7304.mp4",
+   "scene": "Male trader, Upper East Side street",
+   "quote": "Zero contracts is a position too.",
+   "body": "When an account is too close to its floor, the best trade is no trade. Sitting out is a decision, not a failure.",
+   "cta": "Save this for the next red day.",
+   "posted": {}
+  },
+  {
+   "id": "g1",
+   "type": "quote graphic 4:5",
+   "file": "6ce42e09-3430-4288-86f4-1dbd1a3a3e29.jpg",
+   "scene": "Lake Como",
+   "quote": "Calm is a competitive advantage.",
+   "body": "Most accounts aren't lost to bad strategies. They're lost to the trade after the bad one.",
+   "cta": "Follow for calm, rules-first trading.",
+   "posted": {}
+  },
+  {
+   "id": "g2",
+   "type": "quote graphic 4:5",
+   "file": "e7f6002c-0bde-4ba7-a353-c6e304c417d0.jpg",
+   "scene": "Male trader office",
+   "quote": "Your next trade owes you nothing.",
+   "body": "The last loss doesn't make the next win more likely. Same size, same rules.",
+   "cta": "Save this for the next revenge-trade urge.",
+   "posted": {}
+  },
+  {
+   "id": "r7",
+   "type": "reel",
+   "file": "b34be4cc-e905-4809-9505-73ef57c15529.mp4",
+   "scene": "Male trader in profile, Manhattan prewar trading office, two slim monitors",
+   "quote": "Automate the execution. Master the emotion.",
+   "body": "A system can place the orders. Only you can keep your hands off it when the day gets loud.",
+   "cta": "Save this for the next time you want to override your own plan.",
+   "made": "2026-12-03 run 2 (soul_2 text-only, tools/reel.sh)",
+   "posted": {}
+  },
+  {
+   "id": "r8",
+   "type": "reel",
+   "file": "2511df44-d540-4729-a6f4-acef140b93b9.mp4",
+   "scene": "London private library at night, muse from behind",
+   "quote": "The floor doesn't care how you feel.",
+   "body": "Confident or rattled, the drawdown limit sits in the same place. Size from the number, not the mood.",
+   "cta": "Share this with a trader who sizes up on good feelings.",
+   "made": "2026-12-03 run 2 (soul_2 text-only, tools/reel.sh)",
+   "posted": {}
+  },
+  {
+   "id": "r9",
+   "type": "reel",
+   "file": "c93ac45d-2d71-44bc-9ff9-51f9c1074cf1.mp4",
+   "scene": "Paris hotel desk at sunrise, muse in profile writing a list",
+   "quote": "Discipline is deciding before the bell.",
+   "body": "Size, stop and lockout get decided while you are calm. After the open, you only follow them.",
+   "cta": "Follow for calm, rules-first trading.",
+   "made": "2026-12-03 run 2 (soul_2 text-only, tools/reel.sh)",
+   "posted": {}
+  },
+  {
+   "id": "r10",
+   "type": "reel",
+   "file": "d7ce64a4-66e6-4a7c-90f6-7a002e71a10a.mp4",
+   "scene": "Monaco cafe terrace, muse from behind in camel coat",
+   "quote": "Your lockout is a promise to your future self.",
+   "body": "The rule you set at 6 AM protects the account you will still want at 3 PM.",
+   "cta": "Save this for your next red day.",
+   "made": "2026-12-03 run 2 (soul_2 text-only, tools/reel.sh)",
+   "posted": {}
+  }
+ ],
+ "rejected": "Reference-image generations (img1-6): copied reference pose, inconsistent faces, one Apple logo. Lesson: soul_2 + face reference overrides scene; use text-only, back/profile views until a Soul ID is trained. | Dec 3 run 2: male trader with retro CRT monitor + white strip artifact at top (off-brand, dated); muse rendered with copper/auburn hair (off-character). Both regenerated."
 }
