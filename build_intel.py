@@ -864,7 +864,7 @@ def art_consistency(emit, g):
 <p>A consistency rule caps how much of your profit may come from your best day. It sounds like a style rule. It is really arithmetic, and the arithmetic decides how many days you need and how much extra profit one big day costs you.</p>
 <h2>The rule as a formula</h2>
 <div class="formula">Rule: best day ≤ c × total profit<br>Profit needed to pass = max(target, best day ÷ c)<br>Minimum winning days = ceiling(1 ÷ c)<br>Daily cap that never extends the evaluation = c × target</div>
-<p>Most firms measure against <b>total profit</b>. Topstep measures against the <b>profit target</b> instead: on the 50K your best day must stay below 55% × {money(T)} = {money(m['topstep_55_cap'])}, and going over raises the target. Lucid's LucidDirect applies 20% to each payout cycle's profit.</p>
+<p>Most firms measure against <b>total profit</b>. Topstep measures against the <b>profit target</b> instead: on the 50K your best day must stay below 55% × {money(T)} = {money(m['topstep_55_cap'])}, and going over raises the target. Lucid's LucidDirect applies 20% to each payout cycle's profit. LucidFlex evaluations use 40%, or 50% with a paid add-on: <a href="lucidflex-consistency-40-vs-50.html">the LucidFlex numbers by account size</a>.</p>
 <h2>What each percentage costs on a {money(T)} target</h2>
 {table(["Rule (c)", "Largest day that still passes at the target", "Minimum days", "Profit needed after a $1,500 day", "Extra beyond target", "Profit needed after a $2,000 day", "Extra beyond target"], mrows, "intel-t")}
 <p>Read the 40% row: with a {money(T)} target, no day may exceed {money(r40['max_best_day_at_target'])} if you want to finish exactly at the target, and you need at least {r40['min_days']} winning days. One {money(2000)} day lifts the profit you need to {money(r40['hero_2000_total_needed'])}, {money(r40['hero_2000_extra'])} more than the target. At 20% the same day forces {money(next(r for r in m['rows'] if r['c'] == 0.2)['hero_2000_total_needed'])} of total profit.</p>
@@ -945,7 +945,8 @@ def art_automation(emit, g):
 # ------------------------------------------------------------------ research index
 def research_index(emit, g):
     cats = [
-        ("Prop Firm Rules", [("research/consistency-rules-math.html", "Consistency rules explained with the math", "Formulas, minimum days and a 10,000-path simulation.", "New"),
+        ("Prop Firm Rules", [("research/lucidflex-consistency-40-vs-50.html", "LucidFlex consistency rule: 40% standard, 50% add-on (Dec 2026)", "Best-day cap and minimum days for every LucidFlex size, verified.", "New"),
+                             ("research/consistency-rules-math.html", "Consistency rules explained with the math", "Formulas, minimum days and a 10,000-path simulation.", "New"),
                              ("research/automate-prop-firm-evaluation.html", "Can you automate a prop firm evaluation? Firm-by-firm rules (Dec 2026)", "Automation policies of seven firms, quoted and dated.", "New"),
                              ("intel/index.html", "Prop Firm Intelligence Center", "Verified rules for seven futures prop firms.", "Hub"),
                              ("intel/compare.html", "Prop firm comparison tables", "Sortable: automation, NT8, drawdown, consistency, price.", "Tables")]),

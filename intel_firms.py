@@ -199,7 +199,7 @@ FIRMS.append(dict(
              "$2,000 for payouts 1–3, $2,500 for payouts 4–5; minimum $500", UNVH)],
     sections=lambda: f"""
 <h2 id="plans-explained">LucidFlex vs LucidDirect</h2>
-<p><b>LucidFlex</b> is the evaluation route: $3,000 on the 50K, a $2,000 end-of-day trailing drawdown and a 40% consistency rule (50% with an add-on). The floor trails until the balance passes $52,100, then locks at $50,100. No minimum days are stated, but a 40% cap means at least 3 winning days. The 25K target is $1,250.</p>
+<p><b>LucidFlex</b> is the evaluation route: $3,000 on the 50K, a $2,000 end-of-day trailing drawdown and a 40% consistency rule (50% with an add-on). The floor trails until the balance passes $52,100, then locks at $50,100. No minimum days are stated, but a 40% cap means at least 3 winning days. <a href="../research/lucidflex-consistency-40-vs-50.html">40% vs 50% in dollars for every size</a>. The 25K target is $1,250.</p>
 <p>Funded LucidFlex accounts drop the consistency rule. Payouts need 5 profitable days per cycle (50K: $150 each), each request is capped at 50% of profit, and after 5 payouts the account moves to LucidLive.</p>
 <p><b>LucidDirect</b> skips the evaluation but uses a 20% consistency rule per payout cycle, which means at least 5 profitable days, and a dynamic daily limit. Its 100K and 150K drawdowns are $3,500 and $5,000. See our <a href="../research/consistency-rules-math.html">consistency math</a>.</p>
 
