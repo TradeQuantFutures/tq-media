@@ -33,7 +33,7 @@
     return (x < -0.004 ? "−$" : "$") + s;
   }
   function pct(x, d) { return isFinite(x) ? (x * 100).toFixed(d === undefined ? 1 : d).replace(/\.0$/, "") + "%" : "—"; }
-  function plural(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
+  function plural(n, w) { return n + " " + w + (n === 1 ? "" : (/s$/.test(w) ? "es" : "s")); }
 
   /* 1. POSITION SIZE ------------------------------------------------------ */
   // inp: ins, mode ('usd'|'pct'), risk, room (drawdown $ for % mode), stop, unit ('pts'|'ticks'),
