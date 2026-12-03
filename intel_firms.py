@@ -43,6 +43,8 @@ U = {  # frequently cited firm pages
     "mff_nt": "https://help.myfundedfutures.com/en/articles/10082979-ninjatrader-login-instructions",
     "mff_rapid": "https://help.myfundedfutures.com/en/articles/13134709-rapid-plan-50k-a-comprehensive-look",
     "mff_pro": "https://myfundedfutures.com/plans/pro",
+    "mff_rapid_eod": "https://help.myfundedfutures.com/en/articles/16158363-rapid-eod-50k-a-comprehensive-look",
+    "mff_rapid_eod_dll": "https://help.myfundedfutures.com/en/articles/18337038-rapid-eod-with-dll-a-detailed-look",
     "mff_payout": "https://help.myfundedfutures.com/en/articles/13745661-payout-policy-overview-best-and-fastest-prop-firm-payouts",
     "lu_perm": "https://support.lucidtrading.com/en/articles/11404728-other-activities",
     "lu_hft": "https://intercom.help/lucid-trading/en/articles/11404736-prohibited-high-frequency-trading",
@@ -134,6 +136,7 @@ FIRMS.append(dict(
 <p><b>Builder</b> is the most forgiving evaluation: no consistency rule, a one-day minimum, and a daily limit that pauses the day instead of failing the account. The catch comes after funding: a 50% consistency rule on every payout cycle, and only one Builder 50K sim-funded account per trader.</p>
 <p><b>Rapid</b> is end-of-day trailing in the evaluation but switches to <b>intraday</b> trailing from the equity high once funded, so unbanked open profit raises the floor. Size for the funded rule, not the evaluation. In exchange, payouts are possible 24 hours after the first trade at 90/10.</p>
 <p><b>Pro</b> trails end-of-day in both phases until your first payout. Payouts run every 14 days.</p>
+<p><b>Rapid EOD.</b> MFF's help center also documents a Rapid EOD 50K: a $2,000 end-of-day trailing drawdown in both evaluation and sim-funded, no daily loss limit by default or an optional $1,000 soft-pause limit, and a cap of three funded accounts. The Rapid plan page does not list this variant, so confirm which Rapid you are buying at checkout. {src(U["mff_rapid_eod"], "Rapid EOD 50K")} {src(U["mff_rapid_eod_dll"], "Rapid EOD with DLL")}</p>
 <p class="small">MFF's own pages conflict on Rapid contract limits (5/50 or 3/30 on the 50K) and on the Builder lock point after the first payout.</p>
 
 <h2 id="automation">Automation policy</h2>
