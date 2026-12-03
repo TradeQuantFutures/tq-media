@@ -92,7 +92,7 @@
       "price_note": null,
       "max_funded": 5,
       "max_eval": 10,
-      "max_note": "Per household: 10 evaluations and 5 funded accounts.",
+      "max_note": "Per household: 10 evaluations and 5 funded accounts; evaluation and funded combined are capped at 10.",
       "copier": true,
       "copier_note": "Trade copiers are permitted.",
       "multi_firm_bot": null,
@@ -100,8 +100,8 @@
       "hedge": "Hedging is prohibited, including across your own accounts and between firms.",
       "sources": [
         [
-          "Permitted activities",
-          "https://intercom.help/lucid-trading/en/articles/11404728-permitted-activities"
+          "Other activities",
+          "https://support.lucidtrading.com/en/articles/11404728-other-activities"
         ],
         [
           "Account limits",
@@ -170,9 +170,9 @@
       "dll_note": "The Classic plan has no daily loss limit.",
       "price50": 170,
       "price_note": "per month (Classic 50K)",
-      "max_funded": 5,
+      "max_funded": 3,
       "max_eval": null,
-      "max_note": "5 funded (PRO/PRO+) per person; unlimited Test accounts.",
+      "max_note": "Conflicting firm pages: TPT Terms of Service say 3 active PRO/PRO+ accounts at once (extras queue) and up to 6 passed Tests activated per rolling 30 days; the TPT FAQ says 5 PRO accounts. We use the lower number until TPT clarifies.",
       "copier": "conditional",
       "copier_note": "Copiers are allowed on your own accounts with approved copiers only.",
       "multi_firm_bot": null,
@@ -198,7 +198,7 @@
       "id": "topstep",
       "name": "Topstep",
       "auto": "allowed",
-      "auto_note": "Automated strategies are allowed in the Trading Combine and funded accounts.",
+      "auto_note": "Bots are allowed through the TopstepX/ProjectX API (no HFT; run from your own device, no VPS/VPN). Live Funded Accounts cannot trade via the API; third-party apps are at your own risk.",
       "semi": "allowed",
       "semi_note": "Automation is allowed, so manual execution of signals is too.",
       "nt8": false,
@@ -214,14 +214,14 @@
       "max_eval": null,
       "max_note": "Up to 5 active Express Funded Accounts; no limit on Combine purchases.",
       "copier": true,
-      "copier_note": "A trade copier across your own accounts is allowed.",
+      "copier_note": "The TopstepX trade copier is allowed across your own Combine and Express Funded accounts (up to $750K buying power), not on Live Funded Accounts. Coordinated trading with others is prohibited.",
       "multi_firm_bot": null,
       "multi_note": null,
       "hedge": "Cross-account hedging is prohibited.",
       "sources": [
         [
-          "Automation",
-          "https://help.topstep.com/en/articles/8284097-can-automated-strategies-be-used-in-the-trading-combine-and-funded-account"
+          "Automation (API)",
+          "https://help.topstep.com/en/articles/11187768-topstepx-api-access"
         ],
         [
           "Combine parameters",
@@ -252,7 +252,7 @@
       "price_note": "one-time (Select 50K)",
       "max_funded": 5,
       "max_eval": null,
-      "max_note": "Max 5 simulated funded accounts across all types; one Tradeify user account per person.",
+      "max_note": "Max 5 simulated funded accounts across all types, also per household; one Tradeify user account per person and household.",
       "copier": "conditional",
       "copier_note": "Copying your own accounts only where the help center permits; never with other people.",
       "multi_firm_bot": false,

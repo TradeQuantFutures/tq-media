@@ -475,13 +475,13 @@ def sortable(head, rows, caption, first_label):
 
 
 MAX_FUNDED = {"Alpha Futures": ("5 (3 with an Advanced)", 5), "Apex Trader Funding": (UNVH, None), "Lucid Trading": ("5 per household", 5),
-              "My Funded Futures": ("5 (3 with a 100K/150K; Builder 50K: 1)", 5), "Take Profit Trader": ("5 per person", 5),
+              "My Funded Futures": ("5 (3 with a 100K/150K; Builder 50K: 1)", 5), "Take Profit Trader": ("3 active (Terms); FAQ says 5", 3),
               "Topstep": ("5 Express Funded", 5), "Tradeify": ("5 sim-funded", 5)}
 INACT = {"Alpha Futures": ("Trade every 10 trading days", 14), "Apex Trader Funding": (UNVH, None), "Lucid Trading": ("30 days, then deleted", 30),
          "My Funded Futures": ("7 calendar days (sim-funded)", 7), "Take Profit Trader": (UNVH, None),
          "Topstep": ("Over 30 days may close (funded)", 30), "Tradeify": ("1 trade per week", 7)}
 COPIER = {"Alpha Futures": "Single user only", "Apex Trader Funding": UNVH, "Lucid Trading": "Allowed", "My Funded Futures": "Allowed",
-          "Take Profit Trader": "Approved copiers only", "Topstep": "Allowed", "Tradeify": "Where help center permits"}
+          "Take Profit Trader": "Approved copiers only", "Topstep": "Allowed (not Live Funded)", "Tradeify": "Where help center permits"}
 
 
 def dd_type_cell(r):
