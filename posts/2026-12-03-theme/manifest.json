@@ -137,7 +137,9 @@
    "body": "The rule you set at 6 AM protects the account you will still want at 3 PM.",
    "cta": "Save this for your next red day.",
    "made": "2026-12-03 run 2 (soul_2 text-only, tools/reel.sh)",
-   "posted": {}
+   "posted": {
+    "instagram": "6b11fba185b86586cc2e02be (direct shareNow Dec 3 17:30 CT)"
+   }
   }
  ],
  "rejected": "Reference-image generations (img1-6): copied reference pose, inconsistent faces, one Apple logo. Lesson: soul_2 + face reference overrides scene; use text-only, back/profile views until a Soul ID is trained. | Dec 3 run 2: male trader with retro CRT monitor + white strip artifact at top (off-brand, dated); muse rendered with copper/auburn hair (off-character). Both regenerated."
