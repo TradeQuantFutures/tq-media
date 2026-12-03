@@ -31,9 +31,9 @@ im = ImageEnhance.Color(im).enhance(0.88)
 im = ImageEnhance.Contrast(im).enhance(0.96)
 # navy-charcoal scrim on lower half
 scr = Image.new("L", (BW, BH), 0); d = ImageDraw.Draw(scr)
-start = int(BH * 0.38)
+start = int(BH * 0.30)
 for y in range(start, BH):
-    a = int(215 * min(1, ((y - start) / (BH - start)) ** 0.9)); d.line([(0, y), (BW, y)], fill=a)
+    a = int(225 * min(1, ((y - start) / (BH - start)) ** 0.75)); d.line([(0, y), (BW, y)], fill=a)
 im = Image.composite(Image.new("RGB", (BW, BH), NAVY), im, scr)
 im.save(pre + "_bg.png")
 
