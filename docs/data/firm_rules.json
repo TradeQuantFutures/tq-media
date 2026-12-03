@@ -127,7 +127,7 @@
       "static": false,
       "dd_note": "End-of-day trailing on Builder, Rapid and Pro evaluations.",
       "no_dll": true,
-      "dll_note": "Rapid and Pro have no daily loss limit; Builder has a soft-pause daily limit.",
+      "dll_note": "Rapid and Pro have no daily loss limit (a Rapid EOD variant offers an optional soft-pause limit); Builder has a soft-pause daily limit.",
       "price50": 153,
       "price_note": "for Builder 50K (Rapid and Pro prices not verified)",
       "max_funded": 5,
@@ -150,6 +150,10 @@
         [
           "Copy trading",
           "https://help.myfundedfutures.com/en/articles/10771500-copy-trading-at-myfundedfutures"
+        ],
+        [
+          "Rapid EOD with DLL",
+          "https://help.myfundedfutures.com/en/articles/18337038-rapid-eod-with-dll-a-detailed-look"
         ]
       ],
       "verified_on": "2026-12-01"
