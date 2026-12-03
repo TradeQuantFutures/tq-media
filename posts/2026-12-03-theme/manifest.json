@@ -1,6 +1,6 @@
 {
  "series": "TQF theme page — quote reels v1 (Dec 3)",
- "rules": "Post one theme item per platform per open slot. Never exceed YouTube 3/day (local day) or the 10-post Buffer queue. Set isAiGenerated=true. Keep 'AI-generated imagery. Education, not financial advice.' in every caption. Log post IDs back here under 'posted'.",
+ "rules": "Post one theme item per platform per open slot. Never exceed YouTube 3/day (local day) or the 10-post Buffer queue. Set isAiGenerated=true. Keep 'AI-generated imagery. Education, not financial advice.' in every caption. Log post IDs back here under 'posted'. Founder approved Dec 3: when a queue is full, post theme items directly with shareNow (no queue slot used), 10 AM-9 PM CT, >=90 min from other posts on that channel, max 3 theme posts per platform per day. Never upgrade Buffer or pay to lift limits.",
  "cdn": "https://d2ol7oe51mr4n9.cloudfront.net/user_3MtPNU3XwFgbBa5U3f7Ra8PlVj2/",
  "items": [
   {
@@ -57,7 +57,8 @@
    "body": "Plan before the bell, size from the room you have, and stop when the plan says stop.",
    "cta": "Free prop firm tools, link in bio.",
    "posted": {
-    "youtube": "6b1186b450865cf0574b2a9c (Dec 4 16:00 CT)"
+    "youtube": "6b1186b450865cf0574b2a9c (Dec 4 16:00 CT)",
+    "tiktok": "6b1191921f076fa3d5d3aff5 (direct shareNow Dec 3 09:58 CT, sent)"
    }
   },
   {
@@ -121,7 +122,9 @@
    "body": "Size, stop and lockout get decided while you are calm. After the open, you only follow them.",
    "cta": "Follow for calm, rules-first trading.",
    "made": "2026-12-03 run 2 (soul_2 text-only, tools/reel.sh)",
-   "posted": {}
+   "posted": {
+    "instagram": "6b1191870b6844dfee233bf5 (direct shareNow Dec 3 09:58 CT)"
+   }
   },
   {
    "id": "r10",
