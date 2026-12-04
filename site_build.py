@@ -16,7 +16,7 @@ JOURNEY_LINE = "Pass. Protect. Scale. Automate."
 # Pages that used to be generated and are now retired. The build deletes ONLY these exact files.
 RETIRED_PAGES = ["ai-experiment.html"]
 # Pages added to docs/ by hand. The build never writes or deletes them; it only lists them in sitemap.xml.
-MANUAL_PAGES = ["research/toolkit-default-study.html", "research/lucidflex-consistency-40-vs-50.html"]
+MANUAL_PAGES = ["research/toolkit-default-study.html", "research/lucidflex-consistency-40-vs-50.html", "tools/which-rule-ends-your-account.html"]
 
 # Private components. Both are OFF and must stay off until real, approved content exists.
 # NOTE: this repository is public, so anything in this file is readable on GitHub even when it is not rendered.
