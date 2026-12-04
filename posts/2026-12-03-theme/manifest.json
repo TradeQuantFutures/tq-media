@@ -24,7 +24,8 @@
    "quote": "Build in silence. Let your freedom speak.",
    "body": "No screenshots, no noise. Just the same rules, followed on the days nobody is watching.",
    "cta": "Follow for quiet, rules-first trading.",
-   "posted": {}
+   "posted": {},
+   "hold": "Dec 4 audit: no hook text at frame 0 (pre-recipe render) and hair reads copper/auburn, off-character. Do not post until re-rendered."
   },
   {
    "id": "r3",
@@ -71,7 +72,8 @@
    "quote": "Zero contracts is a position too.",
    "body": "When an account is too close to its floor, the best trade is no trade. Sitting out is a decision, not a failure.",
    "cta": "Save this for the next red day.",
-   "posted": {}
+   "posted": {},
+   "note": "Dec 4 audit: hook text only faintly visible at frame 0 (pre-recipe fade). Usable, lower priority than recipe reels."
   },
   {
    "id": "g1",
@@ -113,7 +115,9 @@
    "body": "Confident or rattled, the drawdown limit sits in the same place. Size from the number, not the mood.",
    "cta": "Share this with a trader who sizes up on good feelings.",
    "made": "2026-12-03 run 2 (soul_2 text-only, tools/reel.sh)",
-   "posted": {}
+   "posted": {
+    "instagram": "6b1321c2eeb274c85c07885a (direct shareNow Dec 4 14:25 CT)"
+   }
   },
   {
    "id": "r9",
@@ -140,7 +144,51 @@
    "posted": {
     "instagram": "6b11fba185b86586cc2e02be (direct shareNow Dec 3 17:30 CT)"
    }
+  },
+  {
+   "id": "r11",
+   "type": "reel",
+   "file": "f6290b87-16c4-41d1-938c-9ebc60c5a374.mp4",
+   "scene": "Male trader in three-quarter profile, Upper East Side prewar study, writing in a notebook",
+   "quote": "Size from the room you have, not the account you were sold.",
+   "body": "A $50K eval is not $50K of risk. Your size comes from the distance to the floor today, nothing else.",
+   "cta": "Save this for your next sizing decision.",
+   "made": "2026-12-04 daily run (soul_2 text-only, tools/reel.sh @c97e9ee)",
+   "posted": {}
+  },
+  {
+   "id": "r12",
+   "type": "reel",
+   "file": "299c5681-d4bf-4005-b260-2e4f9c3677ae.mp4",
+   "scene": "Lake Como villa terrace at dawn, muse from behind in cream knit",
+   "quote": "Quiet accounts last. Loud ones blow up.",
+   "body": "Same size, same stop, same lockout. The accounts that survive are the ones nobody hears about.",
+   "cta": "Follow for calm, rules-first trading.",
+   "made": "2026-12-04 daily run (soul_2 text-only, tools/reel.sh @c97e9ee)",
+   "posted": {}
+  },
+  {
+   "id": "r13",
+   "type": "reel",
+   "file": "389ae8cc-2998-47ed-9440-8f0efb4c5219.mp4",
+   "scene": "Paris hotel window, muse in profile reading a handwritten checklist",
+   "quote": "You don't need more trades. You need fewer mistakes.",
+   "body": "One rule break can undo a week of good trades. Write the plan before the open, then follow it.",
+   "cta": "Morning Plan builds that plan for every prop account in minutes. $39, link in bio.",
+   "made": "2026-12-04 daily run (soul_2 text-only, tools/reel.sh @c97e9ee)",
+   "posted": {}
+  },
+  {
+   "id": "r14",
+   "type": "reel",
+   "file": "56153ecc-3c5c-46c3-8daf-e57bcd7fd4a3.mp4",
+   "scene": "Male trader in a London members library reading a newspaper",
+   "quote": "The best traders are bored on purpose.",
+   "body": "Excitement usually means size or rules slipped. A good trading day should feel like routine.",
+   "cta": "Share this with a trader who needs a quieter day.",
+   "made": "2026-12-04 daily run (soul_2 text-only, tools/reel.sh @c97e9ee)",
+   "posted": {}
   }
  ],
- "rejected": "Reference-image generations (img1-6): copied reference pose, inconsistent faces, one Apple logo. Lesson: soul_2 + face reference overrides scene; use text-only, back/profile views until a Soul ID is trained. | Dec 3 run 2: male trader with retro CRT monitor + white strip artifact at top (off-brand, dated); muse rendered with copper/auburn hair (off-character). Both regenerated."
+ "rejected": "Reference-image generations (img1-6): copied reference pose, inconsistent faces, one Apple logo. Lesson: soul_2 + face reference overrides scene; use text-only, back/profile views until a Soul ID is trained. | Dec 3 run 2: male trader with retro CRT monitor + white strip artifact at top (off-brand, dated); muse rendered with copper/auburn hair (off-character). Both regenerated. | Dec 4: male-trader study image had an iMac-style aluminum-chin monitor (Apple product look); regenerated with a thin-bezel matte black monitor."
 }
