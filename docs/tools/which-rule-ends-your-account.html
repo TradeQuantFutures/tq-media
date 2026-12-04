@@ -98,7 +98,7 @@ f.addEventListener('submit',function(e){e.preventDefault();var ans={},miss=0;
 ORDER.forEach(function(k){var c=f.querySelector('input[name="'+k+'"]:checked');if(c)ans[k]=+c.value;else miss++;});
 var msg=document.getElementById('rcmsg');
 if(miss){msg.textContent='Please answer all five questions ('+miss+' left).';return;}msg.textContent='';
-var top=score(ans), r=R[top], h='<div class="rc-top"><p class="eyebrow">Most likely to end your account</p><h3>'+r.t+'</h3><p>'+r.w+'</p><p><a class="btn solid" href="'+r.u+'?utm_source=tqsite&utm_medium=referral&utm_campaign=20261203-rule-self-check">Check it in the '+r.n+' →</a></p></div>';
+var top=score(ans), r=R[top], h='<div class="rc-top"><p class="eyebrow">Most likely to end your account</p><h3>'+r.t+'</h3><p>'+r.w+'</p><p style="margin:18px 0 10px"><b>Step 1:</b> get the free Prop Firm Rules Cheat Sheet, each rule linked to the firm&#39;s own source.</p><p><a class="btn solid" href="https://stan.store/tradequantfutures?utm_source=tqsite&utm_medium=referral&utm_campaign=20261203-rule-self-check">Get the free cheat sheet →</a></p><p style="margin:18px 0 10px"><b>Step 2:</b> put your own numbers in the free '+r.n+'.</p><p><a class="btn ghost" href="'+r.u+'?utm_source=tqsite&utm_medium=referral&utm_campaign=20261203-rule-self-check">Open the '+r.n+' →</a></p></div>';
 var rest=ORDER.filter(function(k){return k!==top;}).sort(function(a,b){return ans[b]-ans[a]||ORDER.indexOf(a)-ORDER.indexOf(b);});
 rest.forEach(function(k){var x=R[k];h+='<div class="rc-item"><b>'+x.t+'</b> · '+ans[k]+' of '+MAX[k]+'<div class="rc-bar"><i style="width:'+Math.round(100*ans[k]/MAX[k])+'%"></i></div>'+(ans[k]>=2?'<p>Also worth checking: <a href="'+x.u+'">'+x.n+'</a></p>':'')+'</div>';});
 out.innerHTML=h;
