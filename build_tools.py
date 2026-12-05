@@ -232,7 +232,9 @@ def build(page_fn):
             field("slip", "Slippage (ticks per round trip)", 1, hint="Total ticks lost on entry plus exit.") +
             field("feeMicro", "Fees per micro, round trip ($)", 1.5, hint="Commission plus exchange fees. Edit to your firm's schedule.") +
             field("feeMini", "Fees per mini, round trip ($)", 5) +
-            field("cap", "Max contracts allowed (0 = no cap)", 0, step="1", mode="numeric"))
+            field("cap", "Max contracts allowed (0 = no cap)", 0, step="1", mode="numeric") +
+            field("accts", "Accounts copying this trade", 1, step="1", minv="1", mode="numeric",
+                  hint="Using a trade copier? Enter how many accounts take the same signal to see the total loss if the stop hits."))
     exp = """<h2>How the position size calculator works</h2>
 <p>Every futures contract moves a fixed number of dollars per point. A stop is therefore a dollar amount per contract, and the number of contracts is simply how many of those losses fit inside the risk you chose.</p>
 <div class="formula">Loss per contract = Stop (pts) × Point value + Slippage (ticks) × Tick value + Round-trip fees<br>Risk budget = $ risk, or % × Drawdown room<br>Contracts = floor(Risk budget ÷ Loss per contract)</div>
@@ -241,6 +243,8 @@ def build(page_fn):
 <p>Tick sizes differ by market: 0.25 for NQ and ES, 1.0 for YM, 0.10 for gold and 0.01 for crude oil. Ticks are converted with Stop (pts) = Ticks × Tick size, so a 40-tick NQ stop is 10 points.</p>
 <h3>Micro or mini</h3>
 <p>Each micro is one-tenth of its mini: MNQ $2 vs NQ $20, MES $5 vs ES $50, MYM $0.50 vs YM $5, MGC $10 vs GC $100, MCL $100 vs CL $1,000 per point. If your budget cannot cover one mini, micros are the only honest way to size the trade. If it covers several minis, minis usually cost less in fees for the same exposure, and a mini-plus-micros mix can use the budget more fully.</p>
+<h3>Copying one trade to several accounts</h3>
+<p>A trade copier sends the same signal, size and stop to every follower account. That makes the accounts one position split into pieces, not separate bets: when the stop hits, each account takes the same loss at the same moment. With the example above copied to 5 accounts, that is 25 MNQ in total and $1,050 lost if the stop hits. Whether you may copy at all, with which copier and into how many accounts depends on the firm, so check its rules first in the <a href="prop-firm-matcher.html">Prop Firm Matcher</a> and size the whole fleet in the <a href="account-stacking-planner.html">Account Stacking Planner</a>.</p>
 <h3>Why size from drawdown room</h3>
 <p>On a prop account the limit that matters is the distance to your max-loss line, not the account size on the plan. Sizing from a percentage of the room left means your risk shrinks after losses and you can survive the losing streak you will eventually see.</p>"""
     faqs = [("How many MNQ contracts can I trade on a 50K prop account?",
@@ -248,7 +252,9 @@ def build(page_fn):
             ("Should I include slippage in position sizing?",
              "Yes. Stops are market orders when they trigger, and fast markets fill worse. One or two ticks per round trip is a sensible starting assumption; check your own fills in NinjaTrader 8 trade performance."),
             ("Is 1 NQ the same as 10 MNQ?",
-             "The dollar exposure per point is the same ($20). Fees usually differ: ten micro round trips typically cost more than one mini round trip, and some firms cap micros and minis separately.")]
+             "The dollar exposure per point is the same ($20). Fees usually differ: ten micro round trips typically cost more than one mini round trip, and some firms cap micros and minis separately."),
+            ("If I copy this trade to 5 accounts, what is my risk?",
+             "Five times the single-account loss, all at once. In the example of 5 MNQ with a $42 loss per contract, each account risks $210, so 5 copied accounts lose $1,050 together if the stop hits. Enter your account count in the calculator to see your own total.")]
     tool_page(page_fn, "tools/position-size.html",
               "Futures Position Size Calculator: NQ, MNQ, ES, MES, GC, YM, CL | TradeQuant",
               "Free futures position size calculator for prop traders: risk in $ or % of drawdown, stops in points or ticks, fees, slippage and a micro-vs-mini suggestion.",
