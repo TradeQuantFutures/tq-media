@@ -156,7 +156,9 @@
    "body": "A $50K eval is not $50K of risk. Your size comes from the distance to the floor today, nothing else.",
    "cta": "Save this for your next sizing decision.",
    "made": "2026-12-04 daily run (soul_2 text-only, tools/reel.sh @c97e9ee)",
-   "posted": {}
+   "posted": {
+    "youtube": "6b14733b6f7991d6c5dd8ca9 (customScheduled Dec 6 17:00 CT)"
+   }
   },
   {
    "id": "r12",
@@ -178,7 +180,9 @@
    "body": "One rule break can undo a week of good trades. Write the plan before the open, then follow it.",
    "cta": "Morning Plan builds that plan for every prop account in minutes. $39, link in bio.",
    "made": "2026-12-04 daily run (soul_2 text-only, tools/reel.sh @c97e9ee)",
-   "posted": {}
+   "posted": {
+    "instagram": "6b1473391c202fc1dc1ed9cb (customScheduled Dec 5 20:15 CT)"
+   }
   },
   {
    "id": "r14",
@@ -190,7 +194,51 @@
    "cta": "Share this with a trader who needs a quieter day.",
    "made": "2026-12-04 daily run (soul_2 text-only, tools/reel.sh @c97e9ee)",
    "posted": {}
+  },
+  {
+   "id": "r15",
+   "type": "reel",
+   "file": "eb4d7651-a89b-4be8-a184-87eed7dfce6c.mp4",
+   "scene": "Manhattan prewar apartment at dawn, muse from behind writing in a notebook (no devices)",
+   "quote": "Consistency is a rule before it's a personality.",
+   "body": "You don't have to feel disciplined. You have to follow the same size, stop and lockout on the days you don't.",
+   "cta": "Save this for the mornings you don't feel like it.",
+   "made": "2026-12-05 daily run (soul_2 text-only, tools/reel.sh @3754fa1)",
+   "posted": {}
+  },
+  {
+   "id": "r16",
+   "type": "reel",
+   "file": "3d5c8e8b-d791-4a74-9b92-adb87d9f9a91.mp4",
+   "scene": "Male trader in profile reading printed pages, elegant wood-paneled trading office",
+   "quote": "Every account has its own rulebook. Read it.",
+   "body": "Drawdown type, daily limit, consistency rule, payout terms. Two $50K accounts can have nothing in common but the number.",
+   "cta": "Share this with a trader running more than one prop account.",
+   "made": "2026-12-05 daily run (soul_2 text-only, tools/reel.sh @3754fa1)",
+   "posted": {}
+  },
+  {
+   "id": "r17",
+   "type": "reel",
+   "file": "d7f4e82a-58e2-4921-aae4-962cc968ea6d.mp4",
+   "scene": "Monaco terrace above the harbor, muse in profile with espresso, camel coat",
+   "quote": "Revenge is not a strategy.",
+   "body": "The trade after a loss is the most expensive one you'll take. Same size, same rules, or no trade.",
+   "cta": "Follow for calm, rules-first trading.",
+   "made": "2026-12-05 daily run (soul_2 text-only, tools/reel.sh @3754fa1)",
+   "posted": {}
+  },
+  {
+   "id": "r18",
+   "type": "reel",
+   "file": "2996f505-e034-4b15-b340-693f23bbfca2.mp4",
+   "scene": "Male trader from behind walking an Upper East Side sidewalk at golden hour",
+   "quote": "Green or red, walk away on time.",
+   "body": "Set the stop time before the open. When it comes, the day is over, whatever the P&L says.",
+   "cta": "Morning Plan sets size, stop and lockout for every prop account before the bell. $39, link in bio.",
+   "made": "2026-12-05 daily run (soul_2 text-only, tools/reel.sh @3754fa1)",
+   "posted": {}
   }
  ],
- "rejected": "Reference-image generations (img1-6): copied reference pose, inconsistent faces, one Apple logo. Lesson: soul_2 + face reference overrides scene; use text-only, back/profile views until a Soul ID is trained. | Dec 3 run 2: male trader with retro CRT monitor + white strip artifact at top (off-brand, dated); muse rendered with copper/auburn hair (off-character). Both regenerated. | Dec 4: male-trader study image had an iMac-style aluminum-chin monitor (Apple product look); regenerated with a thin-bezel matte black monitor."
+ "rejected": "Reference-image generations (img1-6): copied reference pose, inconsistent faces, one Apple logo. Lesson: soul_2 + face reference overrides scene; use text-only, back/profile views until a Soul ID is trained. | Dec 3 run 2: male trader with retro CRT monitor + white strip artifact at top (off-brand, dated); muse rendered with copper/auburn hair (off-character). Both regenerated. | Dec 4: male-trader study image had an iMac-style aluminum-chin monitor (Apple product look); regenerated with a thin-bezel matte black monitor. | Dec 5: muse-at-desk image had an iMac-style aluminum-chin monitor (regenerated with 'no computer, no screens'); Monaco cafe image twice rendered garbled/near-brand lettering on the awning ('NAX.O', 'MONCA'); fixed by prompting an open terrace with no awning, no signs."
 }
