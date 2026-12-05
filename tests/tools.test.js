@@ -181,6 +181,21 @@ tc('match', 'Budget is partial, never a conflict', () => {
 
 // ---- 7. Stacking -------------------------------------------------------------------------------
 const CAPS = {}; RULES.forEach(f => { CAPS[f.id] = { name: f.name, max_funded: f.max_funded, max_eval: f.max_eval }; });
+tc('pos', 'Copied to 5 accounts; missing or bad count = 1 account', () => {
+  // 5 MNQ x $42 = $210 per account ; x5 accounts = 25 MNQ, $1,050 ; no accts field (old shared links) = 1
+  const base = { ins: 'MNQ', mode: 'usd', risk: 250, room: 2000, stop: 20, unit: 'pts', slip: 1, feeMicro: 1.5, feeMini: 5, cap: 0 };
+  const o = T.posSize(Object.assign({}, base, { accts: 5 }));
+  eq(o.accts, 5, 'accts'); eq(o.fleetContracts, 25, 'fleet contracts'); near(o.fleetRisk, 1050, 'fleet risk');
+  const v = T.views.pos(Object.assign({}, base, { accts: 5 }));
+  assert.ok(v.rows.some(r => r[0] === 'Loss on all accounts if stopped' && r[1] === '$1,050')); n++;
+  assert.ok(/prop-firm-matcher\.html/.test(v.html) && /account-stacking-planner\.html/.test(v.html)); n++;
+  eq(T.posSize(base).accts, 1, 'missing = 1'); eq(T.posSize(Object.assign({}, base, { accts: 0 })).accts, 1, '0 = 1');
+  eq(T.views.pos(base).html, '', 'single account shows no copy note');
+  // NQ 3 contracts, 20-tick stop, no fees/slip: $300 per account, $1,500 across 5 (Intel 2026-12-04 brief)
+  const q = T.posSize({ ins: 'NQ', mode: 'usd', risk: 300, room: 2000, stop: 20, unit: 'ticks', slip: 0, feeMicro: 0, feeMini: 0, cap: 0, accts: 5 });
+  eq(q.contracts, 3, 'NQ 3'); near(q.risk, 300, 'NQ risk'); near(q.fleetRisk, 1500, 'NQ fleet');
+});
+
 tc('stack', 'Default example', () => {
   const o = T.stack([
     { firm: 'mff', stage: 'funded', ins: 'MNQ', n: 3, qty: 4, stop: 500, dir: 'strategy' },

@@ -57,6 +57,11 @@
     out.risk = c * per;
     out.used = out.risk / budget;
     out.pctRoom = num(inp.room) > 0 ? out.risk / num(inp.room) : null;
+    // Copied to several accounts: one signal, one stop, so the losses land together.
+    var accts = Math.max(1, Math.floor(num(inp.accts, 1)));
+    out.accts = accts;
+    out.fleetContracts = c * accts;
+    out.fleetRisk = out.risk * accts;
     // Micro vs mini: price the same stop on both contracts of the pair.
     var pair = PAIRS[spec.und], mini = SPECS[pair[0]], micro = SPECS[pair[1]];
     var perMini = lossPerContract(mini, stopPts, feeMini, num(inp.slip));
@@ -317,7 +322,16 @@
       if (o.contracts < 1) warn.push("One " + v.ins + " costs " + money(o.per) + " at this stop, more than your " + money(o.budget) + " budget. The answer is zero, not one.");
       if (o.capped) warn.push("Capped by your contract limit.");
       if (o.pctRoom > 0.25) warn.push("This risks over 25% of your drawdown on one trade: four losses in a row would end most accounts.");
-      return { rows: rows, warn: warn, note: o.mix.advice, out: o };
+      var html = "", text = [];
+      if (o.accts > 1 && o.contracts > 0) {
+        rows.push(["Accounts copying it", String(o.accts)]);
+        rows.push(["Contracts in total", o.fleetContracts + " " + v.ins]);
+        rows.push(["Loss on all accounts if stopped", money(o.fleetRisk)]);
+        var m = "One signal copied to " + o.accts + " accounts is one position split " + o.accts + " ways: when the stop hits, every account takes " + money(o.risk) + " at once.";
+        html = '<p class="tq-note">' + m + ' Copier rules and account caps differ by firm. Check yours in the <a href="prop-firm-matcher.html">Prop Firm Matcher</a> (dated, firm-sourced), then size the whole fleet in the <a href="account-stacking-planner.html">Account Stacking Planner</a>.</p>';
+        text.push("", m, "Copier rules and account caps differ by firm: check yours before you copy.");
+      }
+      return { rows: rows, warn: warn, note: o.mix.advice, html: html, text: text, out: o };
     },
     dd: function (v) {
       var o = trailFloor(v), rows = [], warn = [];
