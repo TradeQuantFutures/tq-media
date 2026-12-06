@@ -72,6 +72,18 @@ for path, html in pages.items():
         target = os.path.normpath(os.path.join(base, u.path))
         check(os.path.exists(os.path.join(DOCS, target)), f"{path}: broken link {href}")
 
+# 8. Free capture links: every free tool page offers the cheat sheet, and every cheat-sheet / waitlist link
+#    matches the one URL set in assets/site.js (fix: python3 free_links.py).
+sys.path.insert(0, os.path.join(DOCS, ".."))
+import free_links
+urls = free_links.site_urls()
+for path, html in pages.items():
+    _, hits = free_links.fix_page(os.path.join(DOCS, path), html, urls)
+    for var, stale in hits:
+        check(not stale, f"{path}: a {var} link does not match assets/site.js (run python3 free_links.py)")
+    if path.startswith("tools" + os.sep):
+        check(any(v == "LEADMAGNET_URL" for v, _ in hits), f"{path}: free tool page without a cheat-sheet capture link")
+
 if fails:
     print("\n".join("FAIL " + f for f in fails))
     sys.exit(1)
